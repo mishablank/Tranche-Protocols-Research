@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yield Tranching Protocols – Eight Chassis Compared</title>
-<meta name="description" content="A side-by-side comparison of eight DeFi yield tranching protocols – Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 – analyzing loss waterfalls, yield mechanics, and insurance vault fit. Updated August 2026 with a postscript on Morpho Midnight.">
-<meta name="keywords" content="yield tranching, DeFi, structured finance, Royco Dawn, Infinifi, Strata, Covenant, Knox Finance, Lotus Protocol, Mezzanine, Goldfinch, Morpho Midnight, fixed-rate lending, senior tranche, junior tranche, loss waterfall, insurance vault, protocol comparison">
+<meta name="description" content="A side-by-side comparison of eight DeFi yield tranching protocols – Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 – analyzing loss waterfalls, yield mechanics, and insurance vault fit. Updated November 2026: Mezzanine is live, and its docs are checked against the deployed contracts.">
+<meta name="keywords" content="yield tranching, DeFi, structured finance, Royco Dawn, Infinifi, Strata, Covenant, Knox Finance, Lotus Protocol, Mezzanine, Goldfinch, Morpho Midnight, Hastra, PRIME, wYLDS, fixed-rate lending, senior tranche, junior tranche, loss waterfall, insurance vault, protocol comparison">
 <meta name="author" content="Mike Blank">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://trancheprotocol.com/">
@@ -17,7 +17,7 @@
 <!-- Open Graph -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="Yield Tranching Protocols – Eight Chassis Compared">
-<meta property="og:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Updated Aug 2026: the Morpho Midnight postscript.">
+<meta property="og:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Updated Nov 2026: Mezzanine goes live – docs checked against the chain.">
 <meta property="og:url" content="https://trancheprotocol.com/">
 <meta property="og:image" content="https://trancheprotocol.com/og.png">
 <meta property="og:image:width" content="2000">
@@ -26,7 +26,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Yield Tranching Protocols – Eight Chassis Compared">
-<meta name="twitter:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Updated Aug 2026: the Morpho Midnight postscript.">
+<meta name="twitter:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Updated Nov 2026: Mezzanine goes live – docs checked against the chain.">
 <meta name="twitter:image" content="https://trancheprotocol.com/og.png">
 
 <!-- Structured Data -->
@@ -42,7 +42,7 @@
     "url": "https://www.linkedin.com/in/mishablank/"
   },
   "datePublished": "2026-05-01",
-  "dateModified": "2026-08-01",
+  "dateModified": "2026-11-28",
   "publisher": {
     "@type": "Organization",
     "name": "Mike Blank"
@@ -751,7 +751,7 @@
 
   <!-- ========== SLIDE 1: COVER ========== -->
   <section class="slide cover-slide">
-    <span class="label" style="color: var(--accent); margin-bottom: 14px;">Protocol Comparison Brief · May 2026 · Updated Aug 2026</span>
+    <span class="label" style="color: var(--accent); margin-bottom: 14px;">Protocol Comparison Brief · May 2026 · Updated Nov 2026</span>
 
     <h1 class="cover" style="font-size: 76px; margin: 12px 0 22px;">Eight chassis tranche yield.<br><em>One has scars</em><span class="accent-dot">.</span></h1>
 
@@ -769,7 +769,7 @@
           <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Covenant</strong> · two ERC-20s per market (Yield Coin / Leverage Coin)</li>
           <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Knox Finance</strong> · fixed-maturity three-tier (Senior / Spectrum / Junior)</li>
           <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Lotus Protocol</strong> · tranched <em>lending</em>, WTGXX-backed Senior <span class="prelaunch-badge">Pre-launch</span></li>
-          <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Mezzanine</strong> · managed tranched stablecoin yield <span class="prelaunch-badge">Pre-launch</span></li>
+          <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Mezzanine</strong> · one Senior / Junior vault per curator-run strategy <span class="prelaunch-badge">Live · Oct 2026</span></li>
           <li style="padding: 10px 0;"><strong>Goldfinch V1</strong> · per-loan Senior/Junior on real-world private credit <span class="prelaunch-badge">Wound down</span></li>
         </ul>
       </div>
@@ -788,16 +788,16 @@
 
     <div class="cover-meta" style="margin-top: 40px;">
       <div class="col"><h4>Author</h4><p><a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener" style="color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent);">Mike Blank</a></p></div>
-      <div class="col"><h4>As of</h4><p>1 Aug 2026</p></div>
-      <div class="col"><h4>Sources</h4><p>Protocol docs · DefiLlama</p></div>
+      <div class="col"><h4>As of</h4><p>28 Nov 2026</p></div>
+      <div class="col"><h4>Sources</h4><p>Protocol docs · DefiLlama · on-chain reads</p></div>
       <div class="col"><h4>Scope</h4><p>Tranched yield · senior / junior</p></div>
-      <div class="col"><h4>Read time</h4><p>13 slides · ~12 min</p></div>
+      <div class="col"><h4>Read time</h4><p>14 slides · ~14 min</p></div>
     </div>
   </section>
 
   <!-- ========== SLIDE 2: WHY TRANCHING ========== -->
   <section class="slide">
-    <div class="top-bar" data-slide="02 / 13">
+    <div class="top-bar" data-slide="02 / 14">
       <span class="label">Why tranching · the case against looping</span>
     </div>
 
@@ -854,13 +854,13 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>02 / 13</span>
+      <span>02 / 14</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 4: HOW IT WORKS · ROYCO WORKED EXAMPLE ========== -->
   <section class="slide">
-    <div class="top-bar" data-slide="03 / 13">
+    <div class="top-bar" data-slide="03 / 14">
       <span class="label">How it works in practice · Royco as a worked example</span>
     </div>
 
@@ -975,13 +975,13 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>03 / 13</span>
+      <span>03 / 14</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 5: COMPARISON MATRIX ========== -->
   <section class="slide">
-    <div class="top-bar" data-slide="04 / 13">
+    <div class="top-bar" data-slide="04 / 14">
       <span class="label">The landscape · side by side · sorted by launch date</span>
     </div>
 
@@ -999,6 +999,7 @@
             <th><span class="proto-dot" style="background:#5A5247;"></span><a href="https://docs.covenant.finance/covenant-intro/what-is-covenant" target="_blank">Covenant</a></th>
             <th><span class="proto-dot" style="background:#1A1816;"></span><a href="https://infinifi.xyz/" target="_blank">Infinifi</a></th>
             <th><span class="proto-dot" style="background:#6B6359;"></span><a href="https://knox.finance/" target="_blank">Knox Finance</a></th>
+            <th><span class="proto-dot" style="background:#9A7B4F;"></span><a href="https://docs.mezz.finance/" target="_blank">Mezzanine</a><sup>†</sup></th>
           </tr>
         </thead>
         <tbody>
@@ -1010,6 +1011,7 @@
             <td>Permissionless leverage / credit marketplace</td>
             <td>On-chain fractional-reserve stablecoin bank</td>
             <td>Fixed-maturity 3-tier structured-yield platform</td>
+            <td>One tranched vault per curator-run strategy</td>
           </tr>
           <tr>
             <td><span class="tranche-dot senior"></span>Senior instrument</td>
@@ -1019,6 +1021,7 @@
             <td>Yield Coin ("zToken")</td>
             <td>iUSD (base)</td>
             <td>Senior / Fixed position (Position 01)</td>
+            <td>Senior token per vault (msHastra)</td>
           </tr>
           <tr>
             <td><span class="tranche-dot junior"></span>Junior instrument</td>
@@ -1028,6 +1031,7 @@
             <td>Leverage Coin</td>
             <td>siUSD (liquid stake) → liUSD (locked 1–8 wk)</td>
             <td>Junior / Variable position (Position 03); plus a Spectrum middle tier (Position 02) – Knox is the only 3-tier chassis in the set</td>
+            <td>Junior token per vault (mjHastra); optional middle tranche, not enabled</td>
           </tr>
           <tr>
             <td>Loss waterfall</td>
@@ -1037,6 +1041,7 @@
             <td>Leverage Coin wiped → Yield Coin face-value reduced <em>pro rata</em></td>
             <td>liUSD → siUSD → iUSD</td>
             <td>Junior absorbs from $1 → Spectrum next → Senior last; enforced at maturity</td>
+            <td>Junior → Senior → non-yielding base token (mzUSD) last</td>
           </tr>
           <tr>
             <td>Senior yield source</td>
@@ -1046,6 +1051,7 @@
             <td>Implied funding rate from Latent Swap AMM</td>
             <td>~8% APY on siUSD junior<sup>*</sup>; iUSD itself non-yield</td>
             <td><strong>Pre-agreed fixed APY</strong> set per pool, paid first, backed by Junior + Spectrum</td>
+            <td>TVL-weighted share of the base reward (80% of net yield)</td>
           </tr>
           <tr>
             <td>Junior yield source</td>
@@ -1055,6 +1061,7 @@
             <td>Leveraged exposure to collateral price/yield</td>
             <td>14–15.7% APY on liUSD; 8% on siUSD<sup>*</sup></td>
             <td>Uncapped residual + share of surplus above Junior hurdle (set per pool)</td>
+            <td>Base-reward share + the whole risk premium (20% of net yield)</td>
           </tr>
           <tr>
             <td>Yield-split mechanism</td>
@@ -1064,6 +1071,7 @@
             <td>Market price of Yield Coin sets funding rate</td>
             <td>Fixed by tier</td>
             <td>Fixed senior coupon + capped Spectrum + Surplus Participation above caps</td>
+            <td>Base reward by TVL + a governance-set premium share</td>
           </tr>
           <tr>
             <td>Lockups?</td>
@@ -1073,6 +1081,7 @@
             <td>No – both tokens are fungible ERC-20s</td>
             <td>Yes – 1–8 weeks on liUSD</td>
             <td>Yes – fixed maturity per pool, set at deployment; position is ERC-20 transferable on secondary</td>
+            <td>Yes – weekly epochs: Senior exits in 1, Junior in 2, at half yield</td>
           </tr>
           <tr>
             <td>Underlying assets</td>
@@ -1082,6 +1091,7 @@
             <td>Any collateral asset</td>
             <td>Aave, Pendle PTs, Ethena sUSDe, Fluid</td>
             <td>Morpho, Aave, Pendle, and other ERC-4626 vaults</td>
+            <td>Hastra PRIME and AUTO (HELOC and auto-loan credit), looped ~3.4× on Morpho and Kamino</td>
           </tr>
           <tr>
             <td>Live products</td>
@@ -1091,6 +1101,7 @@
             <td>Per-market Yield/Leverage Coin pairs; sUSDz Yield Fund</td>
             <td>iUSD / siUSD / liUSD</td>
             <td>Multiple curated fixed-maturity vaults live at app.knox.finance/explore</td>
+            <td>Hastra Optimizer: msHastra / mjHastra, ~$6.5M NAV</td>
           </tr>
           <tr>
             <td>Closest TradFi analogue</td>
@@ -1100,24 +1111,25 @@
             <td>Repo + total-return swap</td>
             <td>Fractional-reserve bank with tiered deposits</td>
             <td>Structured note – senior coupon + mezz w/ kicker + equity first-loss</td>
+            <td>Senior / equity notes over a levered credit fund</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <p style="font-size: 11.5px; color: var(--muted); margin-top: 12px;">
-      *Infinifi yield figures captured 6 May 2026; rates are variable and update continuously. Knox does not publish platform-wide reference APYs – Senior, Spectrum, and Junior parameters are set per pool at deployment; see app.knox.finance/explore for live pool terms. Lotus Protocol and Mezzanine are excluded from this comparison because they are not yet live; see slide 10 for narrative coverage.
+      *Infinifi yield figures captured 6 May 2026; rates are variable and update continuously. Knox does not publish platform-wide reference APYs – Senior, Spectrum, and Junior parameters are set per pool at deployment; see app.knox.finance/explore for live pool terms. Lotus Protocol is excluded from this comparison because it is not yet live; see slide 10 for narrative coverage. <sup>†</sup>Mezzanine joined the matrix in Nov 2026 after its first vault went live; figures are on-chain reads and DefiLlama as of 28 Nov 2026 – see slides 10 and 13.
     </p>
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>04 / 13</span>
+      <span>04 / 14</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 4: ROYCO DAWN ========== -->
   <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="05 / 13">
+    <div class="top-bar protocol-bar" data-slide="05 / 14">
       <div class="protocol-badge">
         <span class="num-block">01</span>
         <span class="name-block">Royco Dawn</span>
@@ -1166,13 +1178,13 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>05 / 13</span>
+      <span>05 / 14</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 5: INFINIFI ========== -->
   <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="06 / 13">
+    <div class="top-bar protocol-bar" data-slide="06 / 14">
       <div class="protocol-badge">
         <span class="num-block">02</span>
         <span class="name-block">Infinifi</span>
@@ -1235,13 +1247,13 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>06 / 13</span>
+      <span>06 / 14</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 6: STRATA + COVENANT ========== -->
   <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="07 / 13">
+    <div class="top-bar protocol-bar" data-slide="07 / 14">
       <div class="protocol-badge">
         <span class="num-block">03 · 04</span>
         <span class="name-block">Strata & Covenant</span>
@@ -1301,13 +1313,13 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>07 / 13</span>
+      <span>07 / 14</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 7: KNOX FINANCE ========== -->
   <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="08 / 13">
+    <div class="top-bar protocol-bar" data-slide="08 / 14">
       <div class="protocol-badge">
         <span class="num-block">05</span>
         <span class="name-block">Knox Finance</span>
@@ -1366,13 +1378,13 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>08 / 13</span>
+      <span>08 / 14</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 8: GOLDFINCH ========== -->
   <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="09 / 13">
+    <div class="top-bar protocol-bar" data-slide="09 / 14">
       <div class="protocol-badge">
         <span class="num-block">06</span>
         <span class="name-block">Goldfinch V1</span>
@@ -1467,24 +1479,24 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>09 / 13</span>
+      <span>09 / 14</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 9: LOTUS + MEZZANINE ========== -->
   <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="10 / 13">
+    <div class="top-bar protocol-bar" data-slide="10 / 14">
       <div class="protocol-badge">
         <span class="num-block">07 · 08</span>
         <span class="name-block">Lotus Protocol & Mezzanine</span>
       </div>
     </div>
 
-    <h2>The two newest chassis – <em>pre-launch</em> and <em>partially undisclosed</em>.</h2>
+    <h2>The two newest chassis – one still <em>pre-launch</em>, one <em>now live</em>.</h2>
     <hr class="rule">
 
     <p style="font-size: 14px; color: var(--muted); margin-top: 0;">
-      <em>Excluded from the comparison matrix on slide 04 because neither is live with public on-chain data. Treatment here reflects what is publicly known as of May 2026.</em>
+      <em>Lotus stays out of the comparison matrix on slide 04 because it is not live with public on-chain data; its treatment reflects what was publicly known as of May 2026. Mezzanine deployed in October 2026 and joined the matrix – its card was rewritten on 28 Nov 2026 from the published docs, and the on-chain check is on slide 13.</em>
     </p>
 
     <div class="two-col" style="margin-top: 16px;">
@@ -1517,20 +1529,21 @@
         <div class="protocol-grid" style="grid-template-columns: 60px 1fr; padding-top: 0; border-bottom: none;">
           <div class="num">08</div>
           <div class="body">
-            <h3>Mezzanine<span style="color: var(--accent);">.</span><span class="prelaunch-badge">Coming 2026</span></h3>
-            <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">Tranched <em>stablecoin yield</em> with active management. Newer than the rest; mechanics partially undisclosed.</p>
+            <h3>Mezzanine<span style="color: var(--accent);">.</span><span class="prelaunch-badge">Live · Oct 2026</span></h3>
+            <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">"Tranche Anything" – a separate Senior / Junior vault for each strategy, run by a curator. Contracts deployed 12 Oct 2026; public launch 5 Nov. Founded by Stephen (<em>@phtevenstrong</em>) of DeFi Dojo; contracts built by Woof; operating entity Mezzanine Foundation.</p>
 
             <ul style="font-size: 13.5px; line-height: 1.55; padding-left: 18px; margin: 0;">
-              <li><strong>Positioning:</strong> "Institutional-grade yield through a <span class="hl">tranching architecture that balances performance and protection</span>."</li>
-              <li><strong>Architecture:</strong> diversified, risk-stratified stablecoin yield with senior/junior style tranching, driven by "governance, automation, and AI-powered DeFi expertise." Non-custodial smart contracts.</li>
-              <li><strong>Team:</strong> co-founded by Stephen (<em>@phtevenstrong</em>), founder of DeFi Dojo. His public commentary on 3Jane's sUSD3/USD3 split is the closest available reference for how he thinks about loss waterfalls.</li>
-              <li><strong>Closest analogue in this deck:</strong> Infinifi's three-tier stablecoin deposit waterfall, but with active strategy management rather than fixed allocation.</li>
-              <li><strong>Not yet public:</strong> tranche token names, exact loss-waterfall ordering, lockup terms, full underlying strategy list, live TVL and APYs, and where "AI-powered" sits in the stack.</li>
+              <li><strong>One strategy, one vault:</strong> each vault has its own base token, tranche tokens, NAV, fees and reserve. Losses stay inside that vault's stack – <span class="hl">no protocol-wide pool</span>. Naming: <em>mx</em> (base) / <em>ms</em> / <em>mz</em> / <em>mj</em> + vault name.</li>
+              <li><strong>Stack:</strong> Junior (first loss) → optional Mezzanine tranche → Senior → a non-yielding "super-senior" base token that absorbs last. Losses cut token value, not balances.</li>
+              <li><strong>Yield:</strong> net yield = a base reward shared pro rata by TVL + a risk premium paid only to the subordinate tranche. Fees come off yield first: 20% performance (10% introductory) + 2.5% protocol.</li>
+              <li><strong>Exits:</strong> weekly epochs. Senior waits one epoch, Junior two; an exiting position earns half yield and <em>stays in its loss position</em> until paid. Payout is in wYLDS, redeemed to USDC through Hastra.</li>
+              <li><strong>First vault – Hastra Optimizer:</strong> USDC or wYLDS in; capital goes into Hastra PRIME and AUTO – tokens backed by Figure's HELOC lending pool and by near-prime auto loans – and is looped on Morpho (Ethereum) and Kamino (Solana). Curator: Tetration, named in the app but not in the docs.</li>
+              <li><strong>Reviews:</strong> Sherlock, ChainSecurity and Certora formal verification – one High, since fixed, and no Criticals. All three reviewed an earlier USDC-based, three-tranche build. ChainSecurity's own summary: "governance-controlled rather than trustless."</li>
             </ul>
 
             <div class="edge" style="margin-top: 20px;">
-              <span class="edge-label">The edge (if real)</span>
-              Active management overlay on top of tranching – maps to a vault's need to rotate yield sources without re-tranching. Hasn't shown the mechanics an underwriter could price.
+              <span class="edge-label">Mental model</span>
+              Senior and equity notes over a manager-run levered credit fund. The wrapper is generic – any strategy a curator can run and an oracle can mark – so the waterfall is only as good as the NAV it is handed.
             </div>
           </div>
         </div>
@@ -1539,13 +1552,13 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>10 / 13</span>
+      <span>10 / 14</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 10: CROSS-CUTTING OBSERVATIONS ========== -->
   <section class="slide">
-    <div class="top-bar" data-slide="11 / 13">
+    <div class="top-bar" data-slide="11 / 14">
       <span class="label">Cross-cutting observations</span>
     </div>
 
@@ -1562,7 +1575,7 @@
           <li><strong>Covenant:</strong> Leverage Coin holder for that market.</li>
           <li><strong>Knox:</strong> Junior / Position 03, from $1.</li>
           <li><strong>Lotus:</strong> highest-LLTV tranche of the originating market – <em>not socialized</em>.</li>
-          <li><strong>Mezzanine:</strong> junior tranche per public material; token name not yet disclosed.</li>
+          <li><strong>Mezzanine:</strong> the vault's Junior token (mjHastra) – ~22% of NAV, but only ~6.5% of the levered collateral book underneath.</li>
           <li><strong>Goldfinch:</strong> Backers (Junior tranche), per Borrower Pool.</li>
         </ul>
       </div>
@@ -1577,7 +1590,7 @@
           <li><strong>Covenant:</strong> open market (Yield Coin price → implied rate).</li>
           <li><strong>Knox:</strong> fixed senior coupon + Spectrum cap + Surplus Participation above caps.</li>
           <li><strong>Lotus:</strong> LLTV-determined rate per tranche; demand-driven within each tranche.</li>
-          <li><strong>Mezzanine:</strong> active management – governance + automation set the allocation.</li>
+          <li><strong>Mezzanine:</strong> TVL-weighted base reward + a premium share to Junior – a governance-set constant on-chain (20%), though the docs describe it as ratio-responsive.</li>
           <li><strong>Goldfinch:</strong> fixed leverage ratio per pool (~4×).</li>
         </ul>
       </div>
@@ -1591,7 +1604,7 @@
           <li><strong>Covenant:</strong> per-collateral leverage marketplace.</li>
           <li><strong>Knox:</strong> fixed-maturity structured-yield wrapper on top of curated DeFi protocols.</li>
           <li><strong>Lotus:</strong> tranching <em>inside</em> a lending market – not a wrapper.</li>
-          <li><strong>Mezzanine:</strong> managed stablecoin-yield mezz strategy.</li>
+          <li><strong>Mezzanine:</strong> wrapper over any curator-run strategy, one vault each – the strategy sits in off-contract wallets and is marked by a NAV oracle.</li>
           <li><strong>Goldfinch:</strong> purpose-built for real-world private credit underwriting.</li>
         </ul>
       </div>
@@ -1603,7 +1616,7 @@
           <li><strong>Fully liquid:</strong> Royco Dawn, Strata, Covenant, Lotus.</li>
           <li><strong>Locked (with secondary):</strong> Knox (fixed maturities, ERC-20 transferable on secondary).</li>
           <li><strong>Locked:</strong> Infinifi (to bucket risk tiers), Goldfinch (to match loan tenor).</li>
-          <li><strong>Not yet disclosed:</strong> Mezzanine.</li>
+          <li><strong>Locked (epoch queue):</strong> Mezzanine – weekly epochs, Senior exits in one, Junior in two, at half yield while waiting.</li>
         </ul>
       </div>
 
@@ -1615,20 +1628,20 @@
           <li><strong>Infinifi / Knox:</strong> explicit three-step waterfall (Junior → middle tier → Senior).</li>
           <li><strong>Covenant:</strong> distinctive – pro-rata face-value haircut across all Yield Coin holders, no time priority.</li>
           <li><strong>Lotus:</strong> distinctive – loss is <em>contained</em> within the originating LLTV tranche and does not propagate up the stack inside the same market.</li>
-          <li><strong>Mezzanine:</strong> not yet publicly disclosed.</li>
+          <li><strong>Mezzanine:</strong> standard cascade to Senior, then the non-yielding base token last. Losses land by NAV report – and a single report above $1M reverts under the current on-chain cap.</li>
         </ul>
       </div>
     </div>
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>11 / 13</span>
+      <span>11 / 14</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 12: POSTSCRIPT · MORPHO MIDNIGHT ========== -->
   <section class="slide">
-    <div class="top-bar" data-slide="12 / 13">
+    <div class="top-bar" data-slide="12 / 14">
       <span class="label">Postscript · August 2026 · Morpho Midnight</span>
     </div>
 
@@ -1670,11 +1683,115 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>12 / 13</span>
+      <span>12 / 14</span>
     </div>
   </section>
 
-  <!-- ========== SLIDE 13: CLOSING ========== -->
+  <!-- ========== SLIDE 13: POSTSCRIPT · MEZZANINE GOES LIVE ========== -->
+  <section class="slide">
+    <div class="top-bar" data-slide="13 / 14">
+      <span class="label">Postscript · November 2026 · Mezzanine goes live</span>
+    </div>
+
+    <h2>Mezzanine shipped. The waterfall is on-chain – <em>the book it ranks is not</em>.</h2>
+    <hr class="rule">
+
+    <p style="font-size: 14px; color: var(--muted); margin-top: 0;">
+      <em>Added 28 Nov 2026. Mezzanine published <a href="https://docs.mezz.finance/" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">full documentation</a> (last edited 2 Nov) and opened its first vault, the Hastra Optimizer, to the public on 5 Nov. The claims below were checked against the deployed contracts (Ethereum block 26,515,371, 28 Nov 2026), the three published audit reports, DefiLlama and Hastra's own help centre. It moves from "undisclosed" to "live" – and stays on the untested side of this deck: <a href="https://eth.blockscout.com/address/0xd068f54ec22726ba7102aa425b7845752bed46e4" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">no loss has ever been applied</a>.</em>
+    </p>
+
+    <div class="two-col" style="margin-top: 16px;">
+      <div>
+        <h4>Docs vs. chain · Hastra Optimizer</h4>
+        <table class="defaults" style="font-size: 12.5px;">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Docs say</th>
+              <th>Chain shows</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tranches</td>
+              <td>msHastra, mjHastra; middle tranche off</td>
+              <td>Matches. Senior $5.02M (78%), Junior $1.41M (22%)</td>
+            </tr>
+            <tr>
+              <td>Fees</td>
+              <td>10% introductory performance + 2.5% protocol; 0.01% on withdrawal</td>
+              <td>Matches: 1,000 / 250 / 1 bps</td>
+            </tr>
+            <tr>
+              <td>Exits</td>
+              <td>One-week epoch; Senior 1, Junior 2; half yield while exiting</td>
+              <td>Matches: 603,900 s; delays 1 / 2; 5,000 bps</td>
+            </tr>
+            <tr style="background: rgba(196,74,54,0.08);">
+              <td>Risk premium</td>
+              <td>Share moves with the tranche ratio, inside vault-set bounds</td>
+              <td>Constant: 80% base / 20% to Junior, set once on 12 Oct, never changed</td>
+            </tr>
+            <tr style="background: rgba(196,74,54,0.08);">
+              <td>Capacity</td>
+              <td>Per-tranche capacity limits</td>
+              <td>Deposit limit disabled on both tranches</td>
+            </tr>
+            <tr style="background: rgba(196,74,54,0.08);">
+              <td>Execution reserve</td>
+              <td>At least $50k of mzUSD in a multisig escrow</td>
+              <td>Not found. Only mzUSD outside the tranches: $9.6k in two fee wallets</td>
+            </tr>
+            <tr style="background: rgba(196,74,54,0.08);">
+              <td>Borrowed assets</td>
+              <td>Strategy holds PRIME, AUTO, USDC, wYLDS, PYUSD</td>
+              <td>Debt also drawn in AUSD, CASH and USDS (DefiLlama)</td>
+            </tr>
+            <tr>
+              <td>Access</td>
+              <td>No identity checks on initial vaults</td>
+              <td>Consistent – the audited allowlist is replaced by a pass-through stub</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: 11.5px; color: var(--muted); margin-top: 8px;">
+          Shaded rows differ from, or could not be reconciled with, the docs. Contracts: vault <a href="https://eth.blockscout.com/address/0xbb03549117e38103589774ae1d6338d1b237ffa2" target="_blank" rel="noopener" style="color: var(--muted);">0xBB03…FFA2</a>, mzUSD <a href="https://eth.blockscout.com/address/0x1bba049d3869e8d467f38e52aca8e99d64e310a6" target="_blank" rel="noopener" style="color: var(--muted);">0x1BBa…10a6</a>, msHastra <a href="https://eth.blockscout.com/address/0x0e246e5fa94e90ab784b03961c35aad9999b6649" target="_blank" rel="noopener" style="color: var(--muted);">0x0e24…6649</a>, mjHastra <a href="https://eth.blockscout.com/address/0x6f5d94dc0c8bbf052abf024259d087da45ad96a1" target="_blank" rel="noopener" style="color: var(--muted);">0x6F5d…96A1</a>. The base asset behind mzUSD is wYLDS, not USDC.
+        </p>
+
+        <div class="callout" style="margin-top: 16px;">
+          <h4>Six weeks of yield, zero weeks of loss</h4>
+          <p style="font-size: 13px; margin: 4px 0 0;">
+            Six weekly distributions, 22 Oct – 26 Nov: <strong>$76.7k gross, $67.1k net</strong> of the 12.5% fee. Share price since launch: msHastra 1.0123, mjHastra 1.0264. The latest epoch annualises to <span class="hl">~11.8% Senior / ~26.4% Junior</span>; the app quoted 11.79% / 26.48% the same day. Roughly 110 Senior and 100 Junior holder addresses – one multisig holds 38% of Senior.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h4>What the chain adds to the docs</h4>
+        <ul style="font-size: 14px; line-height: 1.55; padding-left: 18px;">
+          <li><strong>The cushion is thinner than it looks.</strong> Per <a href="https://defillama.com/protocol/mezzanine" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">DefiLlama</a>, the vault holds ~$21.7M of PRIME and AUTO against ~$15.2M of stablecoin debt – $6.46M of NAV at ~3.4× leverage. Junior is 22% of NAV but <span class="hl">~6.5% of the collateral book</span>: a 6.5% markdown on PRIME/AUTO erases Junior, ~30% erases the whole stack. Slide 02 set looping against tranching; here the loop <em>is</em> the underlying.</li>
+          <li><strong>The waterfall ranks a reported number.</strong> The positions sit in strategy wallets on Morpho and Kamino, outside the tranche contracts. NAV arrives through two RedStone feeds, is submitted by a single key, and applies after a 24-hour veto window; a 3-of-5 multisig can reject it, and did once (4 Nov). The same multisig sets fees, the premium split and loss order with no timelock; upgrades carry a 48-hour delay. This is slide 02's "leveraged bet on the curator," in production.</li>
+          <li><strong>The audits are real, but of an earlier build.</strong> <a href="https://github.com/sherlock-protocol/sherlock-reports/tree/main/audits" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Sherlock</a> (Feb–Mar 2026: 1 High, 2 Medium, 7 Low), <a href="https://www.chainsecurity.com/security-audit/mezzanine-finance" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">ChainSecurity</a> (30 Apr: 1 Medium, 5 Low, 15 Info) and <a href="https://www.certora.com/reports/mezzanine-fv" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Certora</a> (Mar–Apr: 5 Medium, 10 Low, 8 Info; 11 of 23 fixed; PDF still watermarked "Draft"). All three describe a USDC-based design with three tranches. The live vault runs on wYLDS with two – and the docs do not say whether the deployed code matches an audited commit.</li>
+          <li><strong>The buffer is already procyclical.</strong> 24% of Junior shares (~$339k) and 7% of Senior (~$333k) are in the exit queue. With a constant premium share, the Junior that stays earns more per dollar – but nothing forces a refill. Mezzanine reported PRIME borrow costs on Morpho jumping from 5.5% to 15% over two November weekends (via <a href="https://linns.substack.com/p/linns-leverage-1158" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Linn's Leverage</a>); negative carry goes through the waterfall, not the execution reserve.</li>
+          <li><strong>What the May brief got wrong.</strong> It expected an Infinifi-style three-tier stablecoin stack – the design that was audited in spring 2026 – and "AI-powered" allocation. What shipped is two tranches over one levered real-world-credit strategy, and the AI language is gone from mezz.finance. Public sources name Stephen as founder, with no co-founder. More vaults are staged: PRIME, Huma and OnRe tranche contracts already exist on-chain with small or dust balances.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 24px;">
+      <h4>The takeaway</h4>
+      <p style="font-size: 18px; font-family: 'Fraunces', serif; line-height: 1.4; margin: 4px 0 0;">
+        Mezzanine closed the <em>disclosure</em> gap, not the <em>proof</em> gap. Token names, waterfall, fees and exits now check out on-chain. What an underwriter still cannot price sits outside the contracts: the curator's levered book, and the number that reports it.
+      </p>
+    </div>
+
+    <div class="footer">
+      <span>Yield Tranching · Protocol Comparison</span>
+      <span>13 / 14</span>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 14: CLOSING ========== -->
   <section class="slide closing dark">
     <div class="top-bar">
       <span class="logo" style="color: #F2EBDD;"><a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener" style="color: #F2EBDD; text-decoration: none;">Mike Blank</a></span>
@@ -1688,7 +1805,7 @@
     </h1>
 
     <p style="font-size: 17px; line-height: 1.55; max-width: 880px; margin-top: 24px; color: #D9D1C0;">
-      Royco's observation-period nuance, Infinifi's tiered deposits, Knox's fixed senior coupon, Lotus's LLTV-level loss containment with an RWA yield floor, and Mezzanine's active-management overlay each map onto a different piece of an insurance vault – but none has been through a documented default.
+      Royco's observation-period nuance, Infinifi's tiered deposits, Knox's fixed senior coupon, Lotus's LLTV-level loss containment with an RWA yield floor, and Mezzanine's per-strategy vaults over a curator-run book each map onto a different piece of an insurance vault – but none has been through a documented default. Mezzanine, live since October 2026, is the newest example: six weeks of yield distributions, and not one loss event.
     </p>
 
     <p style="font-size: 17px; line-height: 1.55; max-width: 880px; margin-top: 16px; color: #D9D1C0;">
@@ -1715,8 +1832,8 @@
     </div>
 
     <div class="footer" style="border-top: 1px solid #3a342e; margin-top: 24px;">
-      <span>May 2026 · Updated Aug 2026 ·<a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Mike Blank</a></span>
-      <span>13 / 13</span>
+      <span>May 2026 · Updated Nov 2026 ·<a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Mike Blank</a></span>
+      <span>14 / 14</span>
     </div>
   </section>
 

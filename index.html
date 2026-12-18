@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F2EBDD">
 <title>Yield Tranching Protocols – Eight Chassis Compared</title>
-<meta name="description" content="A side-by-side comparison of eight DeFi yield tranching protocols – Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 – analyzing loss waterfalls, yield mechanics, and insurance vault fit. Revised December 2026: three of the eight have now taken a real loss, plus a postscript on fixed-rate borrowing, IRIS and the cost of leaving early.">
+<meta name="description" content="A side-by-side comparison of eight DeFi yield tranching protocols – Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 – analyzing loss waterfalls, yield mechanics, and insurance vault fit. Revised December 2026: three of the eight have now been tested by a real loss, plus a postscript on fixed-rate borrowing, IRIS and the cost of leaving early.">
 <meta name="keywords" content="yield tranching, DeFi, structured finance, Royco Dawn, Infinifi, Strata, Covenant, Knox Finance, Lotus Protocol, Mezzanine, Goldfinch, Morpho Midnight, IRIS, Royco Day, Hastra, PRIME, wYLDS, OnRe, fixed-rate lending, early repayment, senior tranche, junior tranche, loss waterfall, insurance vault, protocol comparison">
 <meta name="author" content="Mike Blank">
 <meta name="robots" content="index, follow">
@@ -18,7 +18,7 @@
 <!-- Open Graph -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="Yield Tranching Protocols – Eight Chassis Compared">
-<meta property="og:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Revised Dec 2026: three of eight have now taken a real loss; new postscript on fixed-rate exits and IRIS.">
+<meta property="og:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Revised Dec 2026: three of eight have now been tested by a real loss; new postscript on fixed-rate exits and IRIS.">
 <meta property="og:url" content="https://trancheprotocol.com/">
 <meta property="og:image" content="https://trancheprotocol.com/og.png">
 <meta property="og:image:width" content="2000">
@@ -27,7 +27,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Yield Tranching Protocols – Eight Chassis Compared">
-<meta name="twitter:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Revised Dec 2026: three of eight have now taken a real loss; new postscript on fixed-rate exits and IRIS.">
+<meta name="twitter:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Revised Dec 2026: three of eight have now been tested by a real loss; new postscript on fixed-rate exits and IRIS.">
 <meta name="twitter:image" content="https://trancheprotocol.com/og.png">
 
 <!-- Structured Data -->
@@ -1262,7 +1262,7 @@
         <li><a href="#strata-covenant" class="scarred"><span class="b-top"><span class="b-num">03</span><span class="chip live">Live</span></span><span class="b-name">Strata</span><span class="b-shape">Two-tranche wrapper · now many markets</span><span class="b-loss"><span>Loss record</span><b>One Junior wiped, Sep 2026</b></span></a></li>
         <li><a href="#strata-covenant"><span class="b-top"><span class="b-num">04</span><span class="chip live">Live · tiny</span></span><span class="b-name">Covenant</span><span class="b-shape">Yield Coin / Leverage Coin per market · Monad</span><span class="b-loss"><span>Loss record</span><b>None found</b></span></a></li>
         <li><a href="#knox"><span class="b-top"><span class="b-num">05</span><span class="chip pre">Unconfirmed</span></span><span class="b-name">Knox Finance</span><span class="b-shape">Fixed-maturity three-tier · fixed Senior coupon</span><span class="b-loss"><span>Loss record</span><b>No outcomes published</b></span></a></li>
-        <li><a href="#goldfinch" class="scarred"><span class="b-top"><span class="b-num">06</span><span class="chip closed">Wound down</span></span><span class="b-name">Goldfinch V1</span><span class="b-shape">Per-loan Senior / Junior on private credit</span><span class="b-loss"><span>Loss record</span><b>~$17.9M written down</b></span></a></li>
+        <li><a href="#goldfinch" class="scarred"><span class="b-top"><span class="b-num">06</span><span class="chip closed">Wound down</span></span><span class="b-name">Goldfinch V1</span><span class="b-shape">Per-loan Senior / Junior on private credit</span><span class="b-loss"><span>Loss record</span><b>~$17.9M · 3 defaults</b></span></a></li>
         <li><a href="#lotus-mezzanine"><span class="b-top"><span class="b-num">07</span><span class="chip pre">Mainnet · empty</span></span><span class="b-name">Lotus Protocol</span><span class="b-shape">Tranched lending by LLTV · LotusUSD</span><span class="b-loss"><span>Loss record</span><b>Not yet in use</b></span></a></li>
         <li><a href="#lotus-mezzanine"><span class="b-top"><span class="b-num">08</span><span class="chip live">Live</span></span><span class="b-name">Mezzanine</span><span class="b-shape">Senior / Junior vault per curator strategy</span><span class="b-loss"><span>Loss record</span><b>None · two vaults</b></span></a></li>
         </ol>
@@ -1271,12 +1271,12 @@
       <div>
         <div class="proof-headline" style="margin-top: 0;">
           <span class="battle-label">The loss record · 18 Dec 2026</span>
-          <div class="battle-figure"><span class="num">3 of 8</span> have taken a real loss</div>
+          <div class="battle-figure"><span class="num">3 of 8</span> have been tested by a real loss</div>
           <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--label); font-weight: 500; margin-bottom: 18px;">It was 1 of 8 in May</div>
           <ul style="list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--rule); font-family: 'Fraunces', serif; font-size: 16px; line-height: 1.45; color: var(--ink);">
-            <li style="margin-bottom: 12px;"><strong style="color: var(--accent); font-weight: 500;">Goldfinch V1.</strong> Three loan defaults, 2023–24: ~$17.9M written down. Wound down in June 2026 – a closed book.</li>
-            <li style="margin-bottom: 12px;"><strong style="color: var(--accent); font-weight: 500;">Strata.</strong> Its Neutrl market, September 2026: the underlying redeemed at $0.51. The Junior tranche was reported written down to zero – and Senior still took a cut.</li>
-            <li><strong style="color: var(--accent); font-weight: 500;">Royco.</strong> Junior absorbed a drawdown when apxUSD lost its peg in June, and booked a small loss on a bitcoin market in November. Dawn is now a legacy deployment.</li>
+            <li style="margin-bottom: 12px;"><strong style="color: var(--accent); font-weight: 500;">Goldfinch V1.</strong> Three loan defaults, 2023–24: ~$17.9M of credit losses, two-thirds of it landing on the Senior Pool. Wound down in June 2026 – a closed book.</li>
+            <li style="margin-bottom: 12px;"><strong style="color: var(--accent); font-weight: 500;">Strata.</strong> Its Neutrl market, September 2026: the underlying redeemed at $0.51. The Junior tranche was written down to zero – and Senior still took a cut.</li>
+            <li><strong style="color: var(--accent); font-weight: 500;">Royco.</strong> When apxUSD lost its peg in June, Junior's share price fell to 0.42 inside a 30-day observation period. A small Junior loss was reported on a bitcoin market in November. Dawn is now a legacy deployment.</li>
           </ul>
           <p style="font-size: 13px; color: var(--muted); margin: 16px 0 0;">The other five have never applied a loss: two for want of an event, one for want of users, one for want of data, one because it is two months old.</p>
         </div>
@@ -1653,7 +1653,7 @@
             <td>No – both tokens are fungible ERC-20s</td>
             <td>Yes – 1–13 weeks on liUSD; siUSD and iUSD redeem at once while liquid reserves last</td>
             <td>Yes – fixed maturity per pool, set at deployment; position is ERC-20 transferable on secondary. Knox has since described a paid early exit for Senior</td>
-            <td>Yes – epochs: Senior exits in 1, Junior in 2, at half yield. Docs say weekly; see slide 13</td>
+            <td>Yes – weekly epochs: Senior exits in 1, Junior in 2, at half yield (a quarter on OnRe)</td>
           </tr>
           <tr>
             <td>Underlying assets</td>
@@ -1663,24 +1663,24 @@
             <td>Any collateral asset</td>
             <td>Mostly private-credit RWAs (Fasanara, New Silver – ~66% of the book), plus liquid stablecoin vaults. No Ethena</td>
             <td>Curated ERC-4626 vaults – announced on Morpho (kpk, Steakhouse), Euler, Clearstar and AlphaPing</td>
-            <td>Hastra PRIME and AUTO (HELOC and auto-loan credit), looped ~5.3× on Morpho and Kamino; OnRe ONyc (reinsurance) in the second vault</td>
+            <td>Hastra PRIME and AUTO (HELOC and auto-loan credit), looped up to ~5.3× on Morpho and Kamino; OnRe ONyc (reinsurance) in the second vault</td>
           </tr>
           <tr>
             <td>Live products</td>
             <td>None taking new capital. Borrower Pools + Senior Pool (V1) in runoff; Prime wound down by GIP-87, Jun 2026 – protocol in maintenance mode</td>
             <td>Dawn: per-market Senior / Junior tokens; the srRoyUSDC and Royco ETH vaults are withdrawal-only. Day: small Senior / Junior / liquidity markets</td>
             <td>srUSDe / jrUSDe plus five or more newer markets; srNUSD deposits suspended Sep 2026</td>
-            <td>Per-market Yield / Leverage Coin pairs on Monad mainnet; ~$37K TVL</td>
+            <td>Per-market Yield / Leverage Coin pairs on Monad mainnet; ~$20K TVL</td>
             <td>iUSD / siUSD / liUSD – $64M on Ethereum, Monad and Base (3 Dec)</td>
             <td>Eight or nine vault launches announced Apr–May 2026; nothing dated after 27 May was found</td>
             <td>Hastra Optimizer ($5.7M) and OnRe Optimizer ($6.5M), 16 Dec</td>
           </tr>
           <tr>
             <td>Loss record · Dec 2026</td>
-            <td><strong>Tested.</strong> Three defaults, 2023–24; ~$17.9M written down</td>
+            <td><strong>Tested.</strong> Three defaults, 2023–24; ~$17.9M of credit losses, ~$11.9M of it past the Backers</td>
             <td><strong>Tested.</strong> Junior absorbed a drawdown in the apyUSD market (Jun); a ~$270 Junior loss on hBTC (Nov), later recovered</td>
-            <td><strong>Tested.</strong> Neutrl market: Junior reported written down to zero, Senior impaired (Sep). No loss on srUSDe / jrUSDe</td>
-            <td>None found – at ~$37K of TVL</td>
+            <td><strong>Tested.</strong> Neutrl market: Junior written down to zero, Senior impaired (Sep). No loss on srUSDe / jrUSDe</td>
+            <td>None found – at ~$20K of TVL</td>
             <td>None – no loss event on-chain through 3 Dec</td>
             <td>Unknown – no maturity outcomes published</td>
             <td>None – share prices higher at every reading</td>
@@ -1763,14 +1763,14 @@
       <div>
         <h4>Where it stands · October – December 2026</h4>
         <div class="tiles">
-          <div class="tile"><div class="t-label">Royco TVL</div><div class="t-value">$16.0<span class="unit">M</span></div><div class="t-note">19 Oct, Dawn and Day together. Peak $25.3M on 6 Aug.</div></div>
-          <div class="tile"><div class="t-label">srRoyUSDC</div><div class="t-value">$4.9<span class="unit">M</span></div><div class="t-note">Withdrawal-only; last deposit 6 Aug. Was ~$10.7M in March.</div></div>
+          <div class="tile"><div class="t-label">Royco TVL</div><div class="t-value">$4.0<span class="unit">M</span></div><div class="t-note">18 Dec, Dawn and Day together. Peak $25.3M on 6 Aug. $3.6M of what is left is apyUSD.</div></div>
+          <div class="tile"><div class="t-label">srRoyUSDC</div><div class="t-value">$4.9<span class="unit">M</span></div><div class="t-note">On 19 Oct. Withdrawal-only; last deposit 6 Aug. Was ~$10.7M in March.</div></div>
           <div class="tile"><div class="t-label">Royco Day</div><div class="t-value">~$0.2<span class="unit">M</span></div><div class="t-note">All Ethereum Day markets, 19 Oct. Live since 15 Aug.</div></div>
         </div>
 
         <h4 style="margin-top: 26px;">The observation period, in use</h4>
         <ol class="flow">
-          <li class="hit"><strong>June 2026 · apyUSD market (Dawn).</strong> apxUSD traded below par from early June, to a daily low near $0.75. The market went into its recovery term. Royco reported Junior "absorbing the drawdown, with its share price falling to 0.42", later 0.67, with coverage near 25% against a 15% minimum. apxUSD was back at $0.988 by 5 Oct. How the term settled for Junior was not found.</li>
+          <li class="hit"><strong>June 2026 · apyUSD market (Dawn).</strong> apxUSD traded below par from early June, to a daily low near $0.75. On 3 June the market went into a 30-day observation period, with all yield redirected to Junior. On 29 June Royco reported Junior "absorbing the drawdown, with its share price falling to 0.42", later 0.67, coverage near 25% against a 15% minimum, and "no losses booked on either side for now". Its blog has not posted since. apxUSD was back at $0.988 by 5 Oct; how the term settled for Junior was not found.</li>
           <li class="hit"><strong>November 2026 · hBTC market (Day).</strong> The observation period ended on 5 Nov. Royco: "Senior stayed protected. Junior took a small loss: 0.0035 BTC, about $270." A week later Junior had "won back its loss".</li>
           <li><strong>What has not been tested.</strong> A loss large enough to run through Junior into Senior. Yearn's October review of srRoyUSDC found "no recorded loss" – share price 1.0056 in March, 1.0307 in October.</li>
         </ol>
@@ -1785,7 +1785,7 @@
     </div>
 
     <p style="font-size: 11.5px; color: var(--muted); margin-top: 14px;">
-      Sources: <a href="https://github.com/roycoprotocol/royco-dawn" target="_blank" rel="noopener" style="color: var(--muted);">royco-dawn</a> README and <a href="https://docs.royco.org/" target="_blank" rel="noopener" style="color: var(--muted);">Royco docs</a>; Yearn risk reports on <a href="https://github.com/yearn/risk-score/blob/master/reports/report/royco-srroyusdc.md" target="_blank" rel="noopener" style="color: var(--muted);">srRoyUSDC</a>, <a href="https://github.com/yearn/risk-score/blob/master/reports/report/royco-day.md" target="_blank" rel="noopener" style="color: var(--muted);">Royco Day</a> and <a href="https://github.com/yearn/risk-score/blob/master/reports/report/apyx-apxusd.md" target="_blank" rel="noopener" style="color: var(--muted);">apxUSD</a> (Oct 2026). The two loss episodes are quoted from Royco's own blog and X posts as indexed by search – the pages themselves were not opened for this revision.
+      Sources: <a href="https://github.com/roycoprotocol/royco-dawn" target="_blank" rel="noopener" style="color: var(--muted);">royco-dawn</a> README and <a href="https://docs.royco.org/" target="_blank" rel="noopener" style="color: var(--muted);">Royco docs</a>; Yearn risk reports on <a href="https://github.com/yearn/risk-score/blob/master/reports/report/royco-srroyusdc.md" target="_blank" rel="noopener" style="color: var(--muted);">srRoyUSDC</a>, <a href="https://github.com/yearn/risk-score/blob/master/reports/report/royco-day.md" target="_blank" rel="noopener" style="color: var(--muted);">Royco Day</a> and <a href="https://github.com/yearn/risk-score/blob/master/reports/report/apyx-apxusd.md" target="_blank" rel="noopener" style="color: var(--muted);">apxUSD</a> (Oct 2026). The June episode is quoted from Royco's blog, read directly: <a href="https://blog.royco.org/this-week-at-royco-6-stress-tested" target="_blank" rel="noopener" style="color: var(--muted);">5 June</a> and <a href="https://blog.royco.org/last-week-at-royco-9-the-test-continues" target="_blank" rel="noopener" style="color: var(--muted);">29 June</a>. The November hBTC figures are from Royco's X posts as indexed by search; those posts were not opened.
     </p>
 
     <div class="footer">
@@ -1975,12 +1975,12 @@
               <div class="bar-track"><div class="bar-line thin"><span class="seg junior end" style="flex: 0 0 51%;" tabindex="0" data-tip="NUSD redemption offered by Neutrl|$0.51|A 49% loss on the underlying"></span></div><span class="bar-val">$0.51</span></div>
             </div>
               </div>
-              <p class="viz-note">Neutrl paused NUSD on 13 Aug and reopened redemptions at 0.51 USDC. As reported, Strata wrote <strong>jrNUSD down to zero</strong> and passed the residual to srNUSD holders, who "receive reduced value". Strata suspended srNUSD deposits on 19 Sep. A 49% loss cannot be absorbed by a Junior cushion a fraction of that size – the waterfall ranked the loss; it could not contain it.</p>
+              <p class="viz-note">Neutrl paused NUSD on 13 Aug and reopened redemptions at 0.51 USDC. Strata wrote <strong>jrNUSD down to zero</strong> – on-chain on 18 Dec it holds 1 NUSD against 275,452 shares – and, as reported, passed the residual to srNUSD holders, who "receive reduced value". Strata suspended srNUSD deposits on 19 Sep. A 49% loss cannot be absorbed by a Junior cushion a fraction of that size – the waterfall ranked the loss; it could not contain it.</p>
             </figure>
 
             <div class="edge" style="margin-top: 20px;">
               <span class="edge-label">Scale check</span>
-              $34.7M of TVL on 11 Oct, 89% below the $326M peak of October 2025. The flagship market is untouched: srUSDe ~$17.5M, jrUSDe ~$7.2M, coverage 141%, no loss.
+              $7.2M of TVL on 18 Dec – 98% below the $326M peak of October 2025, and down from $34.7M on 11 Oct. On that date the flagship market was untouched: srUSDe ~$17.5M, jrUSDe ~$7.2M, coverage 141%, no loss. What is left is mostly USDe and USDat, ~$3.1M each. In the USDat market the cushion did its job: Junior shares are at 0.35, Senior at 1.05.
             </div>
           </div>
         </div>
@@ -1991,7 +1991,7 @@
         <div class="protocol-grid" style="grid-template-columns: 60px 1fr; padding-top: 0; border-bottom: none;">
           <div class="num">04</div>
           <div class="body">
-            <h3>Covenant<span style="color: var(--accent);">.</span> <span class="chip live">Live · ~$37K</span></h3>
+            <h3>Covenant<span style="color: var(--accent);">.</span> <span class="chip live">Live · ~$20K</span></h3>
             <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">Not branded as tranching, but the economics are equivalent – and the senior-side loss rule is genuinely novel.</p>
 
             <ul style="font-size: 13.5px; line-height: 1.55; padding-left: 18px; margin: 0;">
@@ -2008,7 +2008,7 @@
 
             <div class="edge" style="margin-top: 14px;">
               <span class="edge-label">Scale check</span>
-              Live on Monad mainnet, with markets on USD and MON collateral – and about $37K of TVL in early December. No loss was found; at that size none would make news. The "sUSDz Yield Fund" the May brief listed as live is described in Covenant's docs as forthcoming.
+              Live on Monad mainnet, with fifteen markets on USD and MON collateral – and about $20K of TVL on 18 Dec, down from $37K two weeks earlier. No loss was found; at that size none would make news. The "sUSDz Yield Fund" the May brief listed as live is described in Covenant's docs as forthcoming.
             </div>
           </div>
         </div>
@@ -2016,7 +2016,7 @@
     </div>
 
     <p style="font-size: 11.5px; color: var(--muted); margin-top: 14px;">
-      Strata mechanics, exits, TVL and coverage: <a href="https://github.com/yearn/risk-score/blob/master/reports/report/strata-srusde.md" target="_blank" rel="noopener" style="color: var(--muted);">Yearn risk report on srUSDe</a>, 11 Oct 2026. The Neutrl write-down is from press coverage (<a href="https://thedefiant.io/news/defi/neutrl-opens-nusd-redemptions-at-51-cents-as-strata-junior-tranche-faces-wipeout" target="_blank" rel="noopener" style="color: var(--muted);">The Defiant</a>, 18 Sep 2026) as indexed by search; Strata's own statement was not found. A second market, Saturn USDat, also saw its Junior token roughly halve over June–August per third-party trackers – not verified here. Covenant: its docs, <a href="https://github.com/code-423n4/2025-10-covenant" target="_blank" rel="noopener" style="color: var(--muted);">audited code</a> and DefiLlama's Monad table (3 Dec).
+      Strata mechanics, exits, TVL and coverage: <a href="https://github.com/yearn/risk-score/blob/master/reports/report/strata-srusde.md" target="_blank" rel="noopener" style="color: var(--muted);">Yearn risk report on srUSDe</a>, 11 Oct 2026. The Neutrl write-down is from press coverage (<a href="https://thedefiant.io/news/defi/neutrl-opens-nusd-redemptions-at-51-cents-as-strata-junior-tranche-faces-wipeout" target="_blank" rel="noopener" style="color: var(--muted);">The Defiant</a>, 18 Sep 2026) as indexed by search, then checked on-chain on 18 Dec: <a href="https://eth.blockscout.com/address/0xFC807058A352b61aEef6A38e2D0fC3990225E772" target="_blank" rel="noopener" style="color: var(--muted);">jrNUSD</a> reports total assets of 1 NUSD and a share price of 0.0000036; srNUSD has ~5,500 NUSD left. Strata's docs no longer list the Neutrl market and carry no statement on it. Current TVL: DefiLlama's API, 18 Dec. A second market, Saturn USDat, read on-chain the same day: <a href="https://eth.blockscout.com/address/0x011e55d2b28306458e37Ca7E997C879BB25A455D" target="_blank" rel="noopener" style="color: var(--muted);">jrUSDat</a> redeems for 0.351 USDat a share, srUSDat for 1.050. Covenant: its docs, <a href="https://github.com/code-423n4/2025-10-covenant" target="_blank" rel="noopener" style="color: var(--muted);">audited code</a> and its <a href="https://docs.covenant.finance/markets/markets" target="_blank" rel="noopener" style="color: var(--muted);">live-markets page</a> and DefiLlama's API (18 Dec).
     </p>
 
     <div class="footer">
@@ -2131,10 +2131,10 @@
             <strong>Prime</strong> was Goldfinch's single-tier wrapper over institutional private credit funds (Apollo, Ares, Golub) on Base – the pivot away from active sr/jr tranching toward a fund-of-funds model. It no longer exists. <strong>GIP-87</strong>, posted by Warbler Labs on 12 June 2026, passed on 23 June with <span class="hl">1,052,820 GFI cast 100% in favour</span> against a 250,000 quorum, winding Prime down and putting the protocol into maintenance mode.
           </p>
           <p style="font-size: 13px; margin: 10px 0 0;">
-            The cause was credit, not structure: ~$56M still outstanding across eight borrowers – two in default, six restructuring – on a ~$100M original book, against ~$1.63M of remaining TVL. Depositors report ~30% of principal recovered; the proposal itself put any further recovery at two or more years out, to be collected by a trust under a restructuring officer. Warbler put $7M of its own funds toward repayments. A 7 July update said Prime investors were redeemed automatically and the contract paused. GFI trades ~99.8% below its $32.94 January 2022 high.
+            The cause was credit, not structure: ~$56M still outstanding across eight borrowers – two in default, six restructuring – on a ~$100M original book, against ~$1.2M of remaining TVL on 18 Dec. Depositors report ~30% of principal recovered; the proposal itself put any further recovery at two or more years out, to be collected by a trust under the Foundation's restructuring officer. A 7 July update said Prime investors were redeemed in full and the contract paused. GFI trades ~99.8% below its $32.94 January 2022 high.
           </p>
           <p style="font-size: 13px; margin: 10px 0 0;">
-            <strong>Why the V1 data still stands.</strong> Where a pool had Backer capital, it was written off ahead of the Senior Pool – the waterfall ranked the loss as specified. What failed was underwriting the collateral, not ranking the loss. That is the distinction to carry into any insurance-vault design: tranching allocates losses, it does not prevent them.
+            <strong>What the V1 data shows.</strong> The waterfall ranked each loss as specified – and then someone outside it paid anyway. One loan had no Backer tranche at all. In the second, the sponsor made outside lenders whole. By the third the sponsor did not, and a token sale that passed on its third vote returned about 20 cents on the dollar. Two lessons for any insurance-vault design: tranching allocates losses, it does not prevent them – and a Senior tranche sold as safe puts the sponsor on the hook for as long as it can pay.
           </p>
         </div>
       </div>
@@ -2143,25 +2143,27 @@
         <h4>Three documented defaults · The first real-world test</h4>
 
         <figure class="viz grow" aria-labelledby="gf-t" style="margin: 12px 0 22px;">
-          <p class="viz-title" id="gf-t">Written down, out of each pool</p>
+          <p class="viz-title" id="gf-t">Where the waterfall put each loss</p>
           <ul class="legend">
-            <li><span class="sw junior"></span>Written down</li>
+            <li><span class="sw junior"></span>Backers (first loss)</li>
+            <li><span class="sw senior"></span>Senior Pool</li>
             <li><span class="sw track"></span>Rest of the pool</li>
           </ul>
           <div class="bars">
             <div class="bar-row">
-              <div class="b-label">Tugende Kenya<small>Aug 2023</small></div>
-              <div class="bar-track"><div class="bar-line" style="flex: 0 1 16%;"><span class="seg junior end" style="flex: 1;" tabindex="0" data-tip="Tugende Kenya|$5.0M of $5.0M|Written down in full"></span></div><span class="bar-val">$5.0M <small>of $5.0M</small></span></div>
+              <div class="b-label">Tugende Kenya<small>2023 · no Backers</small></div>
+              <div class="bar-track"><div class="bar-line" style="flex: 0 1 16%;"><span class="seg senior end" style="flex: 1;" tabindex="0" data-tip="Tugende Kenya · Senior Pool|$5.0M of $5.0M|Made before tranched pools: no Backer capital in the loan"></span></div><span class="bar-val">$5.0M <small>of $5.0M</small></span></div>
             </div>
             <div class="bar-row">
               <div class="b-label">Stratos<small>Oct 2023</small></div>
-              <div class="bar-track"><div class="bar-line" style="flex: 0 1 64%;"><span class="seg junior" style="flex: 0 0 35%;" tabindex="0" data-tip="Stratos|$7.0M of $20.0M|REZI $5M and POKT $2M marked to zero"></span><span class="seg track end" style="flex: 1;"></span></div><span class="bar-val">$7.0M <small>of $20.0M</small></span></div>
+              <div class="bar-track"><div class="bar-line" style="flex: 0 1 64%;"><span class="seg junior" style="flex: 0 0 20%;" tabindex="0" data-tip="Stratos · Backers|~$4.0M|The whole Backer tranche ($3.99M)"></span><span class="seg senior" style="flex: 0 0 15%;" tabindex="0" data-tip="Stratos · Senior Pool|~$3.0M|The part of the $7.0M the Backer tranche could not cover"></span><span class="seg track end" style="flex: 1;"></span></div><span class="bar-val">$7.0M <small>of $20.0M</small></span></div>
             </div>
             <div class="bar-row">
               <div class="b-label">Lend East<small>Apr 2024</small></div>
-              <div class="bar-track"><div class="bar-line" style="flex: 0 1 32.5%;"><span class="seg junior" style="flex: 0 0 58.1%;" tabindex="0" data-tip="Lend East|$5.9M of $10.15M|After a $4.25M settlement"></span><span class="seg track end" style="flex: 1;"></span></div><span class="bar-val">$5.9M <small>of $10.15M</small></span></div>
+              <div class="bar-track"><div class="bar-line" style="flex: 0 1 32.5%;"><span class="seg junior" style="flex: 0 0 20%;" tabindex="0" data-tip="Lend East · Backers|~$2.0M|The whole Backer tranche ($2.03M)"></span><span class="seg senior" style="flex: 0 0 38.1%;" tabindex="0" data-tip="Lend East · Senior Pool|~$3.9M|If the $4.25M Lend East offered is paid"></span><span class="seg track end" style="flex: 1;"></span></div><span class="bar-val">$5.9M <small>of $10.15M</small></span></div>
             </div>
           </div>
+          <p class="viz-note">Bar length is pool size. Then money arrived from outside the waterfall in all three – see the last column below.</p>
         </figure>
 
         <div class="table-wrap">
@@ -2169,51 +2171,51 @@
           <thead>
             <tr>
               <th>Default</th>
-              <th>Pool size</th>
-              <th>Total writedown</th>
-              <th>Backer wiped</th>
-              <th>Senior portion</th>
-              <th>Off-protocol</th>
+              <th>Senior / Backers</th>
+              <th>Credit loss</th>
+              <th>Waterfall: Backers</th>
+              <th>Waterfall: Senior Pool</th>
+              <th>Paid from outside</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Tugende Kenya<br><span style="font-size: 11px; color: var(--muted); font-family: 'Inter', sans-serif;">Aug 2023</span></td>
-              <td data-label="Pool size">$5.0M</td>
-              <td data-label="Total writedown">$5.0M (full)</td>
-              <td data-label="Backer wiped">~$1.0M</td>
-              <td data-label="Senior portion">~$4.0M (3.95% NAV)</td>
-              <td data-label="Off-protocol">DAO: $1M USDC from treasury</td>
+              <td>Tugende Kenya<br><span style="font-size: 11px; color: var(--muted); font-family: 'Inter', sans-serif;">Written down 2023</span></td>
+              <td data-label="Senior / Backers">$5.0M / none</td>
+              <td data-label="Credit loss">$5.0M (written to zero)</td>
+              <td data-label="Waterfall: Backers">$0 – no Backer tranche</td>
+              <td data-label="Waterfall: Senior Pool">$5.0M (6.3% of NAV)</td>
+              <td data-label="Paid from outside">DAO treasury: $1.0M USDC to the Senior Pool (GIP-52)</td>
             </tr>
             <tr>
               <td>Stratos<br><span style="font-size: 11px; color: var(--muted); font-family: 'Inter', sans-serif;">Oct 2023</span></td>
-              <td data-label="Pool size">$20.0M</td>
-              <td data-label="Total writedown">$7.0M (REZI + POKT to $0)</td>
-              <td data-label="Backer wiped">~$4.0M (full junior)</td>
-              <td data-label="Senior portion">~$3.0M</td>
-              <td data-label="Off-protocol">Warbler Labs backstopped both</td>
+              <td data-label="Senior / Backers">$15.96M / $3.99M</td>
+              <td data-label="Credit loss">$7.0M (REZI $5M, POKT $2M)</td>
+              <td data-label="Waterfall: Backers">~$4.0M (whole tranche)</td>
+              <td data-label="Waterfall: Senior Pool">~$3.0M</td>
+              <td data-label="Paid from outside">Warbler Labs: Senior Pool repaid in full; outside Backers got principal back</td>
             </tr>
             <tr>
               <td>Lend East<br><span style="font-size: 11px; color: var(--muted); font-family: 'Inter', sans-serif;">Apr 2024</span></td>
-              <td data-label="Pool size">$10.15M</td>
-              <td data-label="Total writedown">$5.9M (after $4.25M repaid)</td>
-              <td data-label="Backer wiped">~$2.0M</td>
-              <td data-label="Senior portion">~$3.9M</td>
-              <td data-label="Off-protocol">None announced</td>
+              <td data-label="Senior / Backers">$8.12M / $2.03M</td>
+              <td data-label="Credit loss">~$5.9M (if $4.25M is repaid)</td>
+              <td data-label="Waterfall: Backers">~$2.0M (whole tranche)</td>
+              <td data-label="Waterfall: Senior Pool">~$3.9M</td>
+              <td data-label="Paid from outside">DAO sold GFI: $1.16M, about 20¢ per dollar lost (GIP-67)</td>
             </tr>
             <tr class="total">
               <td>Total</td>
-              <td data-label="Pool size">$35.15M</td>
-              <td data-label="Total writedown">~$17.9M</td>
-              <td data-label="Backer wiped">~$7.0M (gross)</td>
-              <td data-label="Senior portion">~$10.9M</td>
-              <td data-label="Off-protocol">–</td>
+              <td data-label="Senior / Backers">$29.1M / $6.0M</td>
+              <td data-label="Credit loss">~$17.9M</td>
+              <td data-label="Waterfall: Backers">~$6.0M</td>
+              <td data-label="Waterfall: Senior Pool">~$11.9M</td>
+              <td data-label="Paid from outside">At least ~$5.1M</td>
             </tr>
           </tbody>
         </table>
         </div>
         <p style="font-size: 11.5px; color: var(--muted); margin-top: 8px;">
-          *Approximate figures based on public defaults documentation. <strong>The Backer / Senior split is this deck's estimate and is under review.</strong> Goldfinch's forum updates, as indexed by search, suggest the Tugende facility predated tranched pools and was funded by the Senior Pool alone – the $1M being the DAO treasury's contribution – and they give no tranche split for Stratos or Lend East, where the $4.25M was a proposed settlement. The totals written down are the firmer numbers; treat ~$7.0M of Backer loss as an upper bound until the forum threads are re-read.
+          Source: Goldfinch's governance forum, read directly on 18 Dec 2026. Tranche sizes are Warbler Labs' <a href="https://gov.goldfinch.finance/t/warbler-s-first-community-risk-review/1875" target="_blank" rel="noopener">October 2023 table</a>. <a href="https://gov.goldfinch.finance/t/update-on-the-tugende-kenya-facility/1809" target="_blank" rel="noopener">Tugende</a> "was made entirely with Senior Pool capital"; a restructuring was expected to recover part of it. <a href="https://gov.goldfinch.finance/t/update-on-stratos-pool/1865" target="_blank" rel="noopener">Stratos</a>: the Senior Pool's $16.0M came back in December 2023 – $13.04M from a loan sold at par, ~$2.96M from Warbler – and the backstop excluded Warbler's and Stratos's own Backer stakes. <a href="https://gov.goldfinch.finance/t/update-on-lend-east-pool/1957" target="_blank" rel="noopener">Lend East</a>: the <a href="https://gov.goldfinch.finance/t/gip-67-new-proposal-for-using-gfi-to-help-with-principal-loss/2010" target="_blank" rel="noopener">GFI sale</a> paid $759,586 to the Senior Pool and $398,439 to Backers in January 2025; whether the $4.25M was ever repaid is not on the forum. The waterfall columns are this deck's arithmetic: loss against tranche size. <strong>~$17.9M is a floor</strong> – eight more pools ($64M face) were outstanding in mid-2024, Almavest and Cauris were in restructuring talks by April 2025, and no loss figures for them are published there.
         </p>
       </div>
     </div>
@@ -2246,8 +2248,8 @@
         <div class="protocol-grid" style="grid-template-columns: 60px 1fr; padding-top: 0; border-bottom: none;">
           <div class="num">07</div>
           <div class="body">
-            <h3>Lotus Protocol<span style="color: var(--accent);">.</span><span class="prelaunch-badge">On mainnet · ~$11 TVL</span></h3>
-            <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">Tranched <em>lending</em>, not tranched wrapping – with an RWA yield floor under Senior. The core contract went onto Ethereum around 16 Nov 2026 and one market – cbBTC against LotusUSD, eight tranches – followed around 2 Dec. It held about $12, with $4.30 borrowed. The DefiLlama adapter that lists it says so itself: "deployment coverage, not a claim of a public launch or significant usage." Founder/CEO: David Reising.</p>
+            <h3>Lotus Protocol<span style="color: var(--accent);">.</span><span class="prelaunch-badge">On mainnet · ~$10 TVL</span></h3>
+            <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">Tranched <em>lending</em>, not tranched wrapping – with an RWA yield floor under Senior. The core contract went onto Ethereum around 16 Nov 2026 and one market – cbBTC against LotusUSD, eight tranches – followed around 2 Dec. It has never held more than about $12; on 18 Dec DefiLlama showed $6 of cbBTC and $2 borrowed. The DefiLlama adapter that lists it says so itself: "deployment coverage, not a claim of a public launch or significant usage." Founder/CEO: David Reising.</p>
 
             <ul style="font-size: 13.5px; line-height: 1.55; padding-left: 18px; margin: 0;">
               <li><strong>Connected LLTV-ordered tranches inside one market:</strong> as deployed, a market = loan token + risk engine + liquidation module + a tranche list; each tranche = collateral + oracle + one LLTV. The first market runs eight, from 80% to 95%.</li>
@@ -2271,15 +2273,15 @@
         <div class="protocol-grid" style="grid-template-columns: 60px 1fr; padding-top: 0; border-bottom: none;">
           <div class="num">08</div>
           <div class="body">
-            <h3>Mezzanine<span style="color: var(--accent);">.</span><span class="prelaunch-badge">Live · two vaults · $12.2M</span></h3>
+            <h3>Mezzanine<span style="color: var(--accent);">.</span><span class="prelaunch-badge">Live · two vaults · $12.8M</span></h3>
             <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">"Tranche Anything" – a separate Senior / Junior vault for each strategy, run by a curator. Contracts deployed 12 Oct 2026; public launch 5 Nov. Founded by Stephen (<em>@phtevenstrong</em>) of DeFi Dojo; contracts built by Woof; operating entity Mezzanine Foundation.</p>
 
             <ul style="font-size: 13.5px; line-height: 1.55; padding-left: 18px; margin: 0;">
               <li><strong>One strategy, one vault:</strong> each vault has its own base token, tranche tokens, NAV, fees and reserve. Losses stay inside that vault's stack – <span class="hl">no protocol-wide pool</span>. Naming: <em>mx</em> (base) / <em>ms</em> / <em>mz</em> / <em>mj</em> + vault name.</li>
               <li><strong>Stack:</strong> Junior (first loss) → optional Mezzanine tranche → Senior → a non-yielding "super-senior" base token that absorbs last. Losses cut token value, not balances.</li>
               <li><strong>Yield:</strong> net yield = a base reward shared pro rata by TVL + a risk premium paid only to the subordinate tranche. Fees come off yield first: 20% performance (10% introductory) + 2.5% protocol.</li>
-              <li><strong>Exits:</strong> epochs – weekly, per the docs. Senior waits one epoch, Junior two; an exiting position earns half yield and <em>stays in its loss position</em> until paid. Payout is in wYLDS, redeemed to USDC through Hastra.</li>
-              <li><strong>First vault – Hastra Optimizer:</strong> USDC or wYLDS in; capital goes into Hastra PRIME and AUTO – tokens backed by Figure's HELOC lending pool and by near-prime auto loans – and is looped on Morpho (Ethereum) and Kamino (Solana). Curator: Tetration, named in the app but not in the docs. $5.7M on 16 Dec.</li>
+              <li><strong>Exits:</strong> weekly epochs, per the docs and the contract. Senior waits one epoch, Junior two; an exiting position earns half yield and <em>stays in its loss position</em> until paid. Payout is in wYLDS, redeemed to USDC through Hastra.</li>
+              <li><strong>First vault – Hastra Optimizer:</strong> USDC or wYLDS in; capital goes into Hastra PRIME and AUTO – tokens backed by Figure's HELOC lending pool and by near-prime auto loans – plus, since December, Hastra SMB, and is looped on Morpho (Ethereum) and Kamino (Solana). Curator: Tetration, named in the app but not in the docs. $5.7M on 16 Dec.</li>
               <li><strong>Second vault – OnRe Optimizer (9 Dec):</strong> the same wrapper over ONyc, OnRe's tokenized reinsurance yield, borrowed against in USDC. $6.5M within a week – already the larger of the two, with a thinner Junior (12% of the vault against Hastra's 24%).</li>
               <li><strong>Reviews:</strong> Sherlock, ChainSecurity and Certora formal verification – one High, since fixed, and no Criticals. All three reviewed an earlier USDC-based, three-tranche build. ChainSecurity's own summary: "governance-controlled rather than trustless."</li>
             </ul>
@@ -2388,11 +2390,11 @@
         <div class="strip" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
           <div class="s-cell hot"><h5>Yes – a real loss ran through it</h5><div class="tags"><span>Goldfinch V1 · 2023–24</span><span>Strata · Sep 2026</span><span>Royco · Jun and Nov 2026</span></div></div>
           <div class="s-cell"><h5>Live, never used</h5><div class="tags"><span>Infinifi</span><span>Mezzanine</span><span>Covenant</span></div></div>
-          <div class="s-cell"><h5>Nothing to test yet</h5><div class="tags"><span>Lotus · ~$11 TVL</span><span>Knox · no outcomes published</span></div></div>
+          <div class="s-cell"><h5>Nothing to test yet</h5><div class="tags"><span>Lotus · ~$10 TVL</span><span>Knox · no outcomes published</span></div></div>
         </div>
         <ul class="cols-2">
           <li><strong>Every loss so far came from the underlying,</strong> not from the tranching contract: defaulted borrowers, a depegged dollar, a synthetic dollar redeemed at 51 cents.</li>
-          <li><strong>Where there was a Junior, it went first.</strong> The order held. In two of three it was not enough – Goldfinch's Senior Pool and Strata's srNUSD holders took losses too.</li>
+          <li><strong>Where there was a Junior, it went first.</strong> The order held. In two of three it was not enough – Goldfinch's Senior Pool and Strata's srNUSD holders were hit too. At Goldfinch the sponsor and the DAO then paid part of it back, outside the waterfall.</li>
           <li><strong>Size of cushion against size of shock</strong> is the whole question. Against a 49% loss, a 20% Junior still leaves Senior down about 36%.</li>
           <li><strong>The untested five are not safer.</strong> They are unobserved. Infinifi's and Mezzanine's books are now mostly private credit and reinsurance, where losses arrive late and all at once.</li>
         </ul>
@@ -2427,14 +2429,14 @@
         </div>
         <div class="bar-row">
           <div class="b-label">18 Nov 2026<small>all-time high</small></div>
-          <div class="bar-track"><div class="bar-line"><span class="seg ink end" style="flex: 0 0 100%;" tabindex="0" data-tip="18 Nov 2026|~$228M|All-time high per DefiLlama"></span></div><span class="bar-val">$228M</span></div>
+          <div class="bar-track"><div class="bar-line"><span class="seg ink end" style="flex: 0 0 100%;" tabindex="0" data-tip="18 Nov 2026|~$229M|All-time high per DefiLlama"></span></div><span class="bar-val">$229M</span></div>
         </div>
         <div class="bar-row">
-          <div class="b-label">7 Dec 2026<small>latest reading</small></div>
-          <div class="bar-track"><div class="bar-line"><span class="seg ink end" style="flex: 0 0 88.7%;" tabindex="0" data-tip="7 Dec 2026|~$203M|About 96% of it on Ethereum; ~$91M of loans outstanding"></span></div><span class="bar-val">$203M</span></div>
+          <div class="b-label">18 Dec 2026<small>latest reading</small></div>
+          <div class="bar-track"><div class="bar-line"><span class="seg ink end" style="flex: 0 0 89.7%;" tabindex="0" data-tip="18 Dec 2026|~$205M|About 96% of it on Ethereum; ~$112M of loans outstanding"></span></div><span class="bar-val">$205M</span></div>
         </div>
       </div>
-      <p class="viz-note">Roughly a hundredfold in four months. DefiLlama counts collateral sitting in the Midnight contract, not the amount lent: loans outstanding were ~$91M on 7 Dec, with ~96% of TVL on Ethereum. The wider Morpho network it plugs into was ~$8.4B on 16 Dec (it was ~$7.6B in August).</p>
+      <p class="viz-note">Roughly a hundredfold in four months. DefiLlama counts collateral sitting in the Midnight contract, not the amount lent: loans outstanding were ~$112M on 18 Dec, with ~96% of TVL on Ethereum. The wider Morpho network it plugs into was ~$8.4B on 16 Dec (it was ~$7.6B in August).</p>
     </figure>
 
     <div class="two-col" style="margin-top: 28px;">
@@ -2467,7 +2469,7 @@
     </div>
 
     <p style="font-size: 11.5px; color: var(--muted); margin-top: 12px;">
-      Sources: TVL, all-time high, loans outstanding and chain split from <a href="https://defillama.com/protocol/morpho-midnight" target="_blank" rel="noopener" style="color: var(--muted);">DefiLlama</a> as indexed 7 Dec 2026; Ethereum, USDT and Arbitrum dates from launch coverage; contract behaviour and the vault adapter from <a href="https://github.com/morpho-org/midnight" target="_blank" rel="noopener" style="color: var(--muted);">morpho-org/midnight</a> and <a href="https://github.com/morpho-org/vault-v2" target="_blank" rel="noopener" style="color: var(--muted);">morpho-org/vault-v2</a>, read 18 Dec 2026.
+      Sources: TVL, all-time high, loans outstanding and chain split from <a href="https://defillama.com/protocol/morpho-midnight" target="_blank" rel="noopener" style="color: var(--muted);">DefiLlama</a>'s API, read 18 Dec 2026; Ethereum, USDT and Arbitrum dates from launch coverage; contract behaviour and the vault adapter from <a href="https://github.com/morpho-org/midnight" target="_blank" rel="noopener" style="color: var(--muted);">morpho-org/midnight</a> and <a href="https://github.com/morpho-org/vault-v2" target="_blank" rel="noopener" style="color: var(--muted);">morpho-org/vault-v2</a>, read 18 Dec 2026.
     </p>
 
     <div class="footer">
@@ -2486,16 +2488,17 @@
     <hr class="rule">
 
     <p style="font-size: 14px; color: var(--muted); margin-top: 0;">
-      <em>Added 28 Nov 2026. Mezzanine published <a href="https://docs.mezz.finance/" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">full documentation</a> (last edited 2 Nov) and opened its first vault, the Hastra Optimizer, to the public on 5 Nov. The claims below were checked against the deployed contracts (Ethereum block 26,515,371, 28 Nov 2026), the three published audit reports, DefiLlama and Hastra's own help centre. It moves from "undisclosed" to "live" – and stays on the untested side of this deck: <a href="https://eth.blockscout.com/address/0xd068f54ec22726ba7102aa425b7845752bed46e4" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">no loss has ever been applied</a>. <strong>Revised 18 Dec 2026:</strong> the December figures below come from DefiLlama's adapter runs, because the block explorer used in November could not be reached for this revision.</em>
+      <em>Added 28 Nov 2026. Mezzanine published <a href="https://docs.mezz.finance/" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">full documentation</a> (last edited 2 Nov) and opened its first vault, the Hastra Optimizer, to the public on 5 Nov. The claims below were checked against the deployed contracts (Ethereum block 26,515,371, 28 Nov 2026), the three published audit reports, DefiLlama and Hastra's own help centre. It moves from "undisclosed" to "live" – and stays on the untested side of this deck: <a href="https://eth.blockscout.com/address/0xd068f54ec22726ba7102aa425b7845752bed46e4" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">no loss has ever been applied</a>. <strong>Revised 18 Dec 2026:</strong> December net assets, debt and collateral below are from DefiLlama's API, tranche sizes and yields from its adapter runs, and the epoch length was re-read on-chain.</em>
     </p>
 
-    <h4 style="margin-top: 22px;">Since then · 16 Dec 2026</h4>
+    <h4 style="margin-top: 22px;">Since then · to 18 Dec 2026</h4>
     <div class="tiles">
-      <div class="tile"><div class="t-label">In the tranches</div><div class="t-value">$12.2<span class="unit">M</span></div><div class="t-note">Up from $6.5M on 28 Nov. Two vaults now.</div></div>
-      <div class="tile"><div class="t-label">New vault</div><div class="t-value">OnRe</div><div class="t-note">Reinsurance yield (ONyc), live 9 Dec. $6.5M in a week.</div></div>
-      <div class="tile hot"><div class="t-label">Hastra leverage</div><div class="t-value">~5.3<span class="unit">×</span></div><div class="t-note">Was ~3.4×. $29.9M of collateral on $24.3M of debt.</div></div>
+      <div class="tile"><div class="t-label">In the tranches</div><div class="t-value">$12.8<span class="unit">M</span></div><div class="t-note">18 Dec, net of debt. Up from $6.5M on 28 Nov. Two vaults now.</div></div>
+      <div class="tile"><div class="t-label">New vault</div><div class="t-value">OnRe</div><div class="t-note">Reinsurance yield (ONyc), live 9 Dec. $14.3M of ONyc held by 18 Dec.</div></div>
+      <div class="tile hot"><div class="t-label">Hastra leverage · 12 Dec</div><div class="t-value">~5.3<span class="unit">×</span></div><div class="t-note">Was ~3.4×. $29.9M of collateral on $24.3M of debt.</div></div>
       <div class="tile hot"><div class="t-label">Junior, of the real book</div><div class="t-value">~4.5<span class="unit">%</span></div><div class="t-note">Was ~6.5%. A 4.5% markdown erases it.</div></div>
     </div>
+    <p class="viz-note" style="margin-top: 10px;">Both vaults on 18 Dec, from DefiLlama's API: $46.0M of collateral – PRIME $22.0M, ONyc $14.3M, SMB $5.3M, AUTO $3.5M – against $33.2M of debt. That is 3.6× across the protocol; the newer OnRe vault runs less leverage than Hastra.</p>
 
     <figure class="viz" aria-labelledby="mz-split-t" style="margin-top: 26px;">
       <p class="viz-title" id="mz-split-t">The same Junior, measured two ways · Hastra Optimizer</p>
@@ -2509,13 +2512,13 @@
         <span class="senior" style="flex: 0 0 76.3%;" tabindex="0" data-tip="Senior · msHastra|$4.36M · 76.3% of NAV|16 Dec 2026">76.3%</span>
         <span class="junior" style="flex: 1;" tabindex="0" data-tip="Junior · mjHastra|$1.36M · 23.7% of NAV|16 Dec 2026">23.7%</span>
       </div>
-      <div class="split-cap" style="margin-top: 16px;"><span>As the collateral sees it</span><b>~$29.9M of PRIME and AUTO</b></div>
+      <div class="split-cap" style="margin-top: 16px;"><span>As the collateral sees it</span><b>~$29.9M of PRIME, SMB and AUTO</b></div>
       <div class="split" role="img" aria-label="Borrowed about 81 percent, Senior about 14.6 percent, Junior about 4.5 percent of the collateral book">
-        <span class="neutral" style="flex: 0 0 80.9%;" tabindex="0" data-tip="Borrowed against the collateral|~$24.3M · ~81%|Stablecoin debt on Morpho and Kamino, 11 Dec">~81% borrowed</span>
+        <span class="neutral" style="flex: 0 0 80.9%;" tabindex="0" data-tip="Borrowed against the collateral|~$24.3M · ~81%|Stablecoin debt on Morpho and Kamino, 12 Dec">~81% borrowed</span>
         <span class="senior" style="flex: 0 0 14.6%;" tabindex="0" data-tip="Senior|$4.36M · ~14.6% of the book|">14.6%</span>
         <span class="junior tight" style="flex: 1;" tabindex="0" data-tip="Junior – first loss|$1.36M · ~4.5% of the book|A 4.5% markdown erases it; ~19% erases the stack"></span>
       </div>
-      <p class="viz-note">Tranche sizes from DefiLlama's yield-adapter run of 16 Dec; collateral and debt from its TVL-adapter run of 11 Dec. Junior is the thin sliver at the right of the lower bar: ~4.5%.</p>
+      <p class="viz-note">Tranche sizes from DefiLlama's yield-adapter run of 16 Dec; collateral and debt from DefiLlama's TVL series for 12 Dec, before it counted the OnRe vault. Junior is the thin sliver at the right of the lower bar: ~4.5%.</p>
     </figure>
 
     <div class="two-col" style="margin-top: 28px;">
@@ -2541,10 +2544,10 @@
               <td data-label="Docs say">10% introductory performance + 2.5% protocol; 0.01% on withdrawal</td>
               <td data-label="Chain shows">Matches: 1,000 / 250 / 1 bps</td>
             </tr>
-            <tr class="flag">
+            <tr>
               <td>Exits</td>
               <td data-label="Docs say">One-week epoch; Senior 1, Junior 2; half yield while exiting</td>
-              <td data-label="Chain shows">Matched on 28 Nov: 603,900 s; delays 1 / 2; 5,000 bps. On 10 Dec the author of DefiLlama's yield adapter read 85,500 s – "about 23.75h, not the 'one week' in the docs"</td>
+              <td data-label="Chain shows">Matches: 603,900 s; delays 1 / 2; 5,000 bps on 28 Nov. Epoch re-read on 18 Dec: still 603,900 s on both vaults, no change pending</td>
             </tr>
             <tr class="flag">
               <td>Risk premium</td>
@@ -2592,8 +2595,8 @@
       <div>
         <h4>What the chain adds to the docs</h4>
         <ul style="font-size: 14px; line-height: 1.55; padding-left: 18px;">
-          <li><strong>The cushion is thinner than it looks – and got thinner.</strong> On 28 Nov, per <a href="https://defillama.com/protocol/mezzanine" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">DefiLlama</a>, the vault held ~$21.7M of PRIME and AUTO against ~$15.2M of debt: ~3.4× leverage, Junior at ~6.5% of the book. By 11 Dec it was ~$29.9M against ~$24.3M: <span class="hl">~5.3×, Junior at ~4.5%</span>. NAV fell while the borrowing grew. A 4.5% markdown on PRIME/AUTO now erases Junior; ~19% erases the whole stack (it was ~30%). Slide 02 set looping against tranching; here the loop <em>is</em> the underlying.</li>
-          <li><strong>A second vault, a different risk.</strong> The OnRe Optimizer wraps ONyc – tokenized reinsurance premium – and borrows USDC against it: $5.24M of collateral on $2.80M of debt on 11 Dec. Its Junior is 11.6% of the vault, half Hastra's share. An insurance vault reading this deck should note the irony: here reinsurance is the <em>underlying</em>, and the tranche is the wrapper.</li>
+          <li><strong>The cushion is thinner than it looks – and got thinner.</strong> On 28 Nov, per <a href="https://defillama.com/protocol/mezzanine" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">DefiLlama</a>, the vault held ~$21.7M of PRIME and AUTO against ~$15.2M of debt: ~3.4× leverage, Junior at ~6.5% of the book. By 12 Dec it was ~$29.9M against ~$24.3M: <span class="hl">~5.3×, Junior at ~4.5%</span>. NAV fell while the borrowing grew. A 4.5% markdown on PRIME/AUTO now erases Junior; ~19% erases the whole stack (it was ~30%). Slide 02 set looping against tranching; here the loop <em>is</em> the underlying.</li>
+          <li><strong>A second vault, a different risk.</strong> The OnRe Optimizer wraps ONyc – tokenized reinsurance premium – and borrows USDC against it: $5.24M of collateral on $2.80M of debt on 11 Dec, and $14.3M of ONyc by 18 Dec. Its Junior is 11.6% of the vault, half Hastra's share. An insurance vault reading this deck should note the irony: here reinsurance is the <em>underlying</em>, and the tranche is the wrapper.</li>
           <li><strong>The waterfall ranks a reported number.</strong> The positions sit in strategy wallets on Morpho and Kamino, outside the tranche contracts. NAV arrives through two RedStone feeds, is submitted by a single key, and applies after a 24-hour veto window; a 3-of-5 multisig can reject it, and did once (4 Nov). The same multisig sets fees, the premium split and loss order with no timelock; upgrades carry a 48-hour delay. This is slide 02's "leveraged bet on the curator," in production.</li>
           <li><strong>The audits are real, but of an earlier build.</strong> <a href="https://github.com/sherlock-protocol/sherlock-reports/tree/main/audits" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Sherlock</a> (Feb–Mar 2026: 1 High, 2 Medium, 7 Low), <a href="https://www.chainsecurity.com/security-audit/mezzanine-finance" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">ChainSecurity</a> (30 Apr: 1 Medium, 5 Low, 15 Info) and <a href="https://www.certora.com/reports/mezzanine-fv" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Certora</a> (Mar–Apr: 5 Medium, 10 Low, 8 Info; 11 of 23 fixed; PDF still watermarked "Draft"). All three describe a USDC-based design with three tranches. The live vault runs on wYLDS with two – and the docs do not say whether the deployed code matches an audited commit.</li>
           <li><strong>The buffer is already procyclical.</strong> On 28 Nov, 24% of Junior shares (~$339k) and 7% of Senior (~$333k) were in the exit queue. With a constant premium share, the Junior that stays earns more per dollar – but nothing forces a refill. Mezzanine reported PRIME borrow costs on Morpho jumping from 5.5% to 15% over two November weekends (via <a href="https://linns.substack.com/p/linns-leverage-1158" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Linn's Leverage</a>); negative carry goes through the waterfall, not the execution reserve.</li>
@@ -2605,7 +2608,7 @@
     <div class="callout" style="margin-top: 24px;">
       <h4>The takeaway</h4>
       <p style="font-size: 18px; font-family: 'Fraunces', serif; line-height: 1.4; margin: 4px 0 0;">
-        Mezzanine closed the <em>disclosure</em> gap, not the <em>proof</em> gap. Token names, waterfall and fees check out on-chain. What an underwriter still cannot price sits outside the contracts: the curator's levered book, and the number that reports it. In two weeks that book took on $9M more debt, and no tranche holder voted on it.
+        Mezzanine closed the <em>disclosure</em> gap, not the <em>proof</em> gap. Token names, waterfall and fees check out on-chain. What an underwriter still cannot price sits outside the contracts: the curator's levered book, and the number that reports it. In three weeks the protocol's borrowing went from $15M to $33M, and no tranche holder voted on it.
       </p>
     </div>
 
@@ -2711,7 +2714,7 @@
         <ul style="font-size: 13.5px; line-height: 1.55; padding-left: 18px; margin: 0;">
           <li><strong>The bond is a junior tranche – for rate risk.</strong> It is sized as debt × a per-day slope × days: for USDC about <span class="hl">0.25% of principal on a 30-day loan</span>, 0.75% on 90 days. That covers a floating rate averaging roughly three points above the quote for the whole term.</li>
           <li><strong>Past the bond, the rate floats.</strong> A bond that can no longer cover the gap is liquidated, after which "the borrower's loan position sits on the underlying venue getting variable interest rate." And: "In case of bad bond, borrower bears the bad bond." The rate is fixed up to the cushion, not beyond it – the same sentence this deck writes about every senior tranche.</li>
-          <li><strong>Leaving early is not solved here either.</strong> The contract's own note: "Early repay still owes fixed interest through maturity." Charging only for days used is, in IRIS's words, "the direction we're heading next."</li>
+          <li><strong>Leaving early is not solved here either.</strong> The contract's own note: "Early repay still owes fixed interest through maturity." Its <a href="https://docs.iris.credit/home/introduction/how-it-works" target="_blank" rel="noopener" class="ln">docs</a> spell it out: "Repaying on day 10 of a 30-day loan returns your collateral sooner and still costs 30 days of interest." Charging only for days used is, in IRIS's words, "the direction we're heading next."</li>
           <li><strong>Live, small, unranked.</strong> Mainnet deployment is recorded on 5 Nov and IRIS dates launch to 10 Nov 2026. Collateral: wstETH, cbBTC, WBTC; loans in USDC and USDT. Credit and liquidation risk stay with the venue. Two audits (Hexens, Guardian) predate the SparkLend adapter. No volume or loan count has been published.</li>
         </ul>
       </div>
@@ -2746,7 +2749,7 @@
         <tr>
           <td>Mezzanine</td>
           <td data-label="To leave early">Join the queue: Senior waits one epoch, Junior two</td>
-          <td data-label="What it costs">Half yield while waiting – and still in the loss position until paid</td>
+          <td data-label="What it costs">Half the yield while waiting on Hastra, a quarter on OnRe – and still in the loss position until paid</td>
         </tr>
         <tr>
           <td>Infinifi · liUSD</td>
@@ -2807,11 +2810,11 @@
       </div>
       <div class="stat-block">
         <div class="stat-sm">3</div>
-        <p>With a real loss on record – up from 1 in May</p>
+        <p>Tested by a real loss – up from 1 in May</p>
       </div>
       <div class="stat-block">
         <div class="stat-sm">~$17.9M</div>
-        <p>Written down across Goldfinch V1's three defaults</p>
+        <p>Credit losses across Goldfinch V1's three documented defaults</p>
       </div>
       <div class="stat-block">
         <div class="stat-sm">$0.51</div>

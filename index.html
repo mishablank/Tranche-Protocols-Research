@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2EBDD">
 <title>Yield Tranching Protocols – Eight Chassis Compared</title>
-<meta name="description" content="A side-by-side comparison of eight DeFi yield tranching protocols – Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 – analyzing loss waterfalls, yield mechanics, and insurance vault fit. Updated November 2026: Mezzanine is live, and its docs are checked against the deployed contracts.">
-<meta name="keywords" content="yield tranching, DeFi, structured finance, Royco Dawn, Infinifi, Strata, Covenant, Knox Finance, Lotus Protocol, Mezzanine, Goldfinch, Morpho Midnight, Hastra, PRIME, wYLDS, fixed-rate lending, senior tranche, junior tranche, loss waterfall, insurance vault, protocol comparison">
+<meta name="description" content="A side-by-side comparison of eight DeFi yield tranching protocols – Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 – analyzing loss waterfalls, yield mechanics, and insurance vault fit. Revised December 2026: three of the eight have now taken a real loss, plus a postscript on fixed-rate borrowing, IRIS and the cost of leaving early.">
+<meta name="keywords" content="yield tranching, DeFi, structured finance, Royco Dawn, Infinifi, Strata, Covenant, Knox Finance, Lotus Protocol, Mezzanine, Goldfinch, Morpho Midnight, IRIS, Royco Day, Hastra, PRIME, wYLDS, OnRe, fixed-rate lending, early repayment, senior tranche, junior tranche, loss waterfall, insurance vault, protocol comparison">
 <meta name="author" content="Mike Blank">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://trancheprotocol.com/">
@@ -17,7 +18,7 @@
 <!-- Open Graph -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="Yield Tranching Protocols – Eight Chassis Compared">
-<meta property="og:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Updated Nov 2026: Mezzanine goes live – docs checked against the chain.">
+<meta property="og:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Revised Dec 2026: three of eight have now taken a real loss; new postscript on fixed-rate exits and IRIS.">
 <meta property="og:url" content="https://trancheprotocol.com/">
 <meta property="og:image" content="https://trancheprotocol.com/og.png">
 <meta property="og:image:width" content="2000">
@@ -26,7 +27,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Yield Tranching Protocols – Eight Chassis Compared">
-<meta name="twitter:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Updated Nov 2026: Mezzanine goes live – docs checked against the chain.">
+<meta name="twitter:description" content="Side-by-side analysis of Royco Dawn, Infinifi, Strata, Covenant, Knox, Lotus, Mezzanine, and Goldfinch V1 yield tranching mechanics, loss waterfalls, and insurance vault applicability. Revised Dec 2026: three of eight have now taken a real loss; new postscript on fixed-rate exits and IRIS.">
 <meta name="twitter:image" content="https://trancheprotocol.com/og.png">
 
 <!-- Structured Data -->
@@ -42,7 +43,7 @@
     "url": "https://www.linkedin.com/in/mishablank/"
   },
   "datePublished": "2026-05-01",
-  "dateModified": "2026-11-28",
+  "dateModified": "2026-12-18",
   "publisher": {
     "@type": "Organization",
     "name": "Mike Blank"
@@ -65,6 +66,15 @@
     --highlight: #F5E69A;
     --olive: #7A6E4F;
     --label: #5A5247;
+    /* Tranche identity – one colour per loss position, used by every chart, tier
+       and dot. Checked for colour-blind separation on the paper surface
+       (protan/deutan dE >= 15 between any two). */
+    --senior: #2A6DA8;
+    --mid: #D39A2E;
+    --junior: #C44A36;
+    --neutral: #B5AC9D;
+    --track: #E4DCC9;
+    --pad: clamp(20px, 6.25vw, 80px);
   }
 
   * { box-sizing: border-box; }
@@ -86,9 +96,10 @@
   }
 
   .slide {
-    padding: 72px 80px 56px;
+    padding: clamp(32px, 6vw, 72px) var(--pad) clamp(28px, 4.4vw, 56px);
     border-bottom: 1px solid var(--rule);
     min-height: 720px;
+    scroll-margin-top: 8px;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -114,8 +125,10 @@
     letter-spacing: 0.18em;
     color: var(--label);
     text-transform: uppercase;
-    margin-bottom: 56px;
+    margin-bottom: clamp(28px, 4.4vw, 56px);
+    min-height: 20px;
   }
+  .top-bar[data-slide] { padding-right: 96px; }
   .top-bar[data-slide]::after {
     content: attr(data-slide);
     position: absolute;
@@ -180,10 +193,10 @@
   h1.cover {
     font-family: 'Fraunces', serif;
     font-weight: 400;
-    font-size: 92px;
-    line-height: 0.95;
+    font-size: clamp(40px, 7.4vw, 76px);
+    line-height: 0.98;
     letter-spacing: -0.02em;
-    margin: 24px 0 32px;
+    margin: 12px 0 22px;
     color: var(--ink);
   }
   h1.cover em {
@@ -195,18 +208,19 @@
   h2 {
     font-family: 'Fraunces', serif;
     font-weight: 400;
-    font-size: 44px;
+    font-size: clamp(27px, 4.3vw, 44px);
     line-height: 1.1;
     letter-spacing: -0.015em;
     margin: 16px 0 28px;
     color: var(--ink);
+    text-wrap: balance;
   }
   h2 em { font-style: italic; }
 
   h3 {
     font-family: 'Fraunces', serif;
     font-weight: 400;
-    font-size: 28px;
+    font-size: clamp(22px, 2.6vw, 28px);
     margin: 0 0 12px;
     line-height: 1.2;
   }
@@ -285,6 +299,7 @@
     gap: 48px;
     flex: 1;
   }
+  .two-col > *, .two-col-asym > *, .obs-grid > * { min-width: 0; }
 
   .stat {
     font-family: 'Fraunces', serif;
@@ -485,10 +500,11 @@
   .closing h1 {
     font-family: 'Fraunces', serif;
     font-weight: 400;
-    font-size: 56px;
+    font-size: clamp(30px, 5.2vw, 56px);
     line-height: 1.1;
     letter-spacing: -0.015em;
     max-width: 1000px;
+    text-wrap: balance;
   }
   .closing h1 em { font-style: italic; }
   .closing .accent-dot { color: var(--accent); }
@@ -550,11 +566,14 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px 16px;
+    flex-wrap: wrap;
     font-size: 13px;
   }
-  .tier.senior { border-left: 3px solid var(--olive); }
-  .tier.mid { border-left: 3px solid #C99B6E; }
-  .tier.junior { border-left: 3px solid var(--accent); background: var(--accent-soft); }
+  .tier > div { min-width: 0; flex: 1 1 200px; }
+  .tier.senior { border-left: 3px solid var(--senior); }
+  .tier.mid { border-left: 3px solid var(--mid); }
+  .tier.junior { border-left: 3px solid var(--junior); background: var(--accent-soft); }
   .tier .tier-name { font-family: 'Fraunces', serif; font-size: 16px; }
   .tier .tier-yield { color: var(--accent); font-weight: 500; }
   .tier { transition: transform 0.2s ease, box-shadow 0.2s ease; }
@@ -598,8 +617,8 @@
     margin-right: 7px;
     vertical-align: middle;
   }
-  table.matrix .tranche-dot.senior { background: var(--olive); }
-  table.matrix .tranche-dot.junior { background: var(--accent); }
+  table.matrix .tranche-dot.senior { background: var(--senior); }
+  table.matrix .tranche-dot.junior { background: var(--junior); }
   table.matrix tr.matrix-takeaway td {
     background: var(--ink) !important;
     color: #F2EBDD;
@@ -728,76 +747,562 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   .stack .bar:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-  .stack .bar.senior { background: var(--olive); color: #F2EBDD; }
-  .stack .bar.junior { background: var(--accent); color: #F2EBDD; }
+  .stack .bar.senior { background: var(--senior); color: #fff; }
+  .stack .bar.junior { background: var(--junior); color: #fff; }
   .stack .bar.wiped { background: repeating-linear-gradient(45deg, var(--rule), var(--rule) 6px, #E8E0CE 6px, #E8E0CE 12px); color: var(--muted); box-shadow: none; }
   .stack .bar .amt { font-size: 13px; font-weight: 600; }
 
+  /* =====================================================================
+     DECEMBER 2026 – visual layer and small-screen layout
+     ===================================================================== */
+
+  a { color: inherit; }
+  a.ln { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); }
+  img, svg { max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- reading progress + floating contents ---------- */
+  .progress {
+    position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50;
+    background: transparent; pointer-events: none;
+  }
+  .progress span {
+    display: block; height: 100%; background: var(--accent);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .toc-float {
+    position: fixed; right: 16px; bottom: 16px; z-index: 40;
+    font-size: 12px;
+  }
+  .toc-float summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: flex; align-items: center; gap: 10px;
+    margin-left: auto; width: max-content;
+    background: var(--ink); color: #F2EBDD;
+    padding: 11px 16px; min-height: 44px;
+    letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500;
+    box-shadow: 0 6px 20px rgba(26,24,22,0.25);
+  }
+  .toc-float summary::-webkit-details-marker { display: none; }
+  .toc-float summary .toc-word { display: none; }
+  .toc-float summary:hover .toc-word, .toc-float summary:focus-visible .toc-word, .toc-float[open] summary .toc-word { display: inline; }
+  .toc-float summary .toc-current { color: var(--accent-soft); letter-spacing: 0.1em; }
+  .toc-float summary .burger { width: 14px; height: 10px; border-top: 2px solid; border-bottom: 2px solid; position: relative; }
+  .toc-float summary .burger::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; border-top: 2px solid; }
+  .toc-float nav {
+    position: absolute; right: 0; bottom: calc(100% + 8px);
+    width: min(340px, calc(100vw - 32px));
+    max-height: min(70vh, 560px); overflow-y: auto;
+    background: var(--bg); border: 1px solid var(--ink);
+    box-shadow: 0 12px 40px rgba(26,24,22,0.28);
+    padding: 6px 0;
+  }
+  .toc-float nav a {
+    display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: baseline;
+    padding: 10px 16px; text-decoration: none; color: var(--ink);
+    font-family: 'Fraunces', serif; font-size: 15.5px; line-height: 1.25;
+    border-bottom: 1px solid var(--rule);
+  }
+  .toc-float nav a { min-height: 44px; }
+  .toc-float nav a:last-child { border-bottom: none; }
+  .toc-float nav a span { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.12em; color: var(--label); }
+  .toc-float nav a:hover, .toc-float nav a[aria-current="true"] { background: var(--accent-soft); }
+  .toc-float nav a[aria-current="true"] span { color: var(--accent); }
+  .toc-float nav a small { display: block; font-family: 'Inter', sans-serif; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-top: 2px; }
+
+  /* ---------- status chips ---------- */
+  .chip {
+    display: inline-block; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 600; padding: 3px 7px; border: 1px solid currentColor; border-radius: 1px;
+    color: var(--label); white-space: nowrap; line-height: 1.4;
+  }
+  .chip.live { color: #2F6B3A; }
+  .chip.pre { color: var(--label); border-style: dashed; }
+  .chip.closed { color: var(--accent); }
+  .chip.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ---------- cover: the eight chassis as a board ---------- */
+  .board {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    margin: 0; padding: 0; list-style: none;
+  }
+  .board li { display: flex; min-width: 0; }
+  .board a {
+    flex: 1; min-width: 0;
+    display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px;
+    padding: 14px 16px 12px; text-decoration: none; color: var(--ink);
+    background: rgba(255,255,255,0.45); border: 1px solid var(--rule);
+    border-top: 3px solid var(--ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .board a:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(26,24,22,0.10); background: rgba(255,255,255,0.7); }
+  .board .b-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .board .b-num { font-family: 'Fraunces', serif; font-size: 15px; color: var(--accent); }
+  .board .b-name { font-family: 'Fraunces', serif; font-size: 21px; line-height: 1.1; }
+  .board .b-shape { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .board .b-loss {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 4px;
+    font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label);
+  }
+  .board .b-loss b { font-family: 'Fraunces', serif; font-weight: 400; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .board a.scarred {
+    background: var(--ink); color: #F2EBDD; border-color: var(--ink); border-top-color: var(--accent);
+    background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(196,74,54,0.16) 14px 15px);
+  }
+  .board a.scarred .b-shape { color: #C9C0B0; }
+  .board a.scarred .b-loss { border-top-color: #4a423a; color: #C9C0B0; }
+  .board a.scarred .b-loss b { color: #fff; font-size: 19px; }
+  .board a.scarred .b-num { color: #E88A78; }
+  .board a.scarred .chip { color: #E88A78; }
+
+  /* ---------- cover: revision strip ---------- */
+  .revisions {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+    margin: 36px 0 0; padding: 0; list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+  .revisions li { position: relative; padding: 14px 14px 0 0; }
+  .revisions li::before {
+    content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px;
+    border-radius: 50%; background: var(--bg); border: 2px solid var(--ink);
+  }
+  .revisions li.now::before { background: var(--accent); border-color: var(--accent); }
+  .revisions time { display: block; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--label); font-weight: 500; }
+  .revisions a { font-family: 'Fraunces', serif; font-size: 15.5px; line-height: 1.3; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .revisions a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+  .revisions span.plain { font-family: 'Fraunces', serif; font-size: 15.5px; line-height: 1.3; }
+
+  /* ---------- generic chart chrome ---------- */
+  .viz { margin: 16px 0 0; }
+  .viz-title { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--label); font-weight: 500; margin: 0 0 12px; }
+  .viz-note { font-size: 11.5px; color: var(--muted); margin: 10px 0 0; line-height: 1.5; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 12px; padding: 0; list-style: none; font-size: 12px; color: var(--label); }
+  .legend li { display: inline-flex; align-items: center; gap: 7px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; flex: none; }
+  .sw.senior { background: var(--senior); } .sw.mid { background: var(--mid); } .sw.junior { background: var(--junior); }
+  .sw.neutral { background: var(--neutral); } .sw.track { background: var(--track); border: 1px solid var(--rule); }
+  .sw.ink { background: var(--ink); }
+  .sw.lost { background: repeating-linear-gradient(45deg, var(--rule), var(--rule) 3px, #EFE8D8 3px, #EFE8D8 6px); border: 1px solid var(--rule); }
+
+  /* meter / bar rows: name, bar on a shared baseline, one figure */
+  .bars { display: grid; gap: 12px; }
+  .bar-row { display: grid; grid-template-columns: minmax(96px, 150px) 1fr; gap: 4px 14px; align-items: center; }
+  .bar-row .b-label { font-family: 'Fraunces', serif; font-size: 15px; line-height: 1.2; }
+  .bar-row .b-label small { display: block; font-family: 'Inter', sans-serif; font-size: 11px; color: var(--muted); }
+  .bar-track { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .bar-line { position: relative; display: flex; gap: 2px; height: 22px; flex: 1; min-width: 0; }
+  .bar-line.thin { height: 14px; }
+  .seg { height: 100%; min-width: 2px; border-radius: 0; transition: filter 0.15s ease; }
+  .seg:last-child, .seg.end { border-radius: 0 4px 4px 0; }
+  .seg.senior { background: var(--senior); } .seg.mid { background: var(--mid); } .seg.junior { background: var(--junior); }
+  .seg.neutral { background: var(--neutral); } .seg.ink { background: var(--ink); } .seg.track { background: var(--track); }
+  .seg.accent { background: var(--accent); }
+  .seg.ghost { background: transparent; border: 1px dashed var(--neutral); border-left: none; }
+  .seg[data-tip] { cursor: default; }
+  .seg[data-tip]:hover, .seg[data-tip]:focus-visible { filter: brightness(1.12); }
+  .bar-val { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bar-val small { font-weight: 400; color: var(--muted); }
+  .js .viz.grow .bar-line { transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.9s cubic-bezier(.2,.7,.2,1); }
+  .js .viz.grow.in .bar-line { transform: none; }
+
+  /* tall segmented bar – one whole split into parts */
+  .split { display: flex; gap: 2px; height: 28px; }
+  .split > span {
+    display: flex; align-items: center; padding: 0 8px; min-width: 2px; overflow: visible; white-space: nowrap;
+    font-size: 12px; font-weight: 600; color: #fff; border-radius: 4px;
+  }
+  .split > span.neutral { background: var(--neutral); color: var(--ink); }
+  .split > span.senior { background: var(--senior); }
+  .split > span.mid { background: var(--mid); color: var(--ink); }
+  .split > span.junior { background: var(--junior); }
+  .split > span.tight { padding: 0; font-size: 0; }
+  .split-cap { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--label); margin: 0 0 6px; }
+  .split-cap b { font-weight: 600; color: var(--ink); }
+
+  /* tooltip */
+  .tip {
+    position: fixed; z-index: 60; pointer-events: none; max-width: 260px;
+    background: var(--ink); color: #F2EBDD; font-size: 12px; line-height: 1.45;
+    padding: 8px 10px; border-radius: 2px; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    opacity: 0; transform: translateY(4px); transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  .tip.on { opacity: 1; transform: none; }
+  .tip b { display: block; font-size: 13.5px; font-weight: 600; color: #fff; }
+
+  /* ---------- stat tiles ---------- */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile { border-top: 2px solid var(--ink); padding: 12px 0 0; }
+  .tile .t-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); font-weight: 500; }
+  .tile .t-value { font-family: 'Fraunces', serif; font-size: clamp(30px, 3.6vw, 40px); line-height: 1.05; margin: 6px 0 4px; }
+  .tile .t-value .unit { font-size: 0.55em; color: var(--muted); }
+  .tile .t-note { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .tile.hot { border-top-color: var(--accent); }
+  .tile.hot .t-value { color: var(--accent); }
+
+  /* ---------- slide 02: same loss, two structures ---------- */
+  .versus { background: rgba(255,255,255,0.4); border: 1px solid var(--rule); padding: 18px 20px; margin-top: 28px; }
+
+  /* ---------- slide 03: numbered flow + loss simulator ---------- */
+  .flow { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: flow; }
+  .flow li { position: relative; padding: 0 0 18px 46px; counter-increment: flow; }
+  .flow li::before {
+    content: counter(flow, decimal-leading-zero); position: absolute; left: 0; top: 0;
+    width: 30px; height: 30px; display: grid; place-items: center;
+    font-family: 'Fraunces', serif; font-size: 14px; color: var(--bg); background: var(--ink); border-radius: 50%;
+  }
+  .flow li::after { content: ""; position: absolute; left: 14.5px; top: 34px; bottom: 4px; border-left: 1px solid var(--neutral); }
+  .flow li:last-child { padding-bottom: 0; }
+  .flow li:last-child::after { display: none; }
+  .flow li.hit::before { background: var(--accent); }
+  .flow .f-name { font-family: 'Fraunces', serif; font-size: 17px; line-height: 1.25; padding-top: 4px; }
+  .flow .f-body { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+
+  .sim { border: 1px solid var(--ink); background: rgba(255,255,255,0.5); padding: 18px 20px 16px; }
+  .sim-stage { display: grid; grid-template-columns: 1fr 28px 1fr; align-items: end; margin-top: 26px; }
+  .sim-stage .arrow { align-self: center; text-align: center; color: var(--accent); font-size: 22px; font-weight: 600; }
+  .sim .stack { height: 210px; gap: 2px; }
+  .sim .stack .bar { box-shadow: none; padding: 0 10px; min-height: 0; overflow: hidden; transition: height 0.25s ease; }
+  .sim .stack .bar.nolabel > * { visibility: hidden; }
+  .sim .stack .bar.wiped { background: repeating-linear-gradient(45deg, var(--rule), var(--rule) 6px, #EFE8D8 6px, #EFE8D8 12px); color: var(--muted); }
+  .sim-controls { display: none; margin-top: 18px; }
+  .js .sim-controls { display: block; }
+  .sim-controls label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); font-weight: 500; }
+  .sim-controls output { font-family: 'Fraunces', serif; font-size: 22px; letter-spacing: 0; text-transform: none; color: var(--accent); }
+  .sim input[type=range] { width: 100%; margin: 10px 0 6px; accent-color: var(--accent); height: 28px; touch-action: pan-y; }
+  .sim-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sim-presets button {
+    font: inherit; font-size: 12px; padding: 8px 12px; min-height: 36px; cursor: pointer;
+    background: transparent; border: 1px solid var(--neutral); color: var(--ink); border-radius: 1px;
+  }
+  .sim-presets button { min-height: 44px; }
+  .sim-presets button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #F2EBDD; }
+  .sim-read { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 12px; }
+  .sim-read .r-k { display: flex; align-items: center; gap: 7px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); }
+  .sim-read .r-v { font-family: 'Fraunces', serif; font-size: 26px; line-height: 1.1; margin-top: 2px; }
+  .sim-read .r-d { font-size: 12px; color: var(--muted); }
+  .sim-verdict { margin: 12px 0 0; font-family: 'Fraunces', serif; font-size: 16px; line-height: 1.35; min-height: 2.7em; }
+
+  /* ---------- slide 04: at-a-glance strip, column focus, phone cards ---------- */
+  .glance { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 4px 0 18px; }
+  .glance button {
+    font: inherit; text-align: left; cursor: pointer; color: var(--ink);
+    background: rgba(255,255,255,0.45); border: 1px solid var(--rule); border-top: 3px solid var(--ink);
+    padding: 10px 10px 9px; display: grid; gap: 6px; align-content: start; min-width: 0;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .glance button:hover { background: rgba(255,255,255,0.75); }
+  .glance button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); border-top-color: var(--accent); }
+  .glance .g-name { font-family: 'Fraunces', serif; font-size: 16px; line-height: 1.15; }
+  .glance .g-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+  .glyph { display: inline-grid; gap: 2px; width: 22px; flex: none; }
+  .glyph i { display: block; height: 5px; border-radius: 1px; }
+  .glyph .s { background: var(--senior); } .glyph .m { background: var(--mid); } .glyph .j { background: var(--junior); }
+  .glance .g-flag { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--label); }
+  .glance .g-flag.yes { color: var(--accent); }
+  .glance-hint { font-size: 11.5px; color: var(--muted); margin: -8px 0 12px; }
+  table.matrix .col-on { background: rgba(196,74,54,0.09) !important; }
+  table.matrix thead th.col-on { box-shadow: inset 0 3px 0 var(--accent); }
+
+  .matrix-card { display: none; border: 1px solid var(--ink); background: rgba(255,255,255,0.5); }
+  .matrix-card h3 { margin: 0; padding: 14px 16px; background: var(--ink); color: #F2EBDD; font-size: 22px; }
+  .matrix-card h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--accent); }
+  .matrix-card dl { margin: 0; }
+  .matrix-card dt { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); font-weight: 500; padding: 12px 16px 2px; }
+  .matrix-card dd { margin: 0; padding: 0 16px 12px; font-size: 14px; line-height: 1.5; border-bottom: 1px solid var(--rule); }
+  .matrix-card dd:last-child { border-bottom: none; }
+  .matrix-card .tranche-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; }
+  .matrix-card .tranche-dot.senior { background: var(--senior); } .matrix-card .tranche-dot.junior { background: var(--junior); }
+  .matrix-nav { display: none; justify-content: space-between; gap: 8px; margin-top: 10px; }
+  .matrix-nav button { font: inherit; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid var(--ink); color: var(--ink); cursor: pointer; }
+
+  /* ---------- waterfall rails: which way money and losses move ---------- */
+  .footer span:last-child { white-space: nowrap; }
+  .rails { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: stretch; }
+  .rails .waterfall { margin-top: 0; }
+  .rail { display: flex; gap: 6px; }
+  .rail span {
+    writing-mode: vertical-rl; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--label); font-weight: 500;
+    border-left: 1px solid var(--neutral); padding-left: 5px;
+  }
+  .rail span::before, .rail span::after { font-size: 12px; letter-spacing: 0; display: inline-block; writing-mode: horizontal-tb; }
+  .rail .pay::after { content: "↓"; }
+  .rail .loss { color: var(--accent); border-color: var(--accent); }
+  .rail .loss::before { content: "↑"; }
+
+  /* ---------- placement strips (cross-cutting slide) ---------- */
+  .strip { display: grid; gap: 2px; margin: 4px 0 14px; }
+  .strip .s-cell { background: rgba(255,255,255,0.5); border: 1px solid var(--rule); padding: 9px 10px 10px; min-width: 0; }
+  .strip .s-cell h5 { margin: 0 0 7px; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); font-weight: 600; }
+  .strip .s-cell.hot { border-color: var(--accent); background: var(--accent-soft); }
+  .strip .s-cell.hot h5 { color: var(--accent); }
+  .strip .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .strip .tags span { font-family: 'Fraunces', serif; font-size: 13.5px; line-height: 1.2; background: var(--bg); border: 1px solid var(--rule); padding: 3px 7px; }
+  .strip-axis { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); margin: 0 0 4px; }
+
+  /* ---------- waffle (share of 100) ---------- */
+  .waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; width: min(100%, 190px); aspect-ratio: 1; }
+  .waffle i { background: var(--junior); border-radius: 1px; }
+  .waffle i.off { background: var(--track); }
+  .js .viz.grow .waffle i { opacity: 0; transition: opacity 0.3s ease; transition-delay: calc(var(--i, 0) * 9ms); }
+  .js .viz.grow.in .waffle i { opacity: 1; }
+
+  /* ---------- term timeline ---------- */
+  .term { position: relative; height: 14px; background: var(--track); border-radius: 0 4px 4px 0; margin: 30px 0 24px; }
+  .term .used { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+  .term .mark { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--accent); }
+  .term .mark b { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 600; }
+  .term .ends { position: absolute; top: calc(100% + 5px); left: 0; right: 0; display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); }
+
+  /* ---------- process diagram (IRIS) ---------- */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: st; }
+  .steps li { position: relative; counter-increment: st; padding: 14px 22px 14px 14px; background: rgba(255,255,255,0.5); border: 1px solid var(--rule); border-left-width: 0; }
+  .steps li:first-child { border-left-width: 1px; }
+  .steps li::after {
+    content: ""; position: absolute; right: -9px; top: 50%; width: 16px; height: 16px; z-index: 1;
+    background: #F8F3E9; border-top: 1px solid var(--rule); border-right: 1px solid var(--rule);
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .steps li:last-child::after { display: none; }
+  .steps .st-k { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .steps .st-k::before { content: counter(st, decimal-leading-zero) " · "; }
+  .steps .st-h { font-family: 'Fraunces', serif; font-size: 17px; line-height: 1.2; margin: 4px 0 6px; }
+  .steps .st-b { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+
+  .schem { width: 100%; height: auto; display: block; }
+  .schem text { font-family: 'Inter', sans-serif; font-size: 12.5px; fill: var(--label); }
+  .protocol-grid .body .viz-title { font-size: 11px; line-height: 1.5; margin: 0 0 12px; }
+  .protocol-grid .body .viz-note { font-size: 11.5px; line-height: 1.5; margin: 10px 0 0; }
+  .protocol-grid .body .legend { padding-left: 0; }
+  .schem .t-strong { fill: var(--ink); font-weight: 600; }
+
+  /* tables that become cards on a phone */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  tr.flag > td { background: rgba(196,74,54,0.08); }
+  @media (min-width: 761px) {
+    table.defaults.dense { font-size: 13px; }
+    table.defaults.dense thead th { padding: 10px 8px; font-size: 10px; letter-spacing: 0.1em; }
+    table.defaults.dense tbody td { padding: 11px 8px; }
+    table.defaults.dense tbody td:first-child { font-size: 15px; }
+  }
+
+  /* in-text key figure */
+  .keyfig { font-family: 'Fraunces', serif; font-size: clamp(40px, 6vw, 64px); line-height: 1; color: var(--accent); }
+
+  /* ---------- helper classes that replace one-off inline layout ---------- */
+  .obs.span-2 { grid-column: span 2; }
+  .cols-2 { columns: 2; column-gap: 48px; }
+  .cols-2 li { break-inside: avoid; }
+  .lede { font-size: 14px; color: var(--muted); margin-top: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    .js .viz.grow .bar-line { transform: none; }
+    .js .viz.grow .waffle i { opacity: 1; }
+  }
+
+  /* =====================================================================
+     SMALL SCREENS
+     ===================================================================== */
+  @media (max-width: 1100px) {
+    .glance { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .matrix-wrap { margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
+    table.matrix { min-width: 1040px; }
+    table.matrix thead th:first-child, table.matrix tbody td:first-child {
+      position: sticky; left: calc(-1 * var(--pad)); z-index: 1; background: var(--bg);
+      box-shadow: 1px 0 0 var(--rule);
+    }
+    table.matrix tbody tr:nth-child(even) td:first-child { background: #EEE7D9; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps li:nth-child(odd) { border-left-width: 1px; }
+    .steps li:nth-child(n+3) { border-top-width: 0; }
+    .steps li:nth-child(2)::after { display: none; }
+  }
+
   @media (max-width: 900px) {
-    .slide { padding: 40px 32px; }
-    .two-col, .two-col-asym, .obs-grid, .closing-stats, .toc { grid-template-columns: 1fr; }
-    h1.cover { font-size: 56px; }
-    h2 { font-size: 32px; }
-    .protocol-grid { grid-template-columns: 1fr; }
-    .matrix-wrap { overflow-x: auto; }
-    table.matrix { font-size: 11.5px; }
-    .two-col, .obs-grid { gap: 40px; }
+    .slide { min-height: 0; }
+    .two-col, .two-col-asym, .obs-grid, .toc { grid-template-columns: 1fr; }
+    .two-col, .two-col-asym, .obs-grid { gap: 36px; }
+    .obs.span-2 { grid-column: auto; }
+    .cols-2 { columns: 1; }
+    .closing-stats { grid-template-columns: repeat(2, 1fr); gap: 24px 20px; }
+    .cover-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; }
+    .revisions { grid-template-columns: 1fr; border-top: none; border-left: 1px solid var(--ink); margin-left: 4px; }
+    .revisions li { padding: 0 0 16px 20px; }
+    .revisions li:last-child { padding-bottom: 0; }
+    .revisions li::before { top: 2px; left: -5px; }
+    .footer { gap: 16px; }
+  }
+
+  @media (max-width: 760px) {
+    /* the matrix: one protocol at a time instead of eight columns */
+    .glance { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 132px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; margin: 4px calc(-1 * var(--pad)) 14px; padding: 0 var(--pad) 6px; }
+    .glance button { scroll-snap-align: start; }
+    .js .matrix-wrap { display: none; }
+    .js .matrix-card { display: block; }
+    .js .matrix-nav { display: flex; }
+
+    /* data tables: one card per row, the column heading printed beside each value */
+    table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards tr { border: 1px solid var(--rule); border-left: 3px solid var(--ink); background: rgba(255,255,255,0.45); margin-bottom: 10px; padding: 4px 0; }
+    table.cards tr.total, table.cards tr.flag { border-left-color: var(--accent); }
+    table.cards tbody td { border: none; padding: 6px 14px; display: grid; grid-template-columns: minmax(84px, 34%) 1fr; gap: 10px; font-size: 13.5px; background: transparent !important; }
+    table.cards tbody td::before { content: attr(data-label); font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); font-weight: 500; padding-top: 3px; }
+    table.cards tbody td:first-child { display: block; font-size: 17px; padding-top: 10px; padding-bottom: 4px; }
+    table.cards tbody td:first-child::before { content: none; }
+    table.defaults tbody tr.loss-row td:first-child::before { content: none; }
+  }
+
+  @media (max-width: 640px) {
+    html, body { font-size: 15px; }
+    .top-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .top-bar[data-slide] { padding-right: 0; }
+    .top-bar[data-slide]::after { position: static; order: -1; font-size: 12px; }
+    .top-bar.protocol-bar { margin-bottom: 22px; }
+    .protocol-badge { max-width: 100%; }
+    .protocol-badge .num-block { font-size: 19px; padding: 9px 12px; white-space: nowrap; }
+    .protocol-badge .name-block { font-size: 19px; padding: 9px 14px; line-height: 1.15; }
+    h2 { margin: 10px 0 18px; }
+    .rule { margin: 16px 0; }
+    .subtitle { font-size: 16px; }
+    .callout { padding: 16px 18px; }
+    .glossary-bar { padding: 12px 16px; }
+    .board { grid-template-columns: 1fr; gap: 8px; }
+    .board a { grid-template-columns: 1fr auto; grid-template-rows: auto auto auto; gap: 4px 10px; padding: 12px 14px 10px; }
+    .board .b-top { display: contents; }
+    .board .b-num { grid-column: 1; grid-row: 1; }
+    .board .chip { grid-column: 2; grid-row: 1 / span 2; align-self: start; justify-self: end; }
+    .board .b-name { grid-column: 1; grid-row: 2; }
+    .board .b-shape { grid-column: 1 / -1; }
+    .board .b-loss { grid-column: 1 / -1; }
+    .proof-headline .battle-figure { font-size: clamp(30px, 9vw, 56px); }
+    .cover-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
+    .cover-meta .col p { font-size: 16px; }
+    .stat { font-size: 48px; }
+    .protocol-grid { grid-template-columns: 1fr !important; gap: 6px; }
+    .protocol-grid .num { font-size: 26px; color: var(--accent); }
+    .obs h3 { font-size: 19px; }
+    .edge { font-size: 15px; }
+    .prelaunch-badge { margin-left: 0; margin-top: 6px; display: inline-block; }
+    h3 .prelaunch-badge { display: table; }
+    .bar-row { grid-template-columns: 1fr; }
+    .bar-row .b-label small { display: inline; margin-left: 6px; }
+    .sim { padding: 14px 14px 12px; }
+    .sim .stack { height: 180px; }
+    .sim-read .r-v { font-size: 22px; }
+    .steps { grid-template-columns: 1fr; }
+    .steps li { border-left-width: 1px !important; border-top-width: 0; padding: 14px; }
+    .steps li:first-child { border-top-width: 1px; }
+    .steps li::after { right: auto; left: 22px; top: auto; bottom: -9px; transform: rotate(135deg); display: block !important; }
+    .steps li:last-child::after { display: none !important; }
+    .rail span { font-size: 9px; }
+    .closing-stats .stat-block .stat-sm { font-size: 28px; }
+    .footer { font-size: 10px; letter-spacing: 0.14em; padding-top: 24px; }
+    .toc-float { right: 10px; bottom: 10px; }
+    .toc-float summary:hover .toc-word { display: none; }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* leave room so the floating contents button never covers the last line */
+    .deck { padding-bottom: 0; }
+    .slide.closing { padding-bottom: 76px; }
+  }
+
+  @media print {
+    .progress, .toc-float, .sim-controls, .glance, .matrix-nav, .tip { display: none !important; }
+    .slide { break-inside: avoid; min-height: 0; }
+    .js .viz.grow .bar-line { transform: none !important; }
+    .js .viz.grow .waffle i { opacity: 1 !important; }
   }
 </style>
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<details class="toc-float">
+  <summary aria-label="Contents"><span class="burger" aria-hidden="true"></span><span class="toc-word">Contents</span><span class="toc-current">01 / 15</span></summary>
+  <nav aria-label="Slides">
+    <a href="#top"><span>01</span>Eight chassis, three with scars</a>
+    <a href="#why"><span>02</span>Why tranching</a>
+    <a href="#worked-example"><span>03</span>Worked example – run the loss</a>
+    <a href="#matrix"><span>04</span>The comparison matrix</a>
+    <a href="#royco"><span>05</span>Royco Dawn</a>
+    <a href="#infinifi"><span>06</span>Infinifi</a>
+    <a href="#strata-covenant"><span>07</span>Strata &amp; Covenant</a>
+    <a href="#knox"><span>08</span>Knox Finance</a>
+    <a href="#goldfinch"><span>09</span>Goldfinch V1</a>
+    <a href="#lotus-mezzanine"><span>10</span>Lotus &amp; Mezzanine</a>
+    <a href="#cross-cutting"><span>11</span>Sliced six ways</a>
+    <a href="#midnight"><span>12</span><span style="all: unset;">Postscript – Morpho Midnight<small>Revised Dec 2026</small></span></a>
+    <a href="#mezzanine-live"><span>13</span><span style="all: unset;">Postscript – Mezzanine goes live<small>Revised Dec 2026</small></span></a>
+    <a href="#fixed-rate-exits"><span>14</span><span style="all: unset;">Postscript – the price of leaving early<small>New · Dec 2026</small></span></a>
+    <a href="#takeaway"><span>15</span>The takeaway</a>
+  </nav>
+</details>
+
 <div class="deck">
 
   <!-- ========== SLIDE 1: COVER ========== -->
-  <section class="slide cover-slide">
-    <span class="label" style="color: var(--accent); margin-bottom: 14px;">Protocol Comparison Brief · May 2026 · Updated Nov 2026</span>
+  <section id="top" class="slide cover-slide">
+    <span class="label" style="color: var(--accent); margin-bottom: 14px;">Protocol Comparison Brief · May 2026 · Revised 18 Dec 2026</span>
 
-    <h1 class="cover" style="font-size: 76px; margin: 12px 0 22px;">Eight chassis tranche yield.<br><em>One has scars</em><span class="accent-dot">.</span></h1>
+    <h1 class="cover">Eight chassis tranche yield.<br><em>Three now have scars</em><span class="accent-dot">.</span></h1>
 
     <p class="subtitle" style="font-size: 19px; max-width: 920px; margin-bottom: 32px;">
-      A side-by-side of eight DeFi yield-tranching protocols. Seven untested theories. One chassis that has actually absorbed real losses on real defaults.
+      A side-by-side of eight DeFi yield-tranching protocols. In May, one had absorbed a real loss. By December, three have. Five are still theories.
     </p>
 
-    <div class="two-col-asym" style="gap: 56px;">
+    <div class="two-col-asym" style="gap: clamp(28px, 4vw, 56px);">
       <div>
-        <h4 style="margin-bottom: 14px;">The eight chassis</h4>
-        <ul style="list-style: none; padding: 0; margin: 0; font-size: 14.5px; line-height: 1.5;">
-          <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Royco Dawn</strong> · pure two-tranche wrapper (Senior / Junior)</li>
-          <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Strata</strong> · pure two-tranche wrapper (Senior / Junior)</li>
-          <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Infinifi</strong> · stablecoin issuer with three-tier deposit waterfall</li>
-          <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Covenant</strong> · two ERC-20s per market (Yield Coin / Leverage Coin)</li>
-          <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Knox Finance</strong> · fixed-maturity three-tier (Senior / Spectrum / Junior)</li>
-          <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Lotus Protocol</strong> · tranched <em>lending</em>, WTGXX-backed Senior <span class="prelaunch-badge">Pre-launch</span></li>
-          <li style="padding: 10px 0; border-bottom: 1px solid var(--rule);"><strong>Mezzanine</strong> · one Senior / Junior vault per curator-run strategy <span class="prelaunch-badge">Live · Oct 2026</span></li>
-          <li style="padding: 10px 0;"><strong>Goldfinch V1</strong> · per-loan Senior/Junior on real-world private credit <span class="prelaunch-badge">Wound down</span></li>
-        </ul>
+        <h4 style="margin-bottom: 14px;">The eight chassis · pick one to jump to it</h4>
+        <ol class="board">
+        <li><a href="#royco" class="scarred"><span class="b-top"><span class="b-num">01</span><span class="chip closed">Legacy</span></span><span class="b-name">Royco Dawn</span><span class="b-shape">Two-tranche wrapper · succeeded by Royco Day</span><span class="b-loss"><span>Loss record</span><b>Junior drawdowns, 2026</b></span></a></li>
+        <li><a href="#infinifi"><span class="b-top"><span class="b-num">02</span><span class="chip live">Live</span></span><span class="b-name">Infinifi</span><span class="b-shape">Stablecoin issuer · three-tier deposit waterfall</span><span class="b-loss"><span>Loss record</span><b>None recorded</b></span></a></li>
+        <li><a href="#strata-covenant" class="scarred"><span class="b-top"><span class="b-num">03</span><span class="chip live">Live</span></span><span class="b-name">Strata</span><span class="b-shape">Two-tranche wrapper · now many markets</span><span class="b-loss"><span>Loss record</span><b>One Junior wiped, Sep 2026</b></span></a></li>
+        <li><a href="#strata-covenant"><span class="b-top"><span class="b-num">04</span><span class="chip live">Live · tiny</span></span><span class="b-name">Covenant</span><span class="b-shape">Yield Coin / Leverage Coin per market · Monad</span><span class="b-loss"><span>Loss record</span><b>None found</b></span></a></li>
+        <li><a href="#knox"><span class="b-top"><span class="b-num">05</span><span class="chip pre">Unconfirmed</span></span><span class="b-name">Knox Finance</span><span class="b-shape">Fixed-maturity three-tier · fixed Senior coupon</span><span class="b-loss"><span>Loss record</span><b>No outcomes published</b></span></a></li>
+        <li><a href="#goldfinch" class="scarred"><span class="b-top"><span class="b-num">06</span><span class="chip closed">Wound down</span></span><span class="b-name">Goldfinch V1</span><span class="b-shape">Per-loan Senior / Junior on private credit</span><span class="b-loss"><span>Loss record</span><b>~$17.9M written down</b></span></a></li>
+        <li><a href="#lotus-mezzanine"><span class="b-top"><span class="b-num">07</span><span class="chip pre">Mainnet · empty</span></span><span class="b-name">Lotus Protocol</span><span class="b-shape">Tranched lending by LLTV · LotusUSD</span><span class="b-loss"><span>Loss record</span><b>Not yet in use</b></span></a></li>
+        <li><a href="#lotus-mezzanine"><span class="b-top"><span class="b-num">08</span><span class="chip live">Live</span></span><span class="b-name">Mezzanine</span><span class="b-shape">Senior / Junior vault per curator strategy</span><span class="b-loss"><span>Loss record</span><b>None · two vaults</b></span></a></li>
+        </ol>
       </div>
 
       <div>
         <div class="proof-headline" style="margin-top: 0;">
-          <span class="battle-label">The only proof point</span>
-          <div class="battle-figure"><span class="num">$17.9M</span> in real Junior losses absorbed</div>
-          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--label); font-weight: 500; margin-bottom: 18px;">1 of 8 chassis · 3 documented defaults</div>
-          <div style="border-top: 1px solid var(--rule); padding-top: 16px; font-family: 'Fraunces', serif; font-size: 17px; line-height: 1.5; color: var(--ink);">
-            <strong style="color: var(--accent); font-weight: 500;">Goldfinch V1</strong> is the only one of the eight with documented real-world Junior loss absorption. The other seven are too new (or pre-launch) and operate on collateral profiles that haven't (publicly) generated a default that tested the waterfall. Goldfinch wound down in June 2026, which makes this dataset final rather than a snapshot.
-          </div>
+          <span class="battle-label">The loss record · 18 Dec 2026</span>
+          <div class="battle-figure"><span class="num">3 of 8</span> have taken a real loss</div>
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--label); font-weight: 500; margin-bottom: 18px;">It was 1 of 8 in May</div>
+          <ul style="list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--rule); font-family: 'Fraunces', serif; font-size: 16px; line-height: 1.45; color: var(--ink);">
+            <li style="margin-bottom: 12px;"><strong style="color: var(--accent); font-weight: 500;">Goldfinch V1.</strong> Three loan defaults, 2023–24: ~$17.9M written down. Wound down in June 2026 – a closed book.</li>
+            <li style="margin-bottom: 12px;"><strong style="color: var(--accent); font-weight: 500;">Strata.</strong> Its Neutrl market, September 2026: the underlying redeemed at $0.51. The Junior tranche was reported written down to zero – and Senior still took a cut.</li>
+            <li><strong style="color: var(--accent); font-weight: 500;">Royco.</strong> Junior absorbed a drawdown when apxUSD lost its peg in June, and booked a small loss on a bitcoin market in November. Dawn is now a legacy deployment.</li>
+          </ul>
+          <p style="font-size: 13px; color: var(--muted); margin: 16px 0 0;">The other five have never applied a loss: two for want of an event, one for want of users, one for want of data, one because it is two months old.</p>
         </div>
       </div>
     </div>
 
-    <div class="cover-meta" style="margin-top: 40px;">
+    <ol class="revisions" aria-label="Revision history">
+      <li><time datetime="2026-05">May 2026</time><span class="plain">Original brief</span></li>
+      <li><time datetime="2026-06">Jun 2026</time><a href="#goldfinch">Goldfinch winds down</a></li>
+      <li><time datetime="2026-08">Aug 2026</time><a href="#midnight">Morpho Midnight ships</a></li>
+      <li><time datetime="2026-11">Nov 2026</time><a href="#mezzanine-live">Mezzanine goes live</a></li>
+      <li class="now"><time datetime="2026-12">Dec 2026</time><a href="#fixed-rate-exits">Loss record redrawn · IRIS and the price of leaving early</a></li>
+    </ol>
+
+    <div class="cover-meta" style="margin-top: 36px;">
       <div class="col"><h4>Author</h4><p><a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener" style="color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent);">Mike Blank</a></p></div>
-      <div class="col"><h4>As of</h4><p>28 Nov 2026</p></div>
-      <div class="col"><h4>Sources</h4><p>Protocol docs · DefiLlama · on-chain reads</p></div>
+      <div class="col"><h4>As of</h4><p>18 Dec 2026</p></div>
+      <div class="col"><h4>Sources</h4><p>Protocol docs and code · DefiLlama · Yearn risk reports · on-chain reads</p></div>
       <div class="col"><h4>Scope</h4><p>Tranched yield · senior / junior</p></div>
-      <div class="col"><h4>Read time</h4><p>14 slides · ~14 min</p></div>
+      <div class="col"><h4>Read time</h4><p>15 slides · ~16 min</p></div>
     </div>
   </section>
 
   <!-- ========== SLIDE 2: WHY TRANCHING ========== -->
-  <section class="slide">
-    <div class="top-bar" data-slide="02 / 14">
+  <section id="why" class="slide">
+    <div class="top-bar" data-slide="02 / 15">
       <span class="label">Why tranching · the case against looping</span>
     </div>
 
@@ -825,6 +1330,29 @@
         </ul>
       </div>
     </div>
+
+    <figure class="viz grow versus" aria-labelledby="versus-t">
+      <p class="viz-title" id="versus-t">The same 5% loss on the underlying, by who is holding it · illustrative</p>
+      <div class="bars">
+        <div class="bar-row">
+          <div class="b-label">Looped vault, 10×<small>every depositor</small></div>
+          <div class="bar-track"><div class="bar-line"><span class="seg ink end" style="flex: 0 0 100%;" tabindex="0" data-tip="Looped vault at 10×|−50% for every depositor|5% loss × 10× leverage"></span></div><span class="bar-val">−50%</span></div>
+        </div>
+        <div class="bar-row">
+          <div class="b-label">Looped vault, 5×<small>every depositor</small></div>
+          <div class="bar-track"><div class="bar-line"><span class="seg ink end" style="flex: 0 0 50%;" tabindex="0" data-tip="Looped vault at 5×|−25% for every depositor|5% loss × 5× leverage"></span></div><span class="bar-val">−25%</span></div>
+        </div>
+        <div class="bar-row">
+          <div class="b-label">Tranched 70 / 30<small>Junior</small></div>
+          <div class="bar-track"><div class="bar-line"><span class="seg junior end" style="flex: 0 0 33.4%;" tabindex="0" data-tip="Junior tranche|−16.7% of Junior capital|$5 of loss against a $30 Junior cushion"></span></div><span class="bar-val">−16.7%</span></div>
+        </div>
+        <div class="bar-row">
+          <div class="b-label">Tranched 70 / 30<small>Senior</small></div>
+          <div class="bar-track"><div class="bar-line"><span class="seg senior end" style="flex: 0 0 2px;" tabindex="0" data-tip="Senior tranche|0% – untouched|Junior's $30 cushion absorbs the whole $5"></span></div><span class="bar-val">0%</span></div>
+        </div>
+      </div>
+      <p class="viz-note">Bars show the share of each holder's own capital lost. Loop: loss × leverage. Tranche: a $5 loss on a $100 pool split $70 Senior / $30 Junior – the pool worked through on the next slide. No fees, no liquidation costs.</p>
+    </figure>
 
     <div class="callout" style="margin-top: 32px;">
       <h4>The punchline</h4>
@@ -854,13 +1382,13 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>02 / 14</span>
+      <span>02 / 15</span>
     </div>
   </section>
 
-  <!-- ========== SLIDE 4: HOW IT WORKS · ROYCO WORKED EXAMPLE ========== -->
-  <section class="slide">
-    <div class="top-bar" data-slide="03 / 14">
+  <!-- ========== SLIDE 3: HOW IT WORKS · ROYCO WORKED EXAMPLE ========== -->
+  <section id="worked-example" class="slide">
+    <div class="top-bar" data-slide="03 / 15">
       <span class="label">How it works in practice · Royco as a worked example</span>
     </div>
 
@@ -870,55 +1398,28 @@
     <div class="two-col" style="margin-top: 16px;">
       <div>
         <h4>The structural flow</h4>
-        <div class="waterfall" style="margin-top: 8px;">
-          <div class="tier">
-            <div>
-              <div class="tier-name">01 · Deposit</div>
-              <div style="font-size: 12px; color: var(--muted);">$100 USDC enters the Royco vault.</div>
-            </div>
-          </div>
-          <div class="tier senior">
-            <div>
-              <div class="tier-name">02 · Split into Senior + Junior</div>
-              <div style="font-size: 12px; color: var(--muted);">~$70 → srRoyUSDC (Senior, downside-protected) · ~$30 → Junior tranche (first-loss). Ratio set by the utilization curve.</div>
-            </div>
-          </div>
-          <div class="tier mid">
-            <div>
-              <div class="tier-name">03 · Yield routing</div>
-              <div style="font-size: 12px; color: var(--muted);">Underlying earns ~8% APY. Dynamic curve reweights toward whichever tranche is scarce – Junior gets more when first-loss capital is undersupplied.</div>
-            </div>
-          </div>
-          <div class="tier junior">
-            <div>
-              <div class="tier-name">04 · Loss waterfall</div>
-              <div style="font-size: 12px; color: var(--muted);">Every dollar of loss hits Junior from $1. Senior only takes a haircut after Junior is fully exhausted.</div>
-            </div>
-          </div>
-        </div>
-      </div>
+        <ol class="flow">
+          <li>
+            <div class="f-name">Deposit</div>
+            <div class="f-body">$100 USDC enters the Royco vault.</div>
+          </li>
+          <li>
+            <div class="f-name">Split into Senior + Junior</div>
+            <div class="f-body">~$70 → srRoyUSDC (Senior, downside-protected) · ~$30 → Junior tranche (first-loss). Ratio set by the utilization curve.</div>
+          </li>
+          <li>
+            <div class="f-name">Yield routing</div>
+            <div class="f-body">Underlying earns ~8% APY. Dynamic curve reweights toward whichever tranche is scarce – Junior gets more when first-loss capital is undersupplied.</div>
+          </li>
+          <li class="hit">
+            <div class="f-name">Loss waterfall</div>
+            <div class="f-body">Every dollar of loss hits Junior from $1. Senior only takes a haircut after Junior is fully exhausted.</div>
+          </li>
+        </ol>
 
-      <div>
-        <h4>Before / after a 30% loss · $100 deposit</h4>
-        <div class="stack-pair">
-          <div class="stack">
-            <div class="stack-label">Day 0</div>
-            <div class="bar senior" style="height: 70%;"><span>Senior</span><span class="amt">$70</span></div>
-            <div class="bar junior" style="height: 30%;"><span>Junior</span><span class="amt">$30</span></div>
-          </div>
-          <div class="arrow">→</div>
-          <div class="stack">
-            <div class="stack-label">After −30% ($30)</div>
-            <div class="bar senior" style="height: 70%;"><span>Senior</span><span class="amt">$70</span></div>
-            <div class="bar wiped" style="height: 30%;"><span>Junior · wiped</span><span class="amt">$0</span></div>
-          </div>
-        </div>
-        <p style="font-size: 11.5px; color: var(--muted); margin: 16px 0 12px;">
-          Junior absorbs every dollar of loss until exhausted. Senior is untouched up to the subordination boundary.
-        </p>
-
-        <h4 style="margin-top: 20px;">$100 across five states · illustrative</h4>
-        <table class="defaults">
+        <h4 style="margin-top: 28px;">$100 across five states · illustrative</h4>
+        <div class="table-wrap">
+        <table class="defaults cards">
           <thead>
             <tr>
               <th>State</th>
@@ -930,38 +1431,92 @@
           <tbody>
             <tr>
               <td>Day 0</td>
-              <td>$30</td>
-              <td>$70</td>
-              <td>Pool initialized</td>
+              <td data-label="Junior">$30</td>
+              <td data-label="Senior">$70</td>
+              <td data-label="Note">Pool initialized</td>
             </tr>
             <tr>
               <td>+8% underlying yield</td>
-              <td>+~$4.50 (~15% APY)</td>
-              <td>+~$3.50 (~5% APY)</td>
-              <td>Junior captures the risk premium</td>
+              <td data-label="Junior">+~$4.50 (~15% APY)</td>
+              <td data-label="Senior">+~$3.50 (~5% APY)</td>
+              <td data-label="Note">Junior captures the risk premium</td>
             </tr>
             <tr class="loss-row">
               <td>−5% loss event ($5)</td>
-              <td>$25</td>
-              <td>$70</td>
-              <td>Junior absorbs all of it</td>
+              <td data-label="Junior">$25</td>
+              <td data-label="Senior">$70</td>
+              <td data-label="Note">Junior absorbs all of it</td>
             </tr>
             <tr class="loss-row">
               <td>−30% loss event ($30)</td>
-              <td>$0 – wiped</td>
-              <td>$70</td>
-              <td>Junior exhausted; Senior at boundary</td>
+              <td data-label="Junior">$0 – wiped</td>
+              <td data-label="Senior">$70</td>
+              <td data-label="Note">Junior exhausted; Senior at boundary</td>
             </tr>
             <tr class="loss-row total">
               <td>−40% loss event ($40)</td>
-              <td>$0</td>
-              <td>$60 (−14%)</td>
-              <td>Senior begins to bleed</td>
+              <td data-label="Junior">$0</td>
+              <td data-label="Senior">$60 (−14%)</td>
+              <td data-label="Note">Senior begins to bleed</td>
             </tr>
           </tbody>
         </table>
+        </div>
         <p style="font-size: 11.5px; color: var(--muted); margin-top: 8px;">
           *Illustrative figures; actual srRoyUSDC ratios and APYs vary by vault and utilization. Royco's observation-period mechanic means transient mark-to-market dips don't trigger Junior loss recognition – only <em>persistent</em> declines count.
+        </p>
+      </div>
+
+      <div>
+        <div class="sim" id="loss-sim">
+          <h4 style="margin-bottom: 10px;">Run the loss yourself · $100 deposit</h4>
+          <ul class="legend">
+            <li><span class="sw senior"></span>Senior</li>
+            <li><span class="sw junior"></span>Junior</li>
+            <li><span class="sw lost"></span>Lost</li>
+          </ul>
+          <div class="sim-stage">
+            <div class="stack" aria-hidden="true">
+              <div class="stack-label">Day 0</div>
+              <div class="bar senior" style="height: 70%;"><span>Senior</span><span class="amt">$70</span></div>
+              <div class="bar junior" style="height: 30%;"><span>Junior</span><span class="amt">$30</span></div>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="stack" id="sim-after" role="img" aria-label="After a 30% loss: Senior $70, Junior $0, $30 lost">
+              <div class="stack-label" id="sim-after-label">After −30% ($30)</div>
+              <div class="bar senior" data-part="senior" style="height: 70%;"><span>Senior</span><span class="amt">$70</span></div>
+              <div class="bar junior" data-part="junior" style="height: 0%; display: none;"><span>Junior</span><span class="amt">$0</span></div>
+              <div class="bar wiped" data-part="lost" style="height: 30%;"><span>Lost</span><span class="amt">$30</span></div>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <label for="loss-range"><span>Loss on the underlying</span><output id="loss-out" for="loss-range">−30%</output></label>
+            <input type="range" id="loss-range" min="0" max="50" step="1" value="30" aria-describedby="sim-verdict">
+            <div class="sim-presets" role="group" aria-label="Jump to a state from the table">
+              <button type="button" data-loss="0" aria-pressed="false">Day 0</button>
+              <button type="button" data-loss="5" aria-pressed="false">−5%</button>
+              <button type="button" data-loss="30" aria-pressed="true">−30%</button>
+              <button type="button" data-loss="40" aria-pressed="false">−40%</button>
+            </div>
+          </div>
+
+          <div class="sim-read">
+            <div>
+              <div class="r-k"><span class="sw junior"></span>Junior</div>
+              <div class="r-v" id="sim-j">$0</div>
+              <div class="r-d" id="sim-jd">−100% · wiped</div>
+            </div>
+            <div>
+              <div class="r-k"><span class="sw senior"></span>Senior</div>
+              <div class="r-v" id="sim-s">$70</div>
+              <div class="r-d" id="sim-sd">0% · untouched</div>
+            </div>
+          </div>
+          <p class="sim-verdict" id="sim-verdict" aria-live="polite">Junior exhausted. Senior sits exactly at the subordination boundary.</p>
+        </div>
+        <p style="font-size: 11.5px; color: var(--muted); margin: 10px 0 0;">
+          Junior absorbs every dollar of loss until exhausted. Senior is untouched up to the subordination boundary. Same illustrative $70 / $30 pool as the table.
         </p>
 
         <div class="callout" style="margin-top: 20px;">
@@ -975,39 +1530,56 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>03 / 14</span>
+      <span>03 / 15</span>
     </div>
   </section>
 
-  <!-- ========== SLIDE 5: COMPARISON MATRIX ========== -->
-  <section class="slide">
-    <div class="top-bar" data-slide="04 / 14">
+  <!-- ========== SLIDE 4: COMPARISON MATRIX ========== -->
+  <section id="matrix" class="slide">
+    <div class="top-bar" data-slide="04 / 15">
       <span class="label">The landscape · side by side · sorted by launch date</span>
     </div>
 
     <h2>The <em>comparison matrix</em>.</h2>
     <hr class="rule">
 
-    <div class="matrix-wrap">
+    <div class="glance" role="group" aria-label="Pick a protocol">
+      <button type="button" data-col="1" aria-pressed="false"><span class="g-name">Goldfinch V1</span><span class="g-row"><span class="glyph" aria-hidden="true"><i class="s"></i><i class="j"></i></span>2 tiers · locked to loan term</span><span class="g-flag yes">3 defaults · closed</span></button>
+      <button type="button" data-col="2" aria-pressed="false"><span class="g-name">Royco Dawn</span><span class="g-row"><span class="glyph" aria-hidden="true"><i class="s"></i><i class="j"></i></span>2 tiers · exits can gate</span><span class="g-flag yes">Junior drawdowns</span></button>
+      <button type="button" data-col="3" aria-pressed="false"><span class="g-name">Strata</span><span class="g-row"><span class="glyph" aria-hidden="true"><i class="s"></i><i class="j"></i></span>2 tiers · mostly liquid</span><span class="g-flag yes">One Junior wiped</span></button>
+      <button type="button" data-col="4" aria-pressed="false"><span class="g-name">Covenant</span><span class="g-row"><span class="glyph" aria-hidden="true"><i class="s"></i><i class="j"></i></span>2 tokens · liquid</span><span class="g-flag">No loss found</span></button>
+      <button type="button" data-col="5" aria-pressed="false"><span class="g-name">Infinifi</span><span class="g-row"><span class="glyph" aria-hidden="true"><i class="s"></i><i class="m"></i><i class="j"></i></span>3 tiers · junior locked</span><span class="g-flag">No loss recorded</span></button>
+      <button type="button" data-col="6" aria-pressed="false"><span class="g-name">Knox Finance</span><span class="g-row"><span class="glyph" aria-hidden="true"><i class="s"></i><i class="m"></i><i class="j"></i></span>3 tiers · fixed maturity</span><span class="g-flag">No outcomes published</span></button>
+      <button type="button" data-col="7" aria-pressed="false"><span class="g-name">Mezzanine</span><span class="g-row"><span class="glyph" aria-hidden="true"><i class="s"></i><i class="j"></i></span>2 tiers · epoch queue</span><span class="g-flag">No loss yet</span></button>
+    </div>
+    <p class="glance-hint">Pick a protocol to follow it down the table. Blocks show the stack: <span class="sw senior" style="width:9px;height:9px;"></span> senior, <span class="sw mid" style="width:9px;height:9px;"></span> middle, <span class="sw junior" style="width:9px;height:9px;"></span> first loss. The last line under each name is its loss record at 18 Dec 2026 – red where a loss has run through it.</p>
+
+    <div class="matrix-card" id="matrix-card" aria-live="polite"></div>
+    <div class="matrix-nav">
+      <button type="button" data-step="-1">← Previous</button>
+      <button type="button" data-step="1">Next protocol →</button>
+    </div>
+
+    <div class="matrix-wrap" tabindex="0" role="region" aria-label="Comparison matrix, scrollable">
       <table class="matrix">
         <thead>
           <tr>
             <th>Dimension</th>
-            <th><span class="proto-dot" style="background:#C44A36;"></span><a href="https://www.goldfinch.finance/" target="_blank">Goldfinch V1</a></th>
-            <th><span class="proto-dot" style="background:#7A6E4F;"></span><a href="https://royco.gitbook.io/royco-dawn" target="_blank">Royco Dawn</a></th>
-            <th><span class="proto-dot" style="background:#C99B6E;"></span><a href="https://docs.strata.markets/" target="_blank">Strata</a></th>
-            <th><span class="proto-dot" style="background:#5A5247;"></span><a href="https://docs.covenant.finance/covenant-intro/what-is-covenant" target="_blank">Covenant</a></th>
-            <th><span class="proto-dot" style="background:#1A1816;"></span><a href="https://infinifi.xyz/" target="_blank">Infinifi</a></th>
-            <th><span class="proto-dot" style="background:#6B6359;"></span><a href="https://knox.finance/" target="_blank">Knox Finance</a></th>
-            <th><span class="proto-dot" style="background:#9A7B4F;"></span><a href="https://docs.mezz.finance/" target="_blank">Mezzanine</a><sup>†</sup></th>
+            <th><span class="proto-dot" style="background:#C44A36;"></span><a href="https://www.goldfinch.finance/" target="_blank" rel="noopener">Goldfinch V1</a></th>
+            <th><span class="proto-dot" style="background:#7A6E4F;"></span><a href="https://docs.royco.org/" target="_blank" rel="noopener">Royco Dawn</a></th>
+            <th><span class="proto-dot" style="background:#C99B6E;"></span><a href="https://docs.strata.markets/" target="_blank" rel="noopener">Strata</a></th>
+            <th><span class="proto-dot" style="background:#5A5247;"></span><a href="https://docs.covenant.finance/getting-started/what-is-covenant" target="_blank" rel="noopener">Covenant</a></th>
+            <th><span class="proto-dot" style="background:#1A1816;"></span><a href="https://infinifi.xyz/" target="_blank" rel="noopener">Infinifi</a></th>
+            <th><span class="proto-dot" style="background:#6B6359;"></span><a href="https://knox.finance/" target="_blank" rel="noopener">Knox Finance</a></th>
+            <th><span class="proto-dot" style="background:#9A7B4F;"></span><a href="https://docs.mezz.finance/" target="_blank" rel="noopener">Mezzanine</a><sup>†</sup></th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>Core abstraction</td>
             <td>Tranched private-credit lending pools</td>
-            <td>Risk-tranching wrapper for any yield source</td>
-            <td>Generalized 2-tranche structuring chassis</td>
+            <td>Risk-tranching wrapper for any yield source. Dawn is now a legacy deployment; its successor, Royco Day, adds a third, liquidity tranche</td>
+            <td>Generalized 2-tranche structuring chassis, one stack per underlying market</td>
             <td>Permissionless leverage / credit marketplace</td>
             <td>On-chain fractional-reserve stablecoin bank</td>
             <td>Fixed-maturity 3-tier structured-yield platform</td>
@@ -1029,14 +1601,14 @@
             <td>Junior tranche token</td>
             <td>Junior token (e.g., jrUSDe)</td>
             <td>Leverage Coin</td>
-            <td>siUSD (liquid stake) → liUSD (locked 1–8 wk)</td>
-            <td>Junior / Variable position (Position 03); plus a Spectrum middle tier (Position 02) – Knox is the only 3-tier chassis in the set</td>
+            <td>siUSD (liquid stake) → liUSD (locked 1–13 wk)</td>
+            <td>Junior / Variable position (Position 03); plus a Spectrum middle tier (Position 02) with a selectable APY cap</td>
             <td>Junior token per vault (mjHastra); optional middle tranche, not enabled</td>
           </tr>
           <tr>
             <td>Loss waterfall</td>
             <td>Junior absorbs first; every payment pays Senior interest + principal before Junior</td>
-            <td>Junior absorbs from $1; Senior protected first-dollar</td>
+            <td>Junior absorbs from $1, up to a coverage level set per market – which can be zero</td>
             <td>Junior absorbs first, then Senior</td>
             <td>Leverage Coin wiped → Yield Coin face-value reduced <em>pro rata</em></td>
             <td>liUSD → siUSD → iUSD</td>
@@ -1047,9 +1619,9 @@
             <td>Senior yield source</td>
             <td>Pro-rata share of pool interest, scaled by ~4× leverage and net of "leverage tax" subsidizing Junior</td>
             <td>Underlying yield, capped/protected</td>
-            <td>Guaranteed minimum benchmark + uncapped upside</td>
+            <td>Floored at a benchmark (Aave v3 USDC / USDT supply rate) + a share of upside</td>
             <td>Implied funding rate from Latent Swap AMM</td>
-            <td>~8% APY on siUSD junior<sup>*</sup>; iUSD itself non-yield</td>
+            <td>~6.6% APY on siUSD<sup>*</sup>; iUSD itself non-yield</td>
             <td><strong>Pre-agreed fixed APY</strong> set per pool, paid first, backed by Junior + Spectrum</td>
             <td>TVL-weighted share of the base reward (80% of net yield)</td>
           </tr>
@@ -1059,7 +1631,7 @@
             <td>Underlying yield + risk premium from Senior</td>
             <td>Risk premium from Senior + leveraged upside</td>
             <td>Leveraged exposure to collateral price/yield</td>
-            <td>14–15.7% APY on liUSD; 8% on siUSD<sup>*</sup></td>
+            <td>~7.0–10.3% APY on liUSD, rising with lock length<sup>*</sup></td>
             <td>Uncapped residual + share of surplus above Junior hurdle (set per pool)</td>
             <td>Base-reward share + the whole risk premium (20% of net yield)</td>
           </tr>
@@ -1067,7 +1639,7 @@
             <td>Yield-split mechanism</td>
             <td>Fixed leverage ratio per pool (typically ~4×)</td>
             <td>Dynamic utilization curve (Aave-style)</td>
-            <td>Junior-first cascade with senior floor</td>
+            <td>Senior paid first, up to its benchmark floor; Junior takes the residual – or the shortfall</td>
             <td>Market price of Yield Coin sets funding rate</td>
             <td>Fixed by tier</td>
             <td>Fixed senior coupon + capped Spectrum + Surplus Participation above caps</td>
@@ -1076,32 +1648,42 @@
           <tr>
             <td>Lockups?</td>
             <td>Yes – Senior Pool withdrawal queue; Backer capital locked through loan term</td>
-            <td>No</td>
-            <td>No</td>
+            <td>No fixed lock – but Senior exits freeze while a market is in its recovery term, and Junior exits block at full utilization</td>
+            <td>Mostly no – srUSDe exits to sUSDe at once, to USDe in ~1 day; Junior redemptions pause below 105% coverage</td>
             <td>No – both tokens are fungible ERC-20s</td>
-            <td>Yes – 1–8 weeks on liUSD</td>
-            <td>Yes – fixed maturity per pool, set at deployment; position is ERC-20 transferable on secondary</td>
-            <td>Yes – weekly epochs: Senior exits in 1, Junior in 2, at half yield</td>
+            <td>Yes – 1–13 weeks on liUSD; siUSD and iUSD redeem at once while liquid reserves last</td>
+            <td>Yes – fixed maturity per pool, set at deployment; position is ERC-20 transferable on secondary. Knox has since described a paid early exit for Senior</td>
+            <td>Yes – epochs: Senior exits in 1, Junior in 2, at half yield. Docs say weekly; see slide 13</td>
           </tr>
           <tr>
             <td>Underlying assets</td>
             <td>Real-world private credit loans</td>
             <td>Any yield source (lending, staking, RWAs)</td>
-            <td>Ethena USDe; expanding to lending vaults, RWAs</td>
+            <td>Ethena USDe, plus newer markets on Neutrl NUSD, Midas funds, Saturn USDat and Hastra PRIME</td>
             <td>Any collateral asset</td>
-            <td>Aave, Pendle PTs, Ethena sUSDe, Fluid</td>
-            <td>Morpho, Aave, Pendle, and other ERC-4626 vaults</td>
-            <td>Hastra PRIME and AUTO (HELOC and auto-loan credit), looped ~3.4× on Morpho and Kamino</td>
+            <td>Mostly private-credit RWAs (Fasanara, New Silver – ~66% of the book), plus liquid stablecoin vaults. No Ethena</td>
+            <td>Curated ERC-4626 vaults – announced on Morpho (kpk, Steakhouse), Euler, Clearstar and AlphaPing</td>
+            <td>Hastra PRIME and AUTO (HELOC and auto-loan credit), looped ~5.3× on Morpho and Kamino; OnRe ONyc (reinsurance) in the second vault</td>
           </tr>
           <tr>
             <td>Live products</td>
             <td>None taking new capital. Borrower Pools + Senior Pool (V1) in runoff; Prime wound down by GIP-87, Jun 2026 – protocol in maintenance mode</td>
-            <td>srRoyUSDC, roywstETH, sroywstETH</td>
-            <td>srUSDe / jrUSDe</td>
-            <td>Per-market Yield/Leverage Coin pairs; sUSDz Yield Fund</td>
-            <td>iUSD / siUSD / liUSD</td>
-            <td>Multiple curated fixed-maturity vaults live at app.knox.finance/explore</td>
-            <td>Hastra Optimizer: msHastra / mjHastra, ~$6.5M NAV</td>
+            <td>Dawn: per-market Senior / Junior tokens; the srRoyUSDC and Royco ETH vaults are withdrawal-only. Day: small Senior / Junior / liquidity markets</td>
+            <td>srUSDe / jrUSDe plus five or more newer markets; srNUSD deposits suspended Sep 2026</td>
+            <td>Per-market Yield / Leverage Coin pairs on Monad mainnet; ~$37K TVL</td>
+            <td>iUSD / siUSD / liUSD – $64M on Ethereum, Monad and Base (3 Dec)</td>
+            <td>Eight or nine vault launches announced Apr–May 2026; nothing dated after 27 May was found</td>
+            <td>Hastra Optimizer ($5.7M) and OnRe Optimizer ($6.5M), 16 Dec</td>
+          </tr>
+          <tr>
+            <td>Loss record · Dec 2026</td>
+            <td><strong>Tested.</strong> Three defaults, 2023–24; ~$17.9M written down</td>
+            <td><strong>Tested.</strong> Junior absorbed a drawdown in the apyUSD market (Jun); a ~$270 Junior loss on hBTC (Nov), later recovered</td>
+            <td><strong>Tested.</strong> Neutrl market: Junior reported written down to zero, Senior impaired (Sep). No loss on srUSDe / jrUSDe</td>
+            <td>None found – at ~$37K of TVL</td>
+            <td>None – no loss event on-chain through 3 Dec</td>
+            <td>Unknown – no maturity outcomes published</td>
+            <td>None – share prices higher at every reading</td>
           </tr>
           <tr>
             <td>Closest TradFi analogue</td>
@@ -1118,73 +1700,103 @@
     </div>
 
     <p style="font-size: 11.5px; color: var(--muted); margin-top: 12px;">
-      *Infinifi yield figures captured 6 May 2026; rates are variable and update continuously. Knox does not publish platform-wide reference APYs – Senior, Spectrum, and Junior parameters are set per pool at deployment; see app.knox.finance/explore for live pool terms. Lotus Protocol is excluded from this comparison because it is not yet live; see slide 10 for narrative coverage. <sup>†</sup>Mezzanine joined the matrix in Nov 2026 after its first vault went live; figures are on-chain reads and DefiLlama as of 28 Nov 2026 – see slides 10 and 13.
+      Revised 18 Dec 2026. *Infinifi yields are the published 7-day APYs on 26 Oct 2026 (third-party snapshot of infiniFi's API); size and allocation are from Yearn's risk report at 3 Dec 2026. Rates are variable. Royco and Strata rows draw on their docs and code and on Yearn's October risk reports; the loss record is sourced on slides 05 and 07. Knox does not publish platform-wide APYs, and no Knox source dated after May 2026 was found. Lotus Protocol stays out of the matrix: it is deployed but holds about $11 – see slide 10. <sup>†</sup>Mezzanine joined the matrix in Nov 2026; figures are DefiLlama adapter runs of 11 and 16 Dec 2026 – see slides 10 and 13.
     </p>
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>04 / 14</span>
+      <span>04 / 15</span>
     </div>
   </section>
 
-  <!-- ========== SLIDE 4: ROYCO DAWN ========== -->
-  <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="05 / 14">
+  <!-- ========== SLIDE 5: ROYCO DAWN ========== -->
+  <section id="royco" class="slide">
+    <div class="top-bar protocol-bar" data-slide="05 / 15">
       <div class="protocol-badge">
         <span class="num-block">01</span>
         <span class="name-block">Royco Dawn</span>
       </div>
     </div>
 
-    <h2>A two-tranche wrapper that sits <em>on top of</em> any yield source.</h2>
+    <h2>A two-tranche wrapper that sits <em>on top of</em> any yield source – and has now been used.</h2>
     <hr class="rule">
 
-    <div class="two-col">
+    <p class="lede">
+      <em>Revised 18 Dec 2026. Royco marked Dawn a <a href="https://github.com/roycoprotocol/royco-dawn" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">legacy deployment</a> in August: the contracts still run, but development moved to <strong>Royco Day</strong>, which adds a third tranche that sells Senior holders an exit. Dawn's two flagship vaults are withdrawal-only. Between them, the two versions gave this deck its first look at an observation period in use.</em>
+    </p>
+
+    <div class="two-col" style="margin-top: 16px;">
       <div>
         <h4>Mechanics</h4>
         <ul style="font-size: 14.5px; line-height: 1.6; padding-left: 18px;">
-          <li><strong>Senior:</strong> "smart-contract-enforced downside protection." Junior absorbs losses from the very first dollar – no deductible.</li>
-          <li><strong>Junior:</strong> first-loss capital up to a defined coverage amount. Earns the underlying yield plus a risk premium paid by Senior in exchange for the protection.</li>
-          <li><strong>Yield split is dynamic</strong>, not fixed. A utilization curve (Aave-style) reweights yield toward whichever tranche is undersupplied – when Junior capital is scarce, more yield flows to Junior to attract first-loss capital, and vice versa.</li>
-          <li><strong>Observation period:</strong> a meaningful nuance – temporary mark-to-market drawdowns that revert don't trigger Junior loss recognition. Only persistent losses count, which prevents Junior wipeout from transient volatility.</li>
+          <li><strong>Senior:</strong> "smart-contract-enforced downside protection." Junior absorbs losses from the very first dollar – up to a coverage level set market by market. That level can be zero: Yearn found a proposed Day market configured with 0% minimum coverage, where Senior carries the whole loss.</li>
+          <li><strong>Junior:</strong> first-loss capital, co-invested in the same asset. Earns the underlying yield plus a risk premium paid by Senior. Royco's own arithmetic: "at 20% coverage, Junior is effectively 5x levered on the downside."</li>
+          <li><strong>Yield split is dynamic</strong>, not fixed. A utilization curve (Aave-style, 90% target) reweights yield toward whichever tranche is undersupplied.</li>
+          <li><strong>Observation period:</strong> when Junior coverage first absorbs a Senior drawdown, the market enters a fixed recovery term. Recoveries repay Junior first. If the term expires without recovery, <span class="hl">Junior forfeits its claim</span> and the loss is final.</li>
+          <li><strong>Exits are not unconditional.</strong> During that term Senior cannot redeem directly, and Junior withdrawals block whenever its capital is fully committed. The vaults pay out through 30-day epochs.</li>
         </ul>
+
+        <figure class="viz grow" aria-labelledby="royco-lev-t" style="margin-top: 22px;">
+          <p class="viz-title" id="royco-lev-t">A 2% loss on the underlying, as Junior feels it · by coverage level</p>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="b-label">25% coverage</div>
+              <div class="bar-track"><div class="bar-line"><span class="seg junior end" style="flex: 0 0 40%;" tabindex="0" data-tip="Coverage 25%|−8% on Junior capital|Junior is 4× levered on the downside"></span></div><span class="bar-val">−8%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">20% coverage</div>
+              <div class="bar-track"><div class="bar-line"><span class="seg junior end" style="flex: 0 0 50%;" tabindex="0" data-tip="Coverage 20%|−10% on Junior capital|Royco’s own example: 5× on the downside"></span></div><span class="bar-val">−10%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">15% coverage</div>
+              <div class="bar-track"><div class="bar-line"><span class="seg junior end" style="flex: 0 0 66.7%;" tabindex="0" data-tip="Coverage 15%|−13.3% on Junior capital|The apyUSD market’s minimum"></span></div><span class="bar-val">−13.3%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">10% coverage</div>
+              <div class="bar-track"><div class="bar-line"><span class="seg junior end" style="flex: 0 0 100%;" tabindex="0" data-tip="Coverage 10%|−20% on Junior capital|10× on the downside"></span></div><span class="bar-val">−20%</span></div>
+            </div>
+          </div>
+          <p class="viz-note">Arithmetic from Royco's risk framework (loss ÷ coverage). The cheaper the protection is to supply, the faster it burns.</p>
+        </figure>
       </div>
 
       <div>
-        <h4>Live vaults</h4>
-        <div class="waterfall">
-          <div class="tier senior">
-            <span class="tier-name">srRoyUSDC</span>
-            <span class="tier-yield">Senior USDC</span>
-          </div>
-          <div class="tier mid">
-            <span class="tier-name">roywstETH</span>
-            <span class="tier-yield">wstETH-collateralized USDC borrow into srRoyUSDC</span>
-          </div>
-          <div class="tier junior">
-            <span class="tier-name">sroywstETH</span>
-            <span class="tier-yield">Looped / leveraged variant</span>
-          </div>
+        <h4>Where it stands · October – December 2026</h4>
+        <div class="tiles">
+          <div class="tile"><div class="t-label">Royco TVL</div><div class="t-value">$16.0<span class="unit">M</span></div><div class="t-note">19 Oct, Dawn and Day together. Peak $25.3M on 6 Aug.</div></div>
+          <div class="tile"><div class="t-label">srRoyUSDC</div><div class="t-value">$4.9<span class="unit">M</span></div><div class="t-note">Withdrawal-only; last deposit 6 Aug. Was ~$10.7M in March.</div></div>
+          <div class="tile"><div class="t-label">Royco Day</div><div class="t-value">~$0.2<span class="unit">M</span></div><div class="t-note">All Ethereum Day markets, 19 Oct. Live since 15 Aug.</div></div>
         </div>
 
-        <div class="callout" style="margin-top: 24px;">
-          <h4>Why the observation period matters</h4>
+        <h4 style="margin-top: 26px;">The observation period, in use</h4>
+        <ol class="flow">
+          <li class="hit"><strong>June 2026 · apyUSD market (Dawn).</strong> apxUSD traded below par from early June, to a daily low near $0.75. The market went into its recovery term. Royco reported Junior "absorbing the drawdown, with its share price falling to 0.42", later 0.67, with coverage near 25% against a 15% minimum. apxUSD was back at $0.988 by 5 Oct. How the term settled for Junior was not found.</li>
+          <li class="hit"><strong>November 2026 · hBTC market (Day).</strong> The observation period ended on 5 Nov. Royco: "Senior stayed protected. Junior took a small loss: 0.0035 BTC, about $270." A week later Junior had "won back its loss".</li>
+          <li><strong>What has not been tested.</strong> A loss large enough to run through Junior into Senior. Yearn's October review of srRoyUSDC found "no recorded loss" – share price 1.0056 in March, 1.0307 in October.</li>
+        </ol>
+
+        <div class="callout" style="margin-top: 20px;">
+          <h4>Why the observation period still matters</h4>
           <p style="font-size: 15px; font-family: 'Fraunces', serif; line-height: 1.4; margin: 4px 0 0;">
-            The observation-period logic is the single most insurance-shaped design choice in the set – it explicitly models the difference between a <em>marked</em> loss and a <em>realized</em> loss.
+            It remains the most insurance-shaped choice in the set: it separates a <em>marked</em> loss from a <em>realized</em> one. The 2026 episodes add the fine print. Royco now discloses that Dawn can record a recovery as complete before Junior's share value is back where it started – the claim is an accounting balance, not a promise of restored value.
           </p>
         </div>
       </div>
     </div>
 
+    <p style="font-size: 11.5px; color: var(--muted); margin-top: 14px;">
+      Sources: <a href="https://github.com/roycoprotocol/royco-dawn" target="_blank" rel="noopener" style="color: var(--muted);">royco-dawn</a> README and <a href="https://docs.royco.org/" target="_blank" rel="noopener" style="color: var(--muted);">Royco docs</a>; Yearn risk reports on <a href="https://github.com/yearn/risk-score/blob/master/reports/report/royco-srroyusdc.md" target="_blank" rel="noopener" style="color: var(--muted);">srRoyUSDC</a>, <a href="https://github.com/yearn/risk-score/blob/master/reports/report/royco-day.md" target="_blank" rel="noopener" style="color: var(--muted);">Royco Day</a> and <a href="https://github.com/yearn/risk-score/blob/master/reports/report/apyx-apxusd.md" target="_blank" rel="noopener" style="color: var(--muted);">apxUSD</a> (Oct 2026). The two loss episodes are quoted from Royco's own blog and X posts as indexed by search – the pages themselves were not opened for this revision.
+    </p>
+
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>05 / 14</span>
+      <span>05 / 15</span>
     </div>
   </section>
 
-  <!-- ========== SLIDE 5: INFINIFI ========== -->
-  <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="06 / 14">
+  <!-- ========== SLIDE 6: INFINIFI ========== -->
+  <section id="infinifi" class="slide">
+    <div class="top-bar protocol-bar" data-slide="06 / 15">
       <div class="protocol-badge">
         <span class="num-block">02</span>
         <span class="name-block">Infinifi</span>
@@ -1194,73 +1806,144 @@
     <h2>An onchain bank with a <em>three-tier</em> deposit waterfall.</h2>
     <hr class="rule">
 
-    <div class="two-col">
+    <p class="lede">
+      <em>Revised 18 Dec 2026 from <a href="https://github.com/yearn/risk-score/blob/master/reports/report/infinifi.md" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Yearn's risk report</a> (chain snapshot 3 Dec). The structure is unchanged. Almost everything around it moved: the book is a third of its January size, the pay for taking first loss has shrunk, and the backing went from DeFi lending to private credit.</em>
+    </p>
+
+    <div class="two-col" style="margin-top: 16px;">
       <div>
         <p style="font-size: 16px; line-height: 1.55;">
           A stablecoin issuer with a three-tier deposit hierarchy that mimics traditional fractional-reserve banking. Tranches are tied to <em>stablecoin issuance</em>, not wrapped vaults.
         </p>
 
-        <div class="waterfall" style="margin-top: 24px;">
-          <div class="tier senior">
-            <div>
-              <div class="tier-name">iUSD</div>
-              <div style="font-size: 12px; color: var(--muted);">Base 1:1 USD stablecoin · Most senior · Last to take losses</div>
+        <div class="rails" style="margin-top: 20px;">
+          <div class="waterfall">
+            <div class="tier senior">
+              <div>
+                <div class="tier-name">iUSD</div>
+                <div style="font-size: 12px; color: var(--muted);">Base 1:1 USD stablecoin · Most senior · Last to take losses</div>
+              </div>
+              <span class="tier-yield">non-yield</span>
             </div>
-            <span class="tier-yield">non-yield</span>
-          </div>
-          <div class="tier mid">
-            <div>
-              <div class="tier-name">siUSD</div>
-              <div style="font-size: 12px; color: var(--muted);">Liquid staked iUSD · Mid tier</div>
+            <div class="tier mid">
+              <div>
+                <div class="tier-name">siUSD</div>
+                <div style="font-size: 12px; color: var(--muted);">Liquid staked iUSD · Mid tier</div>
+              </div>
+              <span class="tier-yield">~6.6% APY</span>
             </div>
-            <span class="tier-yield">~8% APY</span>
-          </div>
-          <div class="tier junior">
-            <div>
-              <div class="tier-name">liUSD</div>
-              <div style="font-size: 12px; color: var(--muted);">Locked iUSD, 1–8 wk exit · Most junior · First wiped</div>
+            <div class="tier junior">
+              <div>
+                <div class="tier-name">liUSD</div>
+                <div style="font-size: 12px; color: var(--muted);">Locked iUSD, 1–13 weeks · Most junior · First wiped</div>
+              </div>
+              <span class="tier-yield">7.0–10.3% APY</span>
             </div>
-            <span class="tier-yield">14.1–15.72% APY</span>
           </div>
+          <div class="rail" aria-hidden="true"><span class="pay">Higher yield</span><span class="loss">Losses climb</span></div>
         </div>
+
+        <figure class="viz grow" aria-labelledby="inf-liab-t" style="margin-top: 24px;">
+          <p class="viz-title" id="inf-liab-t">Who holds the $64.2M · 3 Dec 2026</p>
+          <ul class="legend">
+            <li><span class="sw senior"></span>iUSD, unstaked · 0.7%</li>
+            <li><span class="sw mid"></span>siUSD · 77.8%</li>
+            <li><span class="sw junior"></span>liUSD · 21.5%</li>
+          </ul>
+          <div class="split" role="img" aria-label="iUSD unstaked 0.7 percent, siUSD 77.8 percent, liUSD 21.5 percent">
+            <span class="senior tight" style="flex: 0 0 0.7%;" tabindex="0" data-tip="iUSD, unstaked|$0.47M · 0.7%|Last to take a loss"></span>
+            <span class="mid" style="flex: 0 0 77.8%;" tabindex="0" data-tip="siUSD|$49.9M · 77.8%|Takes losses after liUSD">77.8%</span>
+            <span class="junior" style="flex: 1;" tabindex="0" data-tip="liUSD – first loss|$13.8M · 21.5%|$10.45M locked + $3.34M already unwinding">21.5%</span>
+          </div>
+          <p class="viz-note">The first-loss tier was $19.7M in July. A quarter of what remains is already in the exit queue.</p>
+        </figure>
       </div>
 
       <div>
         <h4>Loss waterfall</h4>
         <p style="font-size: 16px; line-height: 1.5; font-family: 'Fraunces', serif;">
-          Explicit, coded: in a hack or bank-run, <span class="hl">liUSD holders are wiped first</span>, then siUSD, then iUSD. The longer the lock and higher the yield, the earlier in the firing line.
+          Explicit, coded: after a $25k safety buffer, <span class="hl">liUSD holders are wiped first</span> – every lock bucket and every position in unwind, pro rata – then siUSD, then iUSD. <strong>Not used yet:</strong> no loss event on-chain through 3 Dec 2026, and iUSD's oracle reads $1.00.
         </p>
 
-        <h4 style="margin-top: 24px;">Underlying allocation</h4>
-        <p style="font-size: 14.5px;">
-          Aave, Pendle principal tokens, Ethena sUSDe, Fluid. A reserve buffer stays unallocated to support redemptions. Reportedly <strong>~$1.60 of Ethena exposure per $1 deposited</strong>.
-        </p>
+        <figure class="viz grow" aria-labelledby="inf-y-t" style="margin-top: 20px;">
+          <p class="viz-title" id="inf-y-t">What each seat paid · 7-day APY, 26 Oct 2026</p>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="b-label">siUSD<small>liquid</small></div>
+              <div class="bar-track"><div class="bar-line thin"><span class="seg mid end" style="flex: 0 0 64.2%;" tabindex="0" data-tip="siUSD|6.58%|Liquid; second in line for losses"></span></div><span class="bar-val">6.58%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">liUSD · 1 week</div>
+              <div class="bar-track"><div class="bar-line thin"><span class="seg junior end" style="flex: 0 0 67.9%;" tabindex="0" data-tip="liUSD, 1-week lock|6.96%|0.4 points over siUSD for the first-loss seat"></span></div><span class="bar-val">6.96%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">liUSD · 4 weeks</div>
+              <div class="bar-track"><div class="bar-line thin"><span class="seg junior end" style="flex: 0 0 82.0%;" tabindex="0" data-tip="liUSD, 4-week lock|8.41%|"></span></div><span class="bar-val">8.41%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">liUSD · 8 weeks</div>
+              <div class="bar-track"><div class="bar-line thin"><span class="seg junior end" style="flex: 0 0 92.8%;" tabindex="0" data-tip="liUSD, 8-week lock|9.51%|"></span></div><span class="bar-val">9.51%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">liUSD · 13 weeks</div>
+              <div class="bar-track"><div class="bar-line thin"><span class="seg junior end" style="flex: 0 0 100%;" tabindex="0" data-tip="liUSD, 13-week lock|10.25%|1.6× siUSD"></span></div><span class="bar-val">10.25%</span></div>
+            </div>
+          </div>
+          <p class="viz-note">In May this deck quoted ~8% on siUSD and 14.1–15.7% on liUSD.</p>
+        </figure>
 
-        <div class="callout" style="margin-top: 24px;">
-          <h4>The asymmetry</h4>
+        <figure class="viz grow" aria-labelledby="inf-book-t" style="margin-top: 24px;">
+          <p class="viz-title" id="inf-book-t">Where the backing sits · share of book, 3 Dec 2026</p>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="b-label">Private-credit RWAs<small>Fasanara 33.6% · New Silver 24.3% · JetStream · FalconX</small></div>
+              <div class="bar-track"><div class="bar-line thin"><span class="seg ink end" style="flex: 0 0 100%;" tabindex="0" data-tip="Seven RWA escrow positions|$42.2M · 65.8%|Notice periods of 7 to 56 days"></span></div><span class="bar-val">65.8%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">Pendle PT-reUSD<small>matured 10 Dec</small></div>
+              <div class="bar-track"><div class="bar-line thin"><span class="seg ink end" style="flex: 0 0 21.6%;" tabindex="0" data-tip="Pendle PT-reUSD|14.2%|Matured 10 Dec; outcome not checked"></span></div><span class="bar-val">14.2%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">Instant liquidity<small>Cap stcUSD · Spark sUSDC</small></div>
+              <div class="bar-track"><div class="bar-line thin"><span class="seg ink end" style="flex: 0 0 14.6%;" tabindex="0" data-tip="Immediately withdrawable|$6.19M · 9.6%|The redemption buffer – parked in liquid vaults, not idle"></span></div><span class="bar-val">9.6%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">Monad deployment</div>
+              <div class="bar-track"><div class="bar-line thin"><span class="seg ink end" style="flex: 0 0 10.3%;" tabindex="0" data-tip="Monad|6.8%|"></span></div><span class="bar-val">6.8%</span></div>
+            </div>
+          </div>
+          <p class="viz-note">In May: Aave, Pendle, Ethena sUSDe and Fluid. None of the Ethena exposure remains; USDC and RLUSD are the only deposit assets.</p>
+        </figure>
+
+        <div class="callout" style="margin-top: 20px;">
+          <h4>The asymmetry, repriced</h4>
           <p style="font-size: 14px; margin: 4px 0 0;">
-            liUSD pays 2× the yield of siUSD but takes 100% of the first loss. The premium is for the firing-line position, not the lock duration alone.
+            In May, liUSD paid about twice siUSD for standing first in line. In October the one-week lock paid <strong>0.4 points</strong> more, and the full 13 weeks 1.6×. The firing line is the same; the pay for standing in it is not. Meanwhile about $805M has been redeemed same-block since May 2025 without the queue ever being used – on a book that is now two-thirds notice-period credit.
           </p>
         </div>
       </div>
     </div>
 
+    <p style="font-size: 11.5px; color: var(--muted); margin-top: 14px;">
+      Size, tiers, allocation and loss state: Yearn risk-score report, snapshot 3 Dec 2026 (block 26,548,768). Yearn notes one Fasanara holding marked $0.45M below its book value, unreconciled. APYs: a third-party snapshot of infiniFi's API, 26 Oct 2026. TVL peaked at $190.5M on 7 Jan 2026. The May figure of "~$1.60 of Ethena exposure per $1" could not be sourced and has been removed.
+    </p>
+
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>06 / 14</span>
+      <span>06 / 15</span>
     </div>
   </section>
 
-  <!-- ========== SLIDE 6: STRATA + COVENANT ========== -->
-  <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="07 / 14">
+  <!-- ========== SLIDE 7: STRATA + COVENANT ========== -->
+  <section id="strata-covenant" class="slide">
+    <div class="top-bar protocol-bar" data-slide="07 / 15">
       <div class="protocol-badge">
         <span class="num-block">03 · 04</span>
         <span class="name-block">Strata & Covenant</span>
       </div>
     </div>
 
-    <h2>The <em>purist</em> chassis, and the one that doesn't call itself one.</h2>
+    <h2>The <em>purist</em> chassis – now with a wiped Junior – and the one that doesn't call itself one.</h2>
     <hr class="rule">
 
     <div class="two-col">
@@ -1269,19 +1952,35 @@
         <div class="protocol-grid" style="grid-template-columns: 60px 1fr; padding-top: 0; border-bottom: none;">
           <div class="num">03</div>
           <div class="body">
-            <h3>Strata<span style="color: var(--accent);">.</span></h3>
-            <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">The most "pure" generalized tranching chassis of the four.</p>
+            <h3>Strata<span style="color: var(--accent);">.</span> <span class="chip solid">Tested · Sep 2026</span></h3>
+            <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">The most "pure" generalized tranching chassis in the set – and, since September, the only live one where a Junior tranche has gone to zero.</p>
 
             <ul style="font-size: 13.5px; line-height: 1.55; padding-left: 18px; margin: 0;">
-              <li><strong>Senior (e.g., srUSDe):</strong> over-collateralized, yield-bearing, with a guaranteed minimum yield linked to a benchmark rate, plus uncapped upside.</li>
-              <li><strong>Junior (e.g., jrUSDe):</strong> a "liquid insurance pool" for Senior. Absorbs volatility and loss first; receives a risk premium in return.</li>
-              <li><strong>Yield flows junior-first</strong> on upside as well as downside – Junior captures upside amplification, Senior is paid its guaranteed minimum, then residual flows back.</li>
-              <li><strong>Roadmap:</strong> launched on Ethena USDe; expanding to lending vaults, multi-strategy vaults, delta-neutral, tokenized private credit, RWAs.</li>
+              <li><strong>Senior (e.g., srUSDe):</strong> over-collateralized, with a yield floored at a benchmark – the supply-weighted Aave v3 USDC / USDT rate – plus a share of upside.</li>
+              <li><strong>Junior (e.g., jrUSDe):</strong> a "liquid insurance pool" for Senior. Takes the residual yield, any shortfall against the floor, and the first loss.</li>
+              <li><strong>Senior is paid first.</strong> The May brief had this backwards: yield does not flow junior-first. Senior gets its floor; Junior gets what is left, which can be less than nothing.</li>
+              <li><strong>No longer one market.</strong> The roadmap shipped: Neutrl NUSD (Feb), Midas mHYPER and mM1-USD (Apr), Saturn USDat and Hastra PRIME (May), and more since. Each has its own stack; none of the newer ones has a published audit.</li>
+              <li><strong>Exits:</strong> srUSDe redeems to sUSDe at once and to USDe in about a day. Junior redemptions pause when coverage falls below 105%.</li>
             </ul>
 
+            <figure class="viz grow" aria-labelledby="strata-n-t" style="margin-top: 20px;">
+              <p class="viz-title" id="strata-n-t">The Neutrl market, September 2026 · value per $1 of NUSD</p>
+              <div class="bars">
+            <div class="bar-row">
+              <div class="b-label">At par<small>what the tranches were built on</small></div>
+              <div class="bar-track"><div class="bar-line thin"><span class="seg neutral end" style="flex: 0 0 100%;" tabindex="0" data-tip="NUSD at par|$1.00|The value both tranches assumed"></span></div><span class="bar-val">$1.00</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">At redemption<small>17 Sep 2026</small></div>
+              <div class="bar-track"><div class="bar-line thin"><span class="seg junior end" style="flex: 0 0 51%;" tabindex="0" data-tip="NUSD redemption offered by Neutrl|$0.51|A 49% loss on the underlying"></span></div><span class="bar-val">$0.51</span></div>
+            </div>
+              </div>
+              <p class="viz-note">Neutrl paused NUSD on 13 Aug and reopened redemptions at 0.51 USDC. As reported, Strata wrote <strong>jrNUSD down to zero</strong> and passed the residual to srNUSD holders, who "receive reduced value". Strata suspended srNUSD deposits on 19 Sep. A 49% loss cannot be absorbed by a Junior cushion a fraction of that size – the waterfall ranked the loss; it could not contain it.</p>
+            </figure>
+
             <div class="edge" style="margin-top: 20px;">
-              <span class="edge-label">Mental model</span>
-              BarnBridge / Saffron, with a more general-purpose chassis.
+              <span class="edge-label">Scale check</span>
+              $34.7M of TVL on 11 Oct, 89% below the $326M peak of October 2025. The flagship market is untouched: srUSDe ~$17.5M, jrUSDe ~$7.2M, coverage 141%, no loss.
             </div>
           </div>
         </div>
@@ -1292,7 +1991,7 @@
         <div class="protocol-grid" style="grid-template-columns: 60px 1fr; padding-top: 0; border-bottom: none;">
           <div class="num">04</div>
           <div class="body">
-            <h3>Covenant<span style="color: var(--accent);">.</span></h3>
+            <h3>Covenant<span style="color: var(--accent);">.</span> <span class="chip live">Live · ~$37K</span></h3>
             <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">Not branded as tranching, but the economics are equivalent – and the senior-side loss rule is genuinely novel.</p>
 
             <ul style="font-size: 13.5px; line-height: 1.55; padding-left: 18px; margin: 0;">
@@ -1304,22 +2003,31 @@
 
             <div class="edge" style="margin-top: 20px;">
               <span class="edge-label">The novel bit</span>
-              Pro-rata haircut on senior, not time-priority. Live on Monad / Monad Testnet.
+              Pro-rata haircut on senior, not time-priority.
+            </div>
+
+            <div class="edge" style="margin-top: 14px;">
+              <span class="edge-label">Scale check</span>
+              Live on Monad mainnet, with markets on USD and MON collateral – and about $37K of TVL in early December. No loss was found; at that size none would make news. The "sUSDz Yield Fund" the May brief listed as live is described in Covenant's docs as forthcoming.
             </div>
           </div>
         </div>
       </div>
     </div>
 
+    <p style="font-size: 11.5px; color: var(--muted); margin-top: 14px;">
+      Strata mechanics, exits, TVL and coverage: <a href="https://github.com/yearn/risk-score/blob/master/reports/report/strata-srusde.md" target="_blank" rel="noopener" style="color: var(--muted);">Yearn risk report on srUSDe</a>, 11 Oct 2026. The Neutrl write-down is from press coverage (<a href="https://thedefiant.io/news/defi/neutrl-opens-nusd-redemptions-at-51-cents-as-strata-junior-tranche-faces-wipeout" target="_blank" rel="noopener" style="color: var(--muted);">The Defiant</a>, 18 Sep 2026) as indexed by search; Strata's own statement was not found. A second market, Saturn USDat, also saw its Junior token roughly halve over June–August per third-party trackers – not verified here. Covenant: its docs, <a href="https://github.com/code-423n4/2025-10-covenant" target="_blank" rel="noopener" style="color: var(--muted);">audited code</a> and DefiLlama's Monad table (3 Dec).
+    </p>
+
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>07 / 14</span>
+      <span>07 / 15</span>
     </div>
   </section>
 
-  <!-- ========== SLIDE 7: KNOX FINANCE ========== -->
-  <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="08 / 14">
+  <!-- ========== SLIDE 8: KNOX FINANCE ========== -->
+  <section id="knox" class="slide">
+    <div class="top-bar protocol-bar" data-slide="08 / 15">
       <div class="protocol-badge">
         <span class="num-block">05</span>
         <span class="name-block">Knox Finance</span>
@@ -1329,20 +2037,26 @@
     <h2>A three-tier structured-yield platform with a <em>fixed senior coupon</em> and fixed maturities.</h2>
     <hr class="rule">
 
-    <div class="two-col">
+    <p class="lede">
+      <em>Status check, 18 Dec 2026: <strong>unconfirmed</strong>. Knox announced eight or nine vaults between 7 April and 27 May 2026. Nothing dated after 27 May was found – no post, no coverage, no maturity outcome – and Knox has no DefiLlama listing. Its app could not be reached from this review. Read this slide as the design, not as a description of something known to be running.</em>
+    </p>
+
+    <div class="two-col" style="margin-top: 16px;">
       <div>
         <h4>Mechanics</h4>
         <ul style="font-size: 14.5px; line-height: 1.6; padding-left: 18px;">
           <li><strong>Three positions, not two:</strong> <em>Senior (Position 01)</em> – pre-agreed fixed APY, paid first. <em>Spectrum (Position 02)</em> – user-selectable APY cap on a rate grid; multiple Spectrum tranches per pool, filled from lowest cap to highest. <em>Junior (Position 03)</em> – uncapped residual, first-loss from $1.</li>
           <li><strong>Surplus Participation:</strong> when underlying performance exceeds Spectrum's caps, surplus goes to Junior first up to its hurdle, then is shared across Spectrum and Junior weighted by risk. This is the only protocol in the set with a mezz-style middle tier that earns an explicit kicker.</li>
-          <li><strong>Fixed maturities:</strong> each pool has a fixed maturity set at deployment. No early withdrawal from the pool itself, but every position is <span class="hl">minted as a transferable ERC-20</span> so secondary markets can clear early exits.</li>
+          <li><strong>Fixed maturities:</strong> each pool has a fixed maturity set at deployment. No early withdrawal from the pool itself, but every position is <span class="hl">minted as a transferable ERC-20</span> so secondary markets can clear early exits. Knox later described a "Senior Early Exit" – out before maturity, for a fee set per pool.</li>
           <li><strong>Loss waterfall:</strong> Junior absorbs from $1 → Spectrum (highest-cap first) → Senior last; enforced at maturity. Per Knox's explainer, optional pool-level safeguards (operator pause, early redemption) can exist if enabled at deployment.</li>
-          <li><strong>Underlying:</strong> curated yield from Morpho, Aave, Pendle, and other ERC-4626 vaults. Knox is a fixed-income chassis on top of established protocols, not its own yield source.</li>
+          <li><strong>Underlying:</strong> curated ERC-4626 vaults. The launches Knox announced sat on kpk and Steakhouse vaults (Morpho), Euler, Clearstar and AlphaPing. Knox is a fixed-income chassis on top of other protocols, not its own yield source.</li>
+          <li><strong>The only numbers on record are Knox's own.</strong> First kpk vault (7 Apr): Spectrum tranches capped at 3.0% and 3.3% were reported paying 4.08% and 7.1% – Surplus Participation at work. A 27 May vault was advertised at 6.20% fixed for Senior, 15.60% for Spectrum, 113.54% for Junior.</li>
         </ul>
       </div>
 
       <div>
         <h4>Three positions</h4>
+        <div class="rails">
         <div class="waterfall">
           <div class="tier senior">
             <div>
@@ -1366,11 +2080,13 @@
             <span class="tier-yield">Uncapped residual</span>
           </div>
         </div>
+        <div class="rail" aria-hidden="true"><span class="pay">Paid in order</span><span class="loss">Losses climb</span></div>
+        </div>
 
         <div class="callout" style="margin-top: 24px;">
           <h4>Why the fixed senior coupon matters</h4>
           <p style="font-size: 15px; font-family: 'Fraunces', serif; line-height: 1.4; margin: 4px 0 0;">
-            Knox is the only protocol in the set where Senior earns a <em>contractual fixed coupon</em>, not a capped pass-through. That is structurally the closest analogue to how an insurance vault pays predictable claims out of a subordinated capital cushion.
+            Knox is the only protocol in the set that sells Senior a <em>fixed coupon</em> rather than a capped pass-through. That is structurally the closest analogue to how an insurance vault pays predictable claims out of a subordinated capital cushion. Whether the coupon held to maturity is exactly the data Knox has not published.
           </p>
         </div>
       </div>
@@ -1378,24 +2094,24 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>08 / 14</span>
+      <span>08 / 15</span>
     </div>
   </section>
 
-  <!-- ========== SLIDE 8: GOLDFINCH ========== -->
-  <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="09 / 14">
+  <!-- ========== SLIDE 9: GOLDFINCH ========== -->
+  <section id="goldfinch" class="slide">
+    <div class="top-bar protocol-bar" data-slide="09 / 15">
       <div class="protocol-badge">
         <span class="num-block">06</span>
         <span class="name-block">Goldfinch V1</span>
       </div>
     </div>
 
-    <h2>The most <em>TradFi-style</em> of the eight – and the only one that's been tested.</h2>
+    <h2>The most <em>TradFi-style</em> of the eight – and the first one tested.</h2>
     <hr class="rule">
 
     <p style="font-size: 14px; color: var(--muted); margin-top: 0;">
-      <em>The data below describes Goldfinch V1, the sr/jr structure – not Prime, the single-tier successor, which governance voted to wind down in June 2026. Goldfinch is now in maintenance mode: this is a closed book, not a running experiment.</em>
+      <em>The data below describes Goldfinch V1, the sr/jr structure – not Prime, the single-tier successor, which governance voted to wind down in June 2026. Goldfinch is now in maintenance mode: this is a closed book, not a running experiment. Until 2026 it was also the only loss data in the deck; Strata and Royco have since added theirs (slides 05 and 07).</em>
     </p>
 
     <div class="two-col" style="margin-top: 16px;">
@@ -1415,17 +2131,41 @@
             <strong>Prime</strong> was Goldfinch's single-tier wrapper over institutional private credit funds (Apollo, Ares, Golub) on Base – the pivot away from active sr/jr tranching toward a fund-of-funds model. It no longer exists. <strong>GIP-87</strong>, posted by Warbler Labs on 12 June 2026, passed on 23 June with <span class="hl">1,052,820 GFI cast 100% in favour</span> against a 250,000 quorum, winding Prime down and putting the protocol into maintenance mode.
           </p>
           <p style="font-size: 13px; margin: 10px 0 0;">
-            The cause was credit, not structure: ~$56M still outstanding across eight borrowers – two in default, six restructuring – on a ~$100M original book, against ~$1.63M of remaining TVL. Depositors report ~30% of principal recovered, with an estimated ~10% more over one to two years; Warbler put $7M of its own funds toward repayments. GFI trades ~99.8% below its $32.94 January 2022 high.
+            The cause was credit, not structure: ~$56M still outstanding across eight borrowers – two in default, six restructuring – on a ~$100M original book, against ~$1.63M of remaining TVL. Depositors report ~30% of principal recovered; the proposal itself put any further recovery at two or more years out, to be collected by a trust under a restructuring officer. Warbler put $7M of its own funds toward repayments. A 7 July update said Prime investors were redeemed automatically and the contract paused. GFI trades ~99.8% below its $32.94 January 2022 high.
           </p>
           <p style="font-size: 13px; margin: 10px 0 0;">
-            <strong>Why the V1 data still stands.</strong> The waterfall did what it was specified to do – Backers absorbed the first ~$7.0M, in order, before Senior took a cent. What failed was underwriting the collateral, not ranking the loss. That is the distinction to carry into any insurance-vault design: tranching allocates losses, it does not prevent them.
+            <strong>Why the V1 data still stands.</strong> Where a pool had Backer capital, it was written off ahead of the Senior Pool – the waterfall ranked the loss as specified. What failed was underwriting the collateral, not ranking the loss. That is the distinction to carry into any insurance-vault design: tranching allocates losses, it does not prevent them.
           </p>
         </div>
       </div>
 
       <div>
-        <h4>Three documented defaults · The only real-world test</h4>
-        <table class="defaults">
+        <h4>Three documented defaults · The first real-world test</h4>
+
+        <figure class="viz grow" aria-labelledby="gf-t" style="margin: 12px 0 22px;">
+          <p class="viz-title" id="gf-t">Written down, out of each pool</p>
+          <ul class="legend">
+            <li><span class="sw junior"></span>Written down</li>
+            <li><span class="sw track"></span>Rest of the pool</li>
+          </ul>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="b-label">Tugende Kenya<small>Aug 2023</small></div>
+              <div class="bar-track"><div class="bar-line" style="flex: 0 1 16%;"><span class="seg junior end" style="flex: 1;" tabindex="0" data-tip="Tugende Kenya|$5.0M of $5.0M|Written down in full"></span></div><span class="bar-val">$5.0M <small>of $5.0M</small></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">Stratos<small>Oct 2023</small></div>
+              <div class="bar-track"><div class="bar-line" style="flex: 0 1 64%;"><span class="seg junior" style="flex: 0 0 35%;" tabindex="0" data-tip="Stratos|$7.0M of $20.0M|REZI $5M and POKT $2M marked to zero"></span><span class="seg track end" style="flex: 1;"></span></div><span class="bar-val">$7.0M <small>of $20.0M</small></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">Lend East<small>Apr 2024</small></div>
+              <div class="bar-track"><div class="bar-line" style="flex: 0 1 32.5%;"><span class="seg junior" style="flex: 0 0 58.1%;" tabindex="0" data-tip="Lend East|$5.9M of $10.15M|After a $4.25M settlement"></span><span class="seg track end" style="flex: 1;"></span></div><span class="bar-val">$5.9M <small>of $10.15M</small></span></div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="table-wrap">
+        <table class="defaults cards dense">
           <thead>
             <tr>
               <th>Default</th>
@@ -1439,64 +2179,65 @@
           <tbody>
             <tr>
               <td>Tugende Kenya<br><span style="font-size: 11px; color: var(--muted); font-family: 'Inter', sans-serif;">Aug 2023</span></td>
-              <td>$5.0M</td>
-              <td>$5.0M (full)</td>
-              <td>~$1.0M</td>
-              <td>~$4.0M (3.95% NAV)</td>
-              <td>DAO: $1M USDC from treasury</td>
+              <td data-label="Pool size">$5.0M</td>
+              <td data-label="Total writedown">$5.0M (full)</td>
+              <td data-label="Backer wiped">~$1.0M</td>
+              <td data-label="Senior portion">~$4.0M (3.95% NAV)</td>
+              <td data-label="Off-protocol">DAO: $1M USDC from treasury</td>
             </tr>
             <tr>
               <td>Stratos<br><span style="font-size: 11px; color: var(--muted); font-family: 'Inter', sans-serif;">Oct 2023</span></td>
-              <td>$20.0M</td>
-              <td>$7.0M (REZI + POKT to $0)</td>
-              <td>~$4.0M (full junior)</td>
-              <td>~$3.0M</td>
-              <td>Warbler Labs backstopped both</td>
+              <td data-label="Pool size">$20.0M</td>
+              <td data-label="Total writedown">$7.0M (REZI + POKT to $0)</td>
+              <td data-label="Backer wiped">~$4.0M (full junior)</td>
+              <td data-label="Senior portion">~$3.0M</td>
+              <td data-label="Off-protocol">Warbler Labs backstopped both</td>
             </tr>
             <tr>
               <td>Lend East<br><span style="font-size: 11px; color: var(--muted); font-family: 'Inter', sans-serif;">Apr 2024</span></td>
-              <td>$10.15M</td>
-              <td>$5.9M (after $4.25M repaid)</td>
-              <td>~$2.0M</td>
-              <td>~$3.9M</td>
-              <td>None announced</td>
+              <td data-label="Pool size">$10.15M</td>
+              <td data-label="Total writedown">$5.9M (after $4.25M repaid)</td>
+              <td data-label="Backer wiped">~$2.0M</td>
+              <td data-label="Senior portion">~$3.9M</td>
+              <td data-label="Off-protocol">None announced</td>
             </tr>
             <tr class="total">
               <td>Total</td>
-              <td>$35.15M</td>
-              <td>~$17.9M</td>
-              <td>~$7.0M (gross)</td>
-              <td>~$10.9M</td>
-              <td>–</td>
+              <td data-label="Pool size">$35.15M</td>
+              <td data-label="Total writedown">~$17.9M</td>
+              <td data-label="Backer wiped">~$7.0M (gross)</td>
+              <td data-label="Senior portion">~$10.9M</td>
+              <td data-label="Off-protocol">–</td>
             </tr>
           </tbody>
         </table>
+        </div>
         <p style="font-size: 11.5px; color: var(--muted); margin-top: 8px;">
-          *Approximate figures based on public defaults documentation.
+          *Approximate figures based on public defaults documentation. <strong>The Backer / Senior split is this deck's estimate and is under review.</strong> Goldfinch's forum updates, as indexed by search, suggest the Tugende facility predated tranched pools and was funded by the Senior Pool alone – the $1M being the DAO treasury's contribution – and they give no tranche split for Stratos or Lend East, where the $4.25M was a proposed settlement. The totals written down are the firmer numbers; treat ~$7.0M of Backer loss as an upper bound until the forum threads are re-read.
         </p>
       </div>
     </div>
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>09 / 14</span>
+      <span>09 / 15</span>
     </div>
   </section>
 
-  <!-- ========== SLIDE 9: LOTUS + MEZZANINE ========== -->
-  <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="10 / 14">
+  <!-- ========== SLIDE 10: LOTUS + MEZZANINE ========== -->
+  <section id="lotus-mezzanine" class="slide">
+    <div class="top-bar protocol-bar" data-slide="10 / 15">
       <div class="protocol-badge">
         <span class="num-block">07 · 08</span>
         <span class="name-block">Lotus Protocol & Mezzanine</span>
       </div>
     </div>
 
-    <h2>The two newest chassis – one still <em>pre-launch</em>, one <em>now live</em>.</h2>
+    <h2>The two newest chassis – one <em>deployed but empty</em>, one <em>live and levering up</em>.</h2>
     <hr class="rule">
 
-    <p style="font-size: 14px; color: var(--muted); margin-top: 0;">
-      <em>Lotus stays out of the comparison matrix on slide 04 because it is not live with public on-chain data; its treatment reflects what was publicly known as of May 2026. Mezzanine deployed in October 2026 and joined the matrix – its card was rewritten on 28 Nov 2026 from the published docs, and the on-chain check is on slide 13.</em>
+    <p class="lede">
+      <em>Revised 18 Dec 2026. Lotus reached Ethereum mainnet in November, but as a near-empty deployment, so it stays out of the matrix on slide 04. Mezzanine deployed in October 2026 and joined the matrix; it opened a second vault on 9 December, and the on-chain check is on slide 13.</em>
     </p>
 
     <div class="two-col" style="margin-top: 16px;">
@@ -1505,15 +2246,16 @@
         <div class="protocol-grid" style="grid-template-columns: 60px 1fr; padding-top: 0; border-bottom: none;">
           <div class="num">07</div>
           <div class="body">
-            <h3>Lotus Protocol<span style="color: var(--accent);">.</span><span class="prelaunch-badge">Coming 2026</span></h3>
-            <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">Tranched <em>lending</em>, not tranched wrapping – with an RWA yield floor under Senior. Pre-launch (Q2 2026); pre-deposit vaults opened May 2026. Founder/CEO: David Reising (ex-Index Coop, hyETH/Morpho relaunch with Gauntlet).</p>
+            <h3>Lotus Protocol<span style="color: var(--accent);">.</span><span class="prelaunch-badge">On mainnet · ~$11 TVL</span></h3>
+            <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">Tranched <em>lending</em>, not tranched wrapping – with an RWA yield floor under Senior. The core contract went onto Ethereum around 16 Nov 2026 and one market – cbBTC against LotusUSD, eight tranches – followed around 2 Dec. It held about $12, with $4.30 borrowed. The DefiLlama adapter that lists it says so itself: "deployment coverage, not a claim of a public launch or significant usage." Founder/CEO: David Reising.</p>
 
             <ul style="font-size: 13.5px; line-height: 1.55; padding-left: 18px; margin: 0;">
-              <li><strong>Connected LLTV-ordered tranches inside one market:</strong> a market = collateral + oracle + loan asset + IR model + liquidation module; a tranche = one LLTV configuration inside it.</li>
+              <li><strong>Connected LLTV-ordered tranches inside one market:</strong> as deployed, a market = loan token + risk engine + liquidation module + a tranche list; each tranche = collateral + oracle + one LLTV. The first market runs eight, from 80% to 95%.</li>
               <li><strong>Lower LLTV = more senior.</strong> Higher LLTV = more junior, higher rate.</li>
-              <li><strong>Loss containment:</strong> bad debt is <span class="hl">not socialized across the market</span>. Defaults from a high-LLTV tranche stay inside that tranche – senior tranches in the same market are insulated.</li>
+              <li><strong>Loss containment:</strong> bad debt is <span class="hl">not socialized across the market</span>. Per the docs it falls on suppliers in the borrower's tranche and in the more junior tranches, weighted by utilization – never on a more senior one. (The May brief said it stayed in the one tranche; that was too narrow.)</li>
               <li><strong>Liquidity cascade:</strong> unused junior liquidity flows down to support senior borrowers unidirectionally – never the reverse.</li>
-              <li><strong>LotusUSD + yield floor:</strong> Senior base asset backed in part by WisdomTree's WTGXX Treasury Money Market Digital Fund. Pricing: "Base Rate + Credit Spread." The only protocol in the deck with an embedded RWA yield floor under Senior.</li>
+              <li><strong>LotusUSD + yield floor:</strong> Senior base asset backed by USDC and WisdomTree's WTGXX Treasury Money Market Digital Fund. Pricing: "Base Rate + Credit Spread." The only protocol in the deck with an embedded RWA yield floor under Senior.</li>
+              <li><strong>Slipped, then audited.</strong> Pre-deposit vaults were slated for May; the dates moved to late summer, then to a whitelist on 26 Oct and a public opening on 5 Nov. <a href="https://github.com/Cyfrin/cyfrin-audit-reports/blob/main/reports/2026-11-12-cyfrin-lotus-v2.0.pdf" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Cyfrin's report</a> (12 Nov) covers two audits and formal verification: no Criticals, six Highs, fourteen Mediums, all resolved.</li>
             </ul>
 
             <div class="edge" style="margin-top: 20px;">
@@ -1529,15 +2271,16 @@
         <div class="protocol-grid" style="grid-template-columns: 60px 1fr; padding-top: 0; border-bottom: none;">
           <div class="num">08</div>
           <div class="body">
-            <h3>Mezzanine<span style="color: var(--accent);">.</span><span class="prelaunch-badge">Live · Oct 2026</span></h3>
+            <h3>Mezzanine<span style="color: var(--accent);">.</span><span class="prelaunch-badge">Live · two vaults · $12.2M</span></h3>
             <p style="color: var(--label); font-size: 13px; margin-bottom: 16px;">"Tranche Anything" – a separate Senior / Junior vault for each strategy, run by a curator. Contracts deployed 12 Oct 2026; public launch 5 Nov. Founded by Stephen (<em>@phtevenstrong</em>) of DeFi Dojo; contracts built by Woof; operating entity Mezzanine Foundation.</p>
 
             <ul style="font-size: 13.5px; line-height: 1.55; padding-left: 18px; margin: 0;">
               <li><strong>One strategy, one vault:</strong> each vault has its own base token, tranche tokens, NAV, fees and reserve. Losses stay inside that vault's stack – <span class="hl">no protocol-wide pool</span>. Naming: <em>mx</em> (base) / <em>ms</em> / <em>mz</em> / <em>mj</em> + vault name.</li>
               <li><strong>Stack:</strong> Junior (first loss) → optional Mezzanine tranche → Senior → a non-yielding "super-senior" base token that absorbs last. Losses cut token value, not balances.</li>
               <li><strong>Yield:</strong> net yield = a base reward shared pro rata by TVL + a risk premium paid only to the subordinate tranche. Fees come off yield first: 20% performance (10% introductory) + 2.5% protocol.</li>
-              <li><strong>Exits:</strong> weekly epochs. Senior waits one epoch, Junior two; an exiting position earns half yield and <em>stays in its loss position</em> until paid. Payout is in wYLDS, redeemed to USDC through Hastra.</li>
-              <li><strong>First vault – Hastra Optimizer:</strong> USDC or wYLDS in; capital goes into Hastra PRIME and AUTO – tokens backed by Figure's HELOC lending pool and by near-prime auto loans – and is looped on Morpho (Ethereum) and Kamino (Solana). Curator: Tetration, named in the app but not in the docs.</li>
+              <li><strong>Exits:</strong> epochs – weekly, per the docs. Senior waits one epoch, Junior two; an exiting position earns half yield and <em>stays in its loss position</em> until paid. Payout is in wYLDS, redeemed to USDC through Hastra.</li>
+              <li><strong>First vault – Hastra Optimizer:</strong> USDC or wYLDS in; capital goes into Hastra PRIME and AUTO – tokens backed by Figure's HELOC lending pool and by near-prime auto loans – and is looped on Morpho (Ethereum) and Kamino (Solana). Curator: Tetration, named in the app but not in the docs. $5.7M on 16 Dec.</li>
+              <li><strong>Second vault – OnRe Optimizer (9 Dec):</strong> the same wrapper over ONyc, OnRe's tokenized reinsurance yield, borrowed against in USDC. $6.5M within a week – already the larger of the two, with a thinner Junior (12% of the vault against Hastra's 24%).</li>
               <li><strong>Reviews:</strong> Sherlock, ChainSecurity and Certora formal verification – one High, since fixed, and no Criticals. All three reviewed an earlier USDC-based, three-tranche build. ChainSecurity's own summary: "governance-controlled rather than trustless."</li>
             </ul>
 
@@ -1552,17 +2295,17 @@
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>10 / 14</span>
+      <span>10 / 15</span>
     </div>
   </section>
 
-  <!-- ========== SLIDE 10: CROSS-CUTTING OBSERVATIONS ========== -->
-  <section class="slide">
-    <div class="top-bar" data-slide="11 / 14">
+  <!-- ========== SLIDE 11: CROSS-CUTTING OBSERVATIONS ========== -->
+  <section id="cross-cutting" class="slide">
+    <div class="top-bar" data-slide="11 / 15">
       <span class="label">Cross-cutting observations</span>
     </div>
 
-    <h2>Eight chassis, sliced <em>five ways</em>.</h2>
+    <h2>Eight chassis, sliced <em>six ways</em>.</h2>
     <hr class="rule">
 
     <div class="obs-grid">
@@ -1570,12 +2313,12 @@
         <div class="obs-num">01</div>
         <h3>Where is the first dollar of loss absorbed?</h3>
         <ul>
-          <li><strong>Royco Dawn / Strata:</strong> Junior tranche, by design, from $1.</li>
+          <li><strong>Royco Dawn / Strata:</strong> Junior tranche, by design, from $1 – up to the market's coverage level.</li>
           <li><strong>Infinifi:</strong> liUSD (locked) holders.</li>
           <li><strong>Covenant:</strong> Leverage Coin holder for that market.</li>
           <li><strong>Knox:</strong> Junior / Position 03, from $1.</li>
-          <li><strong>Lotus:</strong> highest-LLTV tranche of the originating market – <em>not socialized</em>.</li>
-          <li><strong>Mezzanine:</strong> the vault's Junior token (mjHastra) – ~22% of NAV, but only ~6.5% of the levered collateral book underneath.</li>
+          <li><strong>Lotus:</strong> the borrower's LLTV tranche and those junior to it – <em>never a more senior one</em>.</li>
+          <li><strong>Mezzanine:</strong> the vault's Junior token (mjHastra) – ~24% of NAV, but only ~4.5% of the levered collateral book underneath.</li>
           <li><strong>Goldfinch:</strong> Backers (Junior tranche), per Borrower Pool.</li>
         </ul>
       </div>
@@ -1585,11 +2328,11 @@
         <h3>Who sets the senior/junior yield split?</h3>
         <ul>
           <li><strong>Royco Dawn:</strong> utilization curve (algorithmic).</li>
-          <li><strong>Strata:</strong> junior-first cascade with senior floor.</li>
+          <li><strong>Strata:</strong> Senior first, up to a benchmark floor; Junior takes the residual.</li>
           <li><strong>Infinifi:</strong> protocol-set per tier.</li>
           <li><strong>Covenant:</strong> open market (Yield Coin price → implied rate).</li>
           <li><strong>Knox:</strong> fixed senior coupon + Spectrum cap + Surplus Participation above caps.</li>
-          <li><strong>Lotus:</strong> LLTV-determined rate per tranche; demand-driven within each tranche.</li>
+          <li><strong>Lotus:</strong> a per-market risk engine sets rates and allocates interest, tranche by tranche.</li>
           <li><strong>Mezzanine:</strong> TVL-weighted base reward + a premium share to Junior – a governance-set constant on-chain (20%), though the docs describe it as ratio-responsive.</li>
           <li><strong>Goldfinch:</strong> fixed leverage ratio per pool (~4×).</li>
         </ul>
@@ -1602,7 +2345,7 @@
           <li><strong>Strata / Royco Dawn:</strong> wrappers over arbitrary yield sources.</li>
           <li><strong>Infinifi:</strong> purpose-built as a stablecoin issuer.</li>
           <li><strong>Covenant:</strong> per-collateral leverage marketplace.</li>
-          <li><strong>Knox:</strong> fixed-maturity structured-yield wrapper on top of curated DeFi protocols.</li>
+          <li><strong>Knox:</strong> fixed-maturity structured-yield wrapper on top of curated vaults.</li>
           <li><strong>Lotus:</strong> tranching <em>inside</em> a lending market – not a wrapper.</li>
           <li><strong>Mezzanine:</strong> wrapper over any curator-run strategy, one vault each – the strategy sits in off-contract wallets and is marked by a NAV oracle.</li>
           <li><strong>Goldfinch:</strong> purpose-built for real-world private credit underwriting.</li>
@@ -1612,64 +2355,106 @@
       <div class="obs">
         <div class="obs-num">04</div>
         <h3>Liquid vs. locked</h3>
+        <div class="strip-axis" aria-hidden="true"><span>Easiest to leave</span><span>Hardest</span></div>
+        <div class="strip" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+          <div class="s-cell"><h5>Liquid, with gates</h5><div class="tags"><span>Royco</span><span>Strata</span><span>Covenant</span></div></div>
+          <div class="s-cell"><h5>Queue</h5><div class="tags"><span>Mezzanine</span><span>Infinifi liUSD</span></div></div>
+          <div class="s-cell"><h5>Fixed maturity</h5><div class="tags"><span>Knox</span></div></div>
+          <div class="s-cell"><h5>Loan term</h5><div class="tags"><span>Goldfinch</span></div></div>
+        </div>
         <ul>
-          <li><strong>Fully liquid:</strong> Royco Dawn, Strata, Covenant, Lotus.</li>
-          <li><strong>Locked (with secondary):</strong> Knox (fixed maturities, ERC-20 transferable on secondary).</li>
-          <li><strong>Locked:</strong> Infinifi (to bucket risk tiers), Goldfinch (to match loan tenor).</li>
-          <li><strong>Locked (epoch queue):</strong> Mezzanine – weekly epochs, Senior exits in one, Junior in two, at half yield while waiting.</li>
+          <li><strong>"Fully liquid" did not survive 2026.</strong> Royco freezes Senior redemptions during a recovery term and put a market into one in June; Strata pauses Junior below 105% coverage and paused its whole Neutrl market in August.</li>
+          <li><strong>Queue:</strong> Mezzanine – Senior out in one epoch, Junior in two, at half yield. Infinifi – liUSD unwinds over 1–13 weeks.</li>
+          <li><strong>Fixed maturity:</strong> Knox, with ERC-20 positions for a secondary exit. <strong>Loan term:</strong> Goldfinch Backers.</li>
+          <li><strong>Lotus:</strong> liquid by design; not yet in use. Slide 14 prices what leaving early costs.</li>
         </ul>
       </div>
 
-      <div class="obs" style="grid-column: span 2;">
+      <div class="obs span-2">
         <div class="obs-num">05</div>
         <h3>Senior loss treatment when Junior is exhausted</h3>
-        <ul style="columns: 2; column-gap: 48px;">
-          <li><strong>Royco Dawn / Strata / Goldfinch:</strong> standard cascade – Senior takes losses next.</li>
+        <ul class="cols-2">
+          <li><strong>Royco Dawn / Strata / Goldfinch:</strong> standard cascade – Senior takes losses next. Strata's Neutrl market is the live example: Junior at zero, Senior paid out below par.</li>
           <li><strong>Infinifi / Knox:</strong> explicit three-step waterfall (Junior → middle tier → Senior).</li>
           <li><strong>Covenant:</strong> distinctive – pro-rata face-value haircut across all Yield Coin holders, no time priority.</li>
-          <li><strong>Lotus:</strong> distinctive – loss is <em>contained</em> within the originating LLTV tranche and does not propagate up the stack inside the same market.</li>
+          <li><strong>Lotus:</strong> distinctive – loss runs <em>down</em> the LLTV ladder, to the borrower's tranche and those junior to it, and does not propagate up the stack inside the same market.</li>
           <li><strong>Mezzanine:</strong> standard cascade to Senior, then the non-yielding base token last. Losses land by NAV report – and a single report above $1M reverts under the current on-chain cap.</li>
+        </ul>
+      </div>
+
+      <div class="obs span-2">
+        <div class="obs-num">06</div>
+        <h3>Has the waterfall ever been used?</h3>
+        <div class="strip" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <div class="s-cell hot"><h5>Yes – a real loss ran through it</h5><div class="tags"><span>Goldfinch V1 · 2023–24</span><span>Strata · Sep 2026</span><span>Royco · Jun and Nov 2026</span></div></div>
+          <div class="s-cell"><h5>Live, never used</h5><div class="tags"><span>Infinifi</span><span>Mezzanine</span><span>Covenant</span></div></div>
+          <div class="s-cell"><h5>Nothing to test yet</h5><div class="tags"><span>Lotus · ~$11 TVL</span><span>Knox · no outcomes published</span></div></div>
+        </div>
+        <ul class="cols-2">
+          <li><strong>Every loss so far came from the underlying,</strong> not from the tranching contract: defaulted borrowers, a depegged dollar, a synthetic dollar redeemed at 51 cents.</li>
+          <li><strong>Where there was a Junior, it went first.</strong> The order held. In two of three it was not enough – Goldfinch's Senior Pool and Strata's srNUSD holders took losses too.</li>
+          <li><strong>Size of cushion against size of shock</strong> is the whole question. Against a 49% loss, a 20% Junior still leaves Senior down about 36%.</li>
+          <li><strong>The untested five are not safer.</strong> They are unobserved. Infinifi's and Mezzanine's books are now mostly private credit and reinsurance, where losses arrive late and all at once.</li>
         </ul>
       </div>
     </div>
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>11 / 14</span>
+      <span>11 / 15</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 12: POSTSCRIPT · MORPHO MIDNIGHT ========== -->
-  <section class="slide">
-    <div class="top-bar" data-slide="12 / 14">
-      <span class="label">Postscript · August 2026 · Morpho Midnight</span>
+  <section id="midnight" class="slide">
+    <div class="top-bar" data-slide="12 / 15">
+      <span class="label">Postscript · August 2026 · revised December · Morpho Midnight</span>
     </div>
 
     <h2>Midnight is not a ninth chassis. It's the <em>rate the seniors have to beat</em>.</h2>
     <hr class="rule">
 
-    <p style="font-size: 14px; color: var(--muted); margin-top: 0;">
-      <em>Added 1 Aug 2026. On 21 July, Morpho publicly launched <a href="https://morpho.org/blog/now-live-morpho-midnight" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Midnight</a> – an offer-based protocol for fixed-rate, fixed-term credit. It has no senior/junior split and no loss waterfall, so it stays out of the matrix on slide 04. It still changes the economics of every chassis in this deck.</em>
+    <p class="lede">
+      <em>Added 1 Aug 2026, ten days after Morpho launched <a href="https://morpho.org/blog/now-live-morpho-midnight" target="_blank" rel="noopener" class="ln">Midnight</a> – an offer-based protocol for fixed-rate, fixed-term credit. Revised 18 Dec 2026: the August text called its traction "narrative-first, TVL-second". That stopped being true in the autumn, so the numbers below are new and the argument is the same. Midnight has no senior/junior split and no loss waterfall, so it stays out of the matrix on slide 04.</em>
     </p>
 
-    <div class="two-col" style="margin-top: 16px;">
+    <figure class="viz grow versus" style="margin-top: 8px;" aria-labelledby="mid-tvl-t">
+      <p class="viz-title" id="mid-tvl-t">Midnight TVL – collateral held in the contract · DefiLlama</p>
+      <div class="bars">
+        <div class="bar-row">
+          <div class="b-label">1 Aug 2026<small>ten days in · Base, one pair</small></div>
+          <div class="bar-track"><div class="bar-line"><span class="seg ink end" style="flex: 0 0 0.83%;" tabindex="0" data-tip="1 Aug 2026|~$1.9M|Ten days after launch; Base only, cbBTC / USDC"></span></div><span class="bar-val">$1.9M</span></div>
+        </div>
+        <div class="bar-row">
+          <div class="b-label">18 Nov 2026<small>all-time high</small></div>
+          <div class="bar-track"><div class="bar-line"><span class="seg ink end" style="flex: 0 0 100%;" tabindex="0" data-tip="18 Nov 2026|~$228M|All-time high per DefiLlama"></span></div><span class="bar-val">$228M</span></div>
+        </div>
+        <div class="bar-row">
+          <div class="b-label">7 Dec 2026<small>latest reading</small></div>
+          <div class="bar-track"><div class="bar-line"><span class="seg ink end" style="flex: 0 0 88.7%;" tabindex="0" data-tip="7 Dec 2026|~$203M|About 96% of it on Ethereum; ~$91M of loans outstanding"></span></div><span class="bar-val">$203M</span></div>
+        </div>
+      </div>
+      <p class="viz-note">Roughly a hundredfold in four months. DefiLlama counts collateral sitting in the Midnight contract, not the amount lent: loans outstanding were ~$91M on 7 Dec, with ~96% of TVL on Ethereum. The wider Morpho network it plugs into was ~$8.4B on 16 Dec (it was ~$7.6B in August).</p>
+    </figure>
+
+    <div class="two-col" style="margin-top: 28px;">
       <div>
-        <h4>What shipped</h4>
+        <h4>What shipped · as of December</h4>
         <ul style="font-size: 14.5px; line-height: 1.6; padding-left: 18px;">
-          <li><strong>Fixed rate, fixed term, offer-based.</strong> Lenders and borrowers quote rates directly per isolated market; multi-market offers let liquidity sit across any number of markets without fragmentation. No AMM, no utilization curve – the order book <em>is</em> the rate model.</li>
-          <li><strong>Deliberately throttled rollout:</strong> one network (Base), one pair (cbBTC/USDC), a limited set of maturities. Roadmap: more assets and chains, auto-rolling, callbacks, secondary markets, cross-collateral, and a <span class="hl">Vault adapter</span> that connects Morpho's multi-billion-dollar vault liquidity to fixed-term paper.</li>
-          <li><strong>Traction is narrative-first, TVL-second.</strong> ~$1.9M TVL after ten days (peak ~$2.3M on 30 Jul, per DeFiLlama) – small against the ~$7.6B Morpho network it plugs into. The signal isn't the number; it's that the largest curator-vault ecosystem – the substrate Knox and others already wrap – now frames itself around <em>two</em> market structures: variable-rate open-term (Blue) and fixed-rate fixed-term (Midnight).</li>
-          <li><strong>What it fixes, and what it doesn't:</strong> Midnight removes <em>rate and term</em> uncertainty. Lenders still hold their own overcollateralized position – credit risk isn't ranked, it's collateralized. Tranching and Midnight solve different halves of "predictable yield."</li>
+          <li><strong>Fixed rate, fixed term, offer-based.</strong> Lenders and borrowers quote rates directly per isolated market; multi-market offers let liquidity sit across any number of markets without fragmentation. No AMM, no utilization curve – the order book <em>is</em> the rate model. Loans are zero-coupon: what trades is a unit that settles at face value at maturity.</li>
+          <li><strong>The rollout is no longer throttled.</strong> July was one network (Base) and one pair (cbBTC/USDC). Ethereum followed on 8 Sep with USDC against cbBTC and WBTC, USDT arrived as a loan asset on 3 Dec, and Arbitrum on 10 Dec. Rolling a maturing loan into Morpho Blue, callbacks and gated markets have shipped as well.</li>
+          <li><strong>The Vault adapter landed on 16 Dec.</strong> A Morpho Vault V2 can now hold Midnight credit through an <a href="https://github.com/morpho-org/vault-v2/tree/main/src/adapters/midnight" target="_blank" rel="noopener" class="ln">immutable adapter</a> – reported as opening fixed-term lending to more than $5B of existing vault deposits. Each vault opts in behind its own timelock; the curator sets rate floors, caps by collateral and by duration, and a maximum time to maturity.</li>
+          <li><strong>What it fixes, and what it doesn't:</strong> Midnight removes <em>rate and term</em> uncertainty. Lenders still hold their own overcollateralized position – credit risk isn't ranked, it's collateralized. Tranching and Midnight solve different halves of "predictable yield." And the rate is only fixed for a borrower who stays to maturity – see <a href="#fixed-rate-exits" class="ln">slide 14</a>.</li>
         </ul>
       </div>
 
       <div>
         <h4>What it changes for the eight</h4>
         <ul style="font-size: 14.5px; line-height: 1.6; padding-left: 18px;">
-          <li><strong>Senior coupons get a public benchmark.</strong> Knox's pre-agreed fixed APY and Strata's guaranteed minimum were set per pool, by negotiation. An open offer book now quotes fixed-term USDC lending against pristine collateral – <span class="hl">the senior tranche premium has to clear against a visible market rate</span>, not a curator's estimate.</li>
-          <li><strong>Head-on competition for the senior buyer.</strong> The depositor who wants predictability can now lend fixed against overcollateralized cbBTC instead of buying downside protection over an actively managed vault. Chassis whose senior product <em>is</em> predictability (Knox, Strata's floor, Lotus's RWA-floored Senior) compete with Midnight directly.</li>
+          <li><strong>Senior coupons get a public benchmark.</strong> Knox's pre-agreed fixed APY and Strata's guaranteed minimum were set per pool, by negotiation. An open offer book now quotes fixed-term stablecoin lending against pristine collateral – <span class="hl">the senior tranche premium has to clear against a visible market rate</span>, not a curator's estimate. At ~$200M it is a benchmark with real depth behind it, not a demo.</li>
+          <li><strong>Head-on competition for the senior buyer.</strong> The depositor who wants predictability can now lend fixed against overcollateralized BTC instead of buying downside protection over an actively managed vault. Chassis whose senior product <em>is</em> predictability (Knox, Strata's floor, Lotus's RWA-floored Senior) compete with Midnight directly.</li>
           <li><strong>The best tranching canvas just got bigger.</strong> Slide 02's counterpoint stands: tranching works on predictable, non-discretionary cash flow. A fixed-rate, fixed-term loan book is exactly that – Midnight paper is arguably a cleaner tranching underlying than the discretionary vaults today's wrappers sit on.</li>
-          <li><strong>Watch the plumbing.</strong> When the Vault adapter lands, fixed-term exposure flows into the same ERC-4626 vaults that Royco, Strata, and Knox wrap. Fixed-maturity tranches over fixed-rate paper is the BarnBridge thesis, finally with a real term structure underneath it.</li>
+          <li><strong>The plumbing arrived.</strong> August's version of this bullet said to watch for the Vault adapter. It is live: fixed-term exposure can now flow into the same vault layer that Royco, Strata, and Knox wrap. Fixed-maturity tranches over fixed-rate paper is the BarnBridge thesis, finally with a real term structure underneath it. Nobody has built it yet.</li>
         </ul>
       </div>
     </div>
@@ -1681,29 +2466,63 @@
       </p>
     </div>
 
+    <p style="font-size: 11.5px; color: var(--muted); margin-top: 12px;">
+      Sources: TVL, all-time high, loans outstanding and chain split from <a href="https://defillama.com/protocol/morpho-midnight" target="_blank" rel="noopener" style="color: var(--muted);">DefiLlama</a> as indexed 7 Dec 2026; Ethereum, USDT and Arbitrum dates from launch coverage; contract behaviour and the vault adapter from <a href="https://github.com/morpho-org/midnight" target="_blank" rel="noopener" style="color: var(--muted);">morpho-org/midnight</a> and <a href="https://github.com/morpho-org/vault-v2" target="_blank" rel="noopener" style="color: var(--muted);">morpho-org/vault-v2</a>, read 18 Dec 2026.
+    </p>
+
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>12 / 14</span>
+      <span>12 / 15</span>
     </div>
   </section>
 
   <!-- ========== SLIDE 13: POSTSCRIPT · MEZZANINE GOES LIVE ========== -->
-  <section class="slide">
-    <div class="top-bar" data-slide="13 / 14">
-      <span class="label">Postscript · November 2026 · Mezzanine goes live</span>
+  <section id="mezzanine-live" class="slide">
+    <div class="top-bar" data-slide="13 / 15">
+      <span class="label">Postscript · November 2026 · revised December · Mezzanine goes live</span>
     </div>
 
     <h2>Mezzanine shipped. The waterfall is on-chain – <em>the book it ranks is not</em>.</h2>
     <hr class="rule">
 
     <p style="font-size: 14px; color: var(--muted); margin-top: 0;">
-      <em>Added 28 Nov 2026. Mezzanine published <a href="https://docs.mezz.finance/" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">full documentation</a> (last edited 2 Nov) and opened its first vault, the Hastra Optimizer, to the public on 5 Nov. The claims below were checked against the deployed contracts (Ethereum block 26,515,371, 28 Nov 2026), the three published audit reports, DefiLlama and Hastra's own help centre. It moves from "undisclosed" to "live" – and stays on the untested side of this deck: <a href="https://eth.blockscout.com/address/0xd068f54ec22726ba7102aa425b7845752bed46e4" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">no loss has ever been applied</a>.</em>
+      <em>Added 28 Nov 2026. Mezzanine published <a href="https://docs.mezz.finance/" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">full documentation</a> (last edited 2 Nov) and opened its first vault, the Hastra Optimizer, to the public on 5 Nov. The claims below were checked against the deployed contracts (Ethereum block 26,515,371, 28 Nov 2026), the three published audit reports, DefiLlama and Hastra's own help centre. It moves from "undisclosed" to "live" – and stays on the untested side of this deck: <a href="https://eth.blockscout.com/address/0xd068f54ec22726ba7102aa425b7845752bed46e4" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">no loss has ever been applied</a>. <strong>Revised 18 Dec 2026:</strong> the December figures below come from DefiLlama's adapter runs, because the block explorer used in November could not be reached for this revision.</em>
     </p>
 
-    <div class="two-col" style="margin-top: 16px;">
+    <h4 style="margin-top: 22px;">Since then · 16 Dec 2026</h4>
+    <div class="tiles">
+      <div class="tile"><div class="t-label">In the tranches</div><div class="t-value">$12.2<span class="unit">M</span></div><div class="t-note">Up from $6.5M on 28 Nov. Two vaults now.</div></div>
+      <div class="tile"><div class="t-label">New vault</div><div class="t-value">OnRe</div><div class="t-note">Reinsurance yield (ONyc), live 9 Dec. $6.5M in a week.</div></div>
+      <div class="tile hot"><div class="t-label">Hastra leverage</div><div class="t-value">~5.3<span class="unit">×</span></div><div class="t-note">Was ~3.4×. $29.9M of collateral on $24.3M of debt.</div></div>
+      <div class="tile hot"><div class="t-label">Junior, of the real book</div><div class="t-value">~4.5<span class="unit">%</span></div><div class="t-note">Was ~6.5%. A 4.5% markdown erases it.</div></div>
+    </div>
+
+    <figure class="viz" aria-labelledby="mz-split-t" style="margin-top: 26px;">
+      <p class="viz-title" id="mz-split-t">The same Junior, measured two ways · Hastra Optimizer</p>
+      <ul class="legend">
+        <li><span class="sw neutral"></span>Borrowed</li>
+        <li><span class="sw senior"></span>Senior · msHastra</li>
+        <li><span class="sw junior"></span>Junior · mjHastra</li>
+      </ul>
+      <div class="split-cap"><span>As the vault reports it</span><b>$5.72M of NAV</b></div>
+      <div class="split" role="img" aria-label="Senior 76.3 percent, Junior 23.7 percent of vault NAV">
+        <span class="senior" style="flex: 0 0 76.3%;" tabindex="0" data-tip="Senior · msHastra|$4.36M · 76.3% of NAV|16 Dec 2026">76.3%</span>
+        <span class="junior" style="flex: 1;" tabindex="0" data-tip="Junior · mjHastra|$1.36M · 23.7% of NAV|16 Dec 2026">23.7%</span>
+      </div>
+      <div class="split-cap" style="margin-top: 16px;"><span>As the collateral sees it</span><b>~$29.9M of PRIME and AUTO</b></div>
+      <div class="split" role="img" aria-label="Borrowed about 81 percent, Senior about 14.6 percent, Junior about 4.5 percent of the collateral book">
+        <span class="neutral" style="flex: 0 0 80.9%;" tabindex="0" data-tip="Borrowed against the collateral|~$24.3M · ~81%|Stablecoin debt on Morpho and Kamino, 11 Dec">~81% borrowed</span>
+        <span class="senior" style="flex: 0 0 14.6%;" tabindex="0" data-tip="Senior|$4.36M · ~14.6% of the book|">14.6%</span>
+        <span class="junior tight" style="flex: 1;" tabindex="0" data-tip="Junior – first loss|$1.36M · ~4.5% of the book|A 4.5% markdown erases it; ~19% erases the stack"></span>
+      </div>
+      <p class="viz-note">Tranche sizes from DefiLlama's yield-adapter run of 16 Dec; collateral and debt from its TVL-adapter run of 11 Dec. Junior is the thin sliver at the right of the lower bar: ~4.5%.</p>
+    </figure>
+
+    <div class="two-col" style="margin-top: 28px;">
       <div>
-        <h4>Docs vs. chain · Hastra Optimizer</h4>
-        <table class="defaults" style="font-size: 12.5px;">
+        <h4>Docs vs. chain · Hastra Optimizer · read on 28 Nov</h4>
+        <div class="table-wrap">
+        <table class="defaults cards" style="font-size: 12.5px;">
           <thead>
             <tr>
               <th>Item</th>
@@ -1714,54 +2533,58 @@
           <tbody>
             <tr>
               <td>Tranches</td>
-              <td>msHastra, mjHastra; middle tranche off</td>
-              <td>Matches. Senior $5.02M (78%), Junior $1.41M (22%)</td>
+              <td data-label="Docs say">msHastra, mjHastra; middle tranche off</td>
+              <td data-label="Chain shows">Matches. Senior $5.02M (78%), Junior $1.41M (22%)</td>
             </tr>
             <tr>
               <td>Fees</td>
-              <td>10% introductory performance + 2.5% protocol; 0.01% on withdrawal</td>
-              <td>Matches: 1,000 / 250 / 1 bps</td>
+              <td data-label="Docs say">10% introductory performance + 2.5% protocol; 0.01% on withdrawal</td>
+              <td data-label="Chain shows">Matches: 1,000 / 250 / 1 bps</td>
             </tr>
-            <tr>
+            <tr class="flag">
               <td>Exits</td>
-              <td>One-week epoch; Senior 1, Junior 2; half yield while exiting</td>
-              <td>Matches: 603,900 s; delays 1 / 2; 5,000 bps</td>
+              <td data-label="Docs say">One-week epoch; Senior 1, Junior 2; half yield while exiting</td>
+              <td data-label="Chain shows">Matched on 28 Nov: 603,900 s; delays 1 / 2; 5,000 bps. On 10 Dec the author of DefiLlama's yield adapter read 85,500 s – "about 23.75h, not the 'one week' in the docs"</td>
             </tr>
-            <tr style="background: rgba(196,74,54,0.08);">
+            <tr class="flag">
               <td>Risk premium</td>
-              <td>Share moves with the tranche ratio, inside vault-set bounds</td>
-              <td>Constant: 80% base / 20% to Junior, set once on 12 Oct, never changed</td>
+              <td data-label="Docs say">Share moves with the tranche ratio, inside vault-set bounds</td>
+              <td data-label="Chain shows">Constant: 80% base / 20% to Junior, set once on 12 Oct, never changed</td>
             </tr>
-            <tr style="background: rgba(196,74,54,0.08);">
+            <tr class="flag">
               <td>Capacity</td>
-              <td>Per-tranche capacity limits</td>
-              <td>Deposit limit disabled on both tranches</td>
+              <td data-label="Docs say">Per-tranche capacity limits</td>
+              <td data-label="Chain shows">Deposit limit disabled on both tranches</td>
             </tr>
-            <tr style="background: rgba(196,74,54,0.08);">
+            <tr class="flag">
               <td>Execution reserve</td>
-              <td>At least $50k of mzUSD in a multisig escrow</td>
-              <td>Not found. Only mzUSD outside the tranches: $9.6k in two fee wallets</td>
+              <td data-label="Docs say">At least $50k of mzUSD in a multisig escrow</td>
+              <td data-label="Chain shows">Not found. Only mzUSD outside the tranches: $9.6k in two fee wallets</td>
             </tr>
-            <tr style="background: rgba(196,74,54,0.08);">
+            <tr class="flag">
               <td>Borrowed assets</td>
-              <td>Strategy holds PRIME, AUTO, USDC, wYLDS, PYUSD</td>
-              <td>Debt also drawn in AUSD, CASH and USDS (DefiLlama)</td>
+              <td data-label="Docs say">Strategy holds PRIME, AUTO, USDC, wYLDS, PYUSD</td>
+              <td data-label="Chain shows">Debt also drawn in AUSD, CASH and USDS (DefiLlama)</td>
             </tr>
             <tr>
               <td>Access</td>
-              <td>No identity checks on initial vaults</td>
-              <td>Consistent – the audited allowlist is replaced by a pass-through stub</td>
+              <td data-label="Docs say">No identity checks on initial vaults</td>
+              <td data-label="Chain shows">Consistent – the audited allowlist is replaced by a pass-through stub</td>
             </tr>
           </tbody>
         </table>
+        </div>
         <p style="font-size: 11.5px; color: var(--muted); margin-top: 8px;">
           Shaded rows differ from, or could not be reconciled with, the docs. Contracts: vault <a href="https://eth.blockscout.com/address/0xbb03549117e38103589774ae1d6338d1b237ffa2" target="_blank" rel="noopener" style="color: var(--muted);">0xBB03…FFA2</a>, mzUSD <a href="https://eth.blockscout.com/address/0x1bba049d3869e8d467f38e52aca8e99d64e310a6" target="_blank" rel="noopener" style="color: var(--muted);">0x1BBa…10a6</a>, msHastra <a href="https://eth.blockscout.com/address/0x0e246e5fa94e90ab784b03961c35aad9999b6649" target="_blank" rel="noopener" style="color: var(--muted);">0x0e24…6649</a>, mjHastra <a href="https://eth.blockscout.com/address/0x6f5d94dc0c8bbf052abf024259d087da45ad96a1" target="_blank" rel="noopener" style="color: var(--muted);">0x6F5d…96A1</a>. The base asset behind mzUSD is wYLDS, not USDC.
         </p>
 
         <div class="callout" style="margin-top: 16px;">
-          <h4>Six weeks of yield, zero weeks of loss</h4>
+          <h4>Eight weeks of yield, zero weeks of loss</h4>
           <p style="font-size: 13px; margin: 4px 0 0;">
             Six weekly distributions, 22 Oct – 26 Nov: <strong>$76.7k gross, $67.1k net</strong> of the 12.5% fee. Share price since launch: msHastra 1.0123, mjHastra 1.0264. The latest epoch annualises to <span class="hl">~11.8% Senior / ~26.4% Junior</span>; the app quoted 11.79% / 26.48% the same day. Roughly 110 Senior and 100 Junior holder addresses – one multisig holds 38% of Senior.
+          </p>
+          <p style="font-size: 13px; margin: 10px 0 0;">
+            <strong>By 16 Dec:</strong> share prices 1.0188 and 1.0407, and the adapter reports <span class="hl">18.2% Senior / 41.9% Junior</span> on Hastra – the yield rose as the loop got longer. OnRe pays 4.8% / 18.4% before incentives, 16.9% / 47.9% with them. Still no loss applied.
           </p>
         </div>
       </div>
@@ -1769,11 +2592,12 @@
       <div>
         <h4>What the chain adds to the docs</h4>
         <ul style="font-size: 14px; line-height: 1.55; padding-left: 18px;">
-          <li><strong>The cushion is thinner than it looks.</strong> Per <a href="https://defillama.com/protocol/mezzanine" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">DefiLlama</a>, the vault holds ~$21.7M of PRIME and AUTO against ~$15.2M of stablecoin debt – $6.46M of NAV at ~3.4× leverage. Junior is 22% of NAV but <span class="hl">~6.5% of the collateral book</span>: a 6.5% markdown on PRIME/AUTO erases Junior, ~30% erases the whole stack. Slide 02 set looping against tranching; here the loop <em>is</em> the underlying.</li>
+          <li><strong>The cushion is thinner than it looks – and got thinner.</strong> On 28 Nov, per <a href="https://defillama.com/protocol/mezzanine" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">DefiLlama</a>, the vault held ~$21.7M of PRIME and AUTO against ~$15.2M of debt: ~3.4× leverage, Junior at ~6.5% of the book. By 11 Dec it was ~$29.9M against ~$24.3M: <span class="hl">~5.3×, Junior at ~4.5%</span>. NAV fell while the borrowing grew. A 4.5% markdown on PRIME/AUTO now erases Junior; ~19% erases the whole stack (it was ~30%). Slide 02 set looping against tranching; here the loop <em>is</em> the underlying.</li>
+          <li><strong>A second vault, a different risk.</strong> The OnRe Optimizer wraps ONyc – tokenized reinsurance premium – and borrows USDC against it: $5.24M of collateral on $2.80M of debt on 11 Dec. Its Junior is 11.6% of the vault, half Hastra's share. An insurance vault reading this deck should note the irony: here reinsurance is the <em>underlying</em>, and the tranche is the wrapper.</li>
           <li><strong>The waterfall ranks a reported number.</strong> The positions sit in strategy wallets on Morpho and Kamino, outside the tranche contracts. NAV arrives through two RedStone feeds, is submitted by a single key, and applies after a 24-hour veto window; a 3-of-5 multisig can reject it, and did once (4 Nov). The same multisig sets fees, the premium split and loss order with no timelock; upgrades carry a 48-hour delay. This is slide 02's "leveraged bet on the curator," in production.</li>
           <li><strong>The audits are real, but of an earlier build.</strong> <a href="https://github.com/sherlock-protocol/sherlock-reports/tree/main/audits" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Sherlock</a> (Feb–Mar 2026: 1 High, 2 Medium, 7 Low), <a href="https://www.chainsecurity.com/security-audit/mezzanine-finance" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">ChainSecurity</a> (30 Apr: 1 Medium, 5 Low, 15 Info) and <a href="https://www.certora.com/reports/mezzanine-fv" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Certora</a> (Mar–Apr: 5 Medium, 10 Low, 8 Info; 11 of 23 fixed; PDF still watermarked "Draft"). All three describe a USDC-based design with three tranches. The live vault runs on wYLDS with two – and the docs do not say whether the deployed code matches an audited commit.</li>
-          <li><strong>The buffer is already procyclical.</strong> 24% of Junior shares (~$339k) and 7% of Senior (~$333k) are in the exit queue. With a constant premium share, the Junior that stays earns more per dollar – but nothing forces a refill. Mezzanine reported PRIME borrow costs on Morpho jumping from 5.5% to 15% over two November weekends (via <a href="https://linns.substack.com/p/linns-leverage-1158" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Linn's Leverage</a>); negative carry goes through the waterfall, not the execution reserve.</li>
-          <li><strong>What the May brief got wrong.</strong> It expected an Infinifi-style three-tier stablecoin stack – the design that was audited in spring 2026 – and "AI-powered" allocation. What shipped is two tranches over one levered real-world-credit strategy, and the AI language is gone from mezz.finance. Public sources name Stephen as founder, with no co-founder. More vaults are staged: PRIME, Huma and OnRe tranche contracts already exist on-chain with small or dust balances.</li>
+          <li><strong>The buffer is already procyclical.</strong> On 28 Nov, 24% of Junior shares (~$339k) and 7% of Senior (~$333k) were in the exit queue. With a constant premium share, the Junior that stays earns more per dollar – but nothing forces a refill. Mezzanine reported PRIME borrow costs on Morpho jumping from 5.5% to 15% over two November weekends (via <a href="https://linns.substack.com/p/linns-leverage-1158" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Linn's Leverage</a>); negative carry goes through the waterfall, not the execution reserve.</li>
+          <li><strong>What the May brief got wrong.</strong> It expected an Infinifi-style three-tier stablecoin stack – the design that was audited in spring 2026 – and "AI-powered" allocation. What shipped is two tranches over one levered real-world-credit strategy, and the AI language is gone from mezz.finance. Public sources name Stephen as founder, with no co-founder. More vaults were staged on-chain in November – PRIME, Huma and OnRe – and OnRe has since opened.</li>
         </ul>
       </div>
     </div>
@@ -1781,18 +2605,182 @@
     <div class="callout" style="margin-top: 24px;">
       <h4>The takeaway</h4>
       <p style="font-size: 18px; font-family: 'Fraunces', serif; line-height: 1.4; margin: 4px 0 0;">
-        Mezzanine closed the <em>disclosure</em> gap, not the <em>proof</em> gap. Token names, waterfall, fees and exits now check out on-chain. What an underwriter still cannot price sits outside the contracts: the curator's levered book, and the number that reports it.
+        Mezzanine closed the <em>disclosure</em> gap, not the <em>proof</em> gap. Token names, waterfall and fees check out on-chain. What an underwriter still cannot price sits outside the contracts: the curator's levered book, and the number that reports it. In two weeks that book took on $9M more debt, and no tranche holder voted on it.
       </p>
     </div>
 
     <div class="footer">
       <span>Yield Tranching · Protocol Comparison</span>
-      <span>13 / 14</span>
+      <span>13 / 15</span>
     </div>
   </section>
 
-  <!-- ========== SLIDE 14: CLOSING ========== -->
-  <section class="slide closing dark">
+  <!-- ========== SLIDE 14: POSTSCRIPT · FIXED RATE AND THE PRICE OF LEAVING EARLY ========== -->
+  <section id="fixed-rate-exits" class="slide">
+    <div class="top-bar" data-slide="14 / 15">
+      <span class="label">Postscript · December 2026 · Fixed rate, IRIS and the price of leaving early</span>
+    </div>
+
+    <h2>A fixed rate is fixed <em>only if you stay</em>.</h2>
+    <hr class="rule">
+
+    <p class="lede">
+      <em>Added 18 Dec 2026. Two things happened in fixed rate since the August postscript. Midnight grew a hundredfold (slide 12). And <a href="https://github.com/iris-credit/iris-core" target="_blank" rel="noopener" class="ln">IRIS</a> – a second design, which fixes a borrower's rate without building a lending market at all – went live on Ethereum in November. IRIS also sent this deck its analysis of what early exits cost on Midnight. Both belong here because they put a number on what every chassis in this deck also sells: predictability, and the price of walking away from it. IRIS's figures are its own and are marked as such; IRIS competes with Midnight.</em>
+    </p>
+
+    <div class="two-col" style="margin-top: 16px;">
+      <div>
+        <h4>What leaving early cost on Midnight · IRIS's analysis</h4>
+
+        <figure class="viz grow" aria-labelledby="exit-t">
+          <p class="viz-title" id="exit-t" style="margin-top: 12px;">Median rate, 228 early exits on Midnight (Base)</p>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="b-label">Contract rate<small>what the loan was quoted at</small></div>
+              <div class="bar-track"><div class="bar-line"><span class="seg ink end" style="flex: 0 0 34%;" tabindex="0" data-tip="Median contract rate|4.87%|The fixed rate agreed for the full term"></span></div><span class="bar-val">4.87%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="b-label">Rate actually paid<small>annualised over the days used</small></div>
+              <div class="bar-track"><div class="bar-line"><span class="seg accent end" style="flex: 0 0 100%;" tabindex="0" data-tip="Median rate paid, annualised over days used|14.34%|About 2.9× the contract rate"></span></div><span class="bar-val">14.34%</span></div>
+            </div>
+          </div>
+        </figure>
+
+        <div style="display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; margin-top: 26px;">
+          <figure class="viz grow" style="margin: 0;" role="img" aria-label="93 of every 100 early exits paid more than their contract rate">
+            <div class="waffle" style="width: 132px;"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+          </figure>
+          <div>
+            <div class="keyfig">93%</div>
+            <p style="font-size: 14px; line-height: 1.5; margin: 6px 0 0;">of those early exits ended up paying <strong>more than their contract rate</strong>. Each square is one exit in a hundred.</p>
+          </div>
+        </div>
+
+        <figure class="viz" style="margin-top: 22px;" role="img" aria-label="The median exit happened about 29 percent of the way into the chosen term">
+          <p class="viz-title">Where in the term the median borrower left</p>
+          <div class="term">
+            <span class="used" style="width: 29%;"></span>
+            <span class="mark" style="left: 29%;"><b>~29% of the term</b></span>
+            <span class="ends"><span>Loan opens</span><span>Maturity</span></span>
+          </div>
+        </figure>
+
+        <p class="viz-note" style="margin-top: 4px;">
+          Sample: 228 early exits on Midnight's Base deployment, loans over $100 held more than half a day. <strong>Source: IRIS, sent to the author in December 2026.</strong> No public dataset or method was found, and the figures were not reproduced for this deck.
+        </p>
+
+        <div class="callout" style="margin-top: 18px;">
+          <h4>Why it happens · checked against Morpho's code</h4>
+          <p style="font-size: 13.5px; margin: 4px 0 0;">
+            A Midnight loan is zero-coupon: its units have a payoff "analogous to that of zero-coupon obligations, settling at the market's maturity." Repaying through the contract retires one unit of debt for one loan token <em>on any day</em> – so repaying early pays the full face value, every day of interest included.
+          </p>
+          <p style="font-size: 13.5px; margin: 10px 0 0;">
+            There is a second route IRIS's summary leaves out: buy your own units back from resting sell offers, at the market price, "depending on available offers." So the exit costs whatever the book charges for the days that remain – and in a thin book that can be par. The arithmetic fits: a full term's interest paid over 29% of the term is ~3.4× the contract rate; the reported median is 2.9×.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h4>IRIS · a fixed rate with no lending market behind it</h4>
+        <ol class="steps" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <li><div class="st-k">Request</div><div class="st-h">An exact number of days</div><div class="st-b">The borrower asks for an amount and a term – 23 days, 61 days – not a slot on a maturity calendar.</div></li>
+          <li><div class="st-k">Quote</div><div class="st-h">Solvers compete</div><div class="st-b">Each signs one fixed rate off-chain. IRIS says the best quote is back in about three seconds.</div></li>
+          <li><div class="st-k">Open</div><div class="st-h">On an existing market</div><div class="st-b">The loan sits in its own single-use pod on Aave V3, Morpho Blue or SparkLend, borrowing at that venue's floating rate.</div></li>
+          <li><div class="st-k">Bond</div><div class="st-h">The solver covers the gap</div><div class="st-b">The solver posts a bond. Floating above the quote: the bond pays the difference. Below it: the solver keeps the spread.</div></li>
+        </ol>
+
+        <figure class="viz" style="margin-top: 18px;">
+          <svg class="schem" viewBox="0 42 420 152" role="img" aria-label="Schematic: when the venue's floating rate runs above the fixed quote the solver's bond pays the difference; when it runs below, the solver keeps the spread" style="max-width: 540px;">
+            <line x1="16" y1="170" x2="404" y2="170" stroke="#D9D1C0" stroke-width="1"/>
+            <path d="M16,105 L16,124 L52,118 L88,128 L124,113 L146.2,105 Z" fill="#B5AC9D" fill-opacity="0.38"/>
+            <path d="M325.6,105 L340,111 L372,117 L404,109 L404,105 Z" fill="#B5AC9D" fill-opacity="0.38"/>
+            <path d="M146.2,105 L160,100 L196,80 L232,72 L268,86 L304,96 L325.6,105 Z" fill="#C44A36" fill-opacity="0.24"/>
+            <line x1="16" y1="105" x2="404" y2="105" stroke="#5A5247" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <path d="M16,124 L52,118 L88,128 L124,113 L160,100 L196,80 L232,72 L268,86 L304,96 L340,111 L372,117 L404,109" fill="none" stroke="#1A1816" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <text x="236" y="58" text-anchor="middle" class="t-strong">Solver's bond pays the difference</text>
+            <text x="16" y="148" class="t-strong">Solver keeps the spread</text>
+            <text x="16" y="97">Fixed quote – what the borrower pays</text>
+            <text x="404" y="136" text-anchor="end">Floating rate on the venue</text>
+            <text x="16" y="186">Day 0</text>
+            <text x="404" y="186" text-anchor="end">Maturity</text>
+            <text x="210" y="186" text-anchor="middle">Schematic – not data</text>
+          </svg>
+        </figure>
+
+        <h4 style="margin-top: 20px;">What the contract adds to the pitch</h4>
+        <ul style="font-size: 13.5px; line-height: 1.55; padding-left: 18px; margin: 0;">
+          <li><strong>The bond is a junior tranche – for rate risk.</strong> It is sized as debt × a per-day slope × days: for USDC about <span class="hl">0.25% of principal on a 30-day loan</span>, 0.75% on 90 days. That covers a floating rate averaging roughly three points above the quote for the whole term.</li>
+          <li><strong>Past the bond, the rate floats.</strong> A bond that can no longer cover the gap is liquidated, after which "the borrower's loan position sits on the underlying venue getting variable interest rate." And: "In case of bad bond, borrower bears the bad bond." The rate is fixed up to the cushion, not beyond it – the same sentence this deck writes about every senior tranche.</li>
+          <li><strong>Leaving early is not solved here either.</strong> The contract's own note: "Early repay still owes fixed interest through maturity." Charging only for days used is, in IRIS's words, "the direction we're heading next."</li>
+          <li><strong>Live, small, unranked.</strong> Mainnet deployment is recorded on 5 Nov and IRIS dates launch to 10 Nov 2026. Collateral: wstETH, cbBTC, WBTC; loans in USDC and USDT. Credit and liquidation risk stay with the venue. Two audits (Hexens, Guardian) predate the SparkLend adapter. No volume or loan count has been published.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4 style="margin-top: 32px;">What walking away costs, across this deck</h4>
+    <div class="table-wrap">
+    <table class="defaults cards" style="font-size: 13px;">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>To leave early</th>
+          <th>What it costs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="flag">
+          <td>Morpho Midnight</td>
+          <td data-label="To leave early">Repay at face value, or buy your units back from resting offers</td>
+          <td data-label="What it costs">The whole term's interest at par – or whatever the book charges for the days that remain</td>
+        </tr>
+        <tr class="flag">
+          <td>IRIS</td>
+          <td data-label="To leave early">Repay on any day</td>
+          <td data-label="What it costs">Fixed interest still owed through maturity; pay-for-days-used is planned, not live</td>
+        </tr>
+        <tr>
+          <td>Knox Finance</td>
+          <td data-label="To leave early">No withdrawal before maturity; sell the ERC-20 position</td>
+          <td data-label="What it costs">Whatever a secondary buyer will pay</td>
+        </tr>
+        <tr>
+          <td>Mezzanine</td>
+          <td data-label="To leave early">Join the queue: Senior waits one epoch, Junior two</td>
+          <td data-label="What it costs">Half yield while waiting – and still in the loss position until paid</td>
+        </tr>
+        <tr>
+          <td>Infinifi · liUSD</td>
+          <td data-label="To leave early">Wait out the 1–13 week lock, through the unwinding module</td>
+          <td data-label="What it costs">Time spent in the first-loss seat</td>
+        </tr>
+        <tr>
+          <td>Royco Dawn · Strata · Covenant</td>
+          <td data-label="To leave early">Redeem or sell – while the gate is open</td>
+          <td data-label="What it costs">Market price and available liquidity. Royco freezes Senior redemptions during a recovery term; Strata pauses Junior below 105% coverage</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="callout" style="margin-top: 24px;">
+      <h4>The takeaway</h4>
+      <p style="font-size: 18px; font-family: 'Fraunces', serif; line-height: 1.4; margin: 4px 0 0;">
+        Predictability is sold twice: once in the coupon, once in the exit. A tranche protects the senior coupon with someone else's capital; IRIS protects the borrower's rate with a solver's bond; Midnight, with a lender's commitment. Each cushion is finite, and <em>leaving early is where the price shows up</em>. Read the exit terms before the APY.
+      </p>
+    </div>
+
+    <p style="font-size: 11.5px; color: var(--muted); margin-top: 12px;">
+      IRIS mechanics, bond sizing, venues, collateral and the quoted contract notes are from <a href="https://github.com/iris-credit/iris-core" target="_blank" rel="noopener" style="color: var(--muted);">iris-credit/iris-core</a> (Iris.sol, Blm.sol, config/ethereum.json) at 18 Dec 2026; Midnight repayment from <a href="https://github.com/morpho-org/midnight" target="_blank" rel="noopener" style="color: var(--muted);">morpho-org/midnight</a> (README, Midnight.sol) and Morpho's docs. The three-second quote time and the launch date are IRIS's statements. The exit comparison restates slides 04–10.
+    </p>
+
+    <div class="footer">
+      <span>Yield Tranching · Protocol Comparison</span>
+      <span>14 / 15</span>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 15: CLOSING ========== -->
+  <section id="takeaway" class="slide closing dark">
     <div class="top-bar">
       <span class="logo" style="color: #F2EBDD;"><a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener" style="color: #F2EBDD; text-decoration: none;">Mike Blank</a></span>
       <span>The takeaway</span>
@@ -1801,43 +2789,206 @@
     <span class="label" style="color: var(--accent); margin-bottom: 18px;">For the insurance vault</span>
 
     <h1>
-      Goldfinch took the <span style="background: var(--accent); color: #F2EBDD; padding: 0 8px;">only real hit</span>. Here's what every other chassis still has to prove<span class="accent-dot">.</span>
+      Three chassis have now taken <span style="background: var(--accent); color: #F2EBDD; padding: 0 8px;">real hits</span>. Here's what the other five still have to prove<span class="accent-dot">.</span>
     </h1>
 
     <p style="font-size: 17px; line-height: 1.55; max-width: 880px; margin-top: 24px; color: #D9D1C0;">
-      Royco's observation-period nuance, Infinifi's tiered deposits, Knox's fixed senior coupon, Lotus's LLTV-level loss containment with an RWA yield floor, and Mezzanine's per-strategy vaults over a curator-run book each map onto a different piece of an insurance vault – but none has been through a documented default. Mezzanine, live since October 2026, is the newest example: six weeks of yield distributions, and not one loss event.
+      In May this slide said only Goldfinch had been tested. Then 2026 happened. A depegged dollar ran through Royco's Junior tranche and its observation period. A synthetic dollar redeemed at 51 cents took a Strata Junior tranche to zero and cut into the Senior behind it. Each time the waterfall kept its order. Twice out of three, the order was not enough. Infinifi's tiered deposits, Knox's fixed senior coupon, Lotus's LLTV ladder, Covenant's pro-rata haircut and Mezzanine's per-strategy vaults are still designs that have never had to pay.
     </p>
 
     <p style="font-size: 17px; line-height: 1.55; max-width: 880px; margin-top: 16px; color: #D9D1C0;">
-      Goldfinch itself wound down in June 2026, and that sharpens the lesson rather than retiring it. The waterfall ranked the losses exactly as specified – Junior first, in order, before Senior. The protocol still ended, because ranking loss is not the same as avoiding it. A vault that has to pay claims needs both: a waterfall that holds <em>and</em> an underlying it can actually underwrite.
+      The lesson Goldfinch taught in private credit now has two on-chain confirmations: ranking a loss is not the same as avoiding it. A vault that has to pay claims needs three things – a waterfall that holds, a cushion sized to the shock rather than to the yield it can attract, and an underlying it can actually underwrite. And, as the fixed-rate postscript shows, it needs to say plainly what leaving early costs.
     </p>
 
-    <div class="closing-stats">
+    <div class="closing-stats" style="margin-top: 36px;">
       <div class="stat-block">
         <div class="stat-sm">8</div>
         <p>Chassis evaluated</p>
       </div>
       <div class="stat-block">
         <div class="stat-sm">3</div>
-        <p>Goldfinch V1 defaults documented</p>
+        <p>With a real loss on record – up from 1 in May</p>
       </div>
       <div class="stat-block">
         <div class="stat-sm">~$17.9M</div>
-        <p>Total writedown across V1 history</p>
+        <p>Written down across Goldfinch V1's three defaults</p>
       </div>
       <div class="stat-block">
-        <div class="stat-sm">~$7.0M</div>
-        <p>Junior (Backer) capital wiped</p>
+        <div class="stat-sm">$0.51</div>
+        <p>Paid per $1 of NUSD – the shock that took a Strata Junior to zero</p>
       </div>
     </div>
 
     <div class="footer" style="border-top: 1px solid #3a342e; margin-top: 24px;">
-      <span>May 2026 · Updated Nov 2026 ·<a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Mike Blank</a></span>
-      <span>14 / 14</span>
+      <span>May 2026 · Revised Dec 2026 · <a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Mike Blank</a></span>
+      <span>15 / 15</span>
     </div>
   </section>
 
 </div>
+
+<script>
+/* Progressive enhancement only – every figure and every sentence is in the HTML.
+   No dependencies, no build step. */
+(function () {
+  var d = document, root = d.documentElement;
+  root.classList.add('js');
+  function $(sel, ctx) { return (ctx || d).querySelector(sel); }
+  function $$(sel, ctx) { return [].slice.call((ctx || d).querySelectorAll(sel)); }
+
+  /* ---- reading progress + current slide in the contents button ---- */
+  var slides = $$('.slide'), bar = $('.progress span'), toc = $('.toc-float');
+  var tocCur = $('.toc-current'), tocLinks = $$('.toc-float nav a');
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var max = root.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    var probe = window.scrollY + window.innerHeight * 0.35, cur = 0;
+    for (var i = 0; i < slides.length; i++) if (slides[i].offsetTop <= probe) cur = i;
+    var n = (cur + 1 < 10 ? '0' : '') + (cur + 1);
+    if (tocCur) tocCur.textContent = n + ' / ' + slides.length;
+    tocLinks.forEach(function (a, i) {
+      if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if (toc) {
+    tocLinks.forEach(function (a) { a.addEventListener('click', function () { toc.open = false; }); });
+    d.addEventListener('click', function (e) { if (toc.open && !toc.contains(e.target)) toc.open = false; });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toc.open) { toc.open = false; $('summary', toc).focus(); }
+    });
+  }
+
+  /* ---- charts draw themselves when they scroll into view ---- */
+  var vizzes = $$('.viz.grow');
+  $$('.waffle i').forEach(function (el, i) { el.style.setProperty('--i', i % 100); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    vizzes.forEach(function (v) { io.observe(v); });
+  } else {
+    vizzes.forEach(function (v) { v.classList.add('in'); });
+  }
+
+  /* ---- tooltips: hover and keyboard focus show the same thing.
+          data-tip = "name|value|note"; the value is also printed on the page ---- */
+  var tip = d.createElement('div');
+  tip.className = 'tip'; tip.setAttribute('role', 'tooltip'); d.body.appendChild(tip);
+  function showTip(el, x, y) {
+    var parts = (el.getAttribute('data-tip') || '').split('|');
+    tip.textContent = '';
+    if (parts[1]) { var b = d.createElement('b'); b.textContent = parts[1]; tip.appendChild(b); }
+    tip.appendChild(d.createTextNode(parts[0] || ''));
+    if (parts[2]) { tip.appendChild(d.createElement('br')); tip.appendChild(d.createTextNode(parts[2])); }
+    tip.classList.add('on');
+    var r = tip.getBoundingClientRect(), vw = root.clientWidth;
+    var left = Math.max(8, Math.min(vw - r.width - 8, x - r.width / 2));
+    var top = y - r.height - 12; if (top < 8) top = y + 18;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  function hideTip() { tip.classList.remove('on'); }
+  $$('[data-tip]').forEach(function (el) {
+    el.setAttribute('aria-label', el.getAttribute('data-tip').split('|').join(' – '));
+    el.addEventListener('pointermove', function (e) { showTip(el, e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hideTip);
+    el.addEventListener('focus', function () {
+      var r = el.getBoundingClientRect(); showTip(el, r.left + Math.min(r.width, 240) / 2, r.top);
+    });
+    el.addEventListener('blur', hideTip);
+  });
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  /* ---- slide 03: the loss simulator ---- */
+  var sim = d.getElementById('loss-sim');
+  if (sim) {
+    var SENIOR = 70, JUNIOR = 30;
+    var range = $('#loss-range', sim), out = $('#loss-out', sim);
+    var part = {}; $$('[data-part]', sim).forEach(function (el) { part[el.getAttribute('data-part')] = el; });
+    var presets = $$('.sim-presets button', sim);
+    function money(v) { return '$' + (Math.round(v * 100) / 100).toString(); }
+    function pct(v) { var r = Math.round(v * 10) / 10; return (r === 0 ? '0' : '−' + r) + '%'; }
+    function setBar(el, h, label) {
+      el.style.display = h > 0 ? '' : 'none';
+      el.style.height = h + '%';
+      el.classList.toggle('nolabel', h < 12);
+      $('.amt', el).textContent = label;
+    }
+    function render(loss) {
+      var j = Math.max(0, JUNIOR - loss), sn = SENIOR - Math.max(0, loss - JUNIOR);
+      setBar(part.senior, sn, money(sn)); setBar(part.junior, j, money(j)); setBar(part.lost, loss, money(loss));
+      out.textContent = loss === 0 ? '0%' : '−' + loss + '%';
+      $('#sim-after-label', sim).textContent = loss === 0 ? 'No loss' : 'After −' + loss + '% (' + money(loss) + ')';
+      $('#sim-j', sim).textContent = money(j);
+      $('#sim-s', sim).textContent = money(sn);
+      $('#sim-jd', sim).textContent = pct((JUNIOR - j) / JUNIOR * 100) + (j === 0 ? ' · wiped' : loss === 0 ? ' · intact' : ' of its capital');
+      $('#sim-sd', sim).textContent = pct((SENIOR - sn) / SENIOR * 100) + (sn === SENIOR ? ' · untouched' : ' of its capital');
+      var v;
+      if (loss === 0) v = 'Pool initialised: $70 of Senior sitting on a $30 Junior cushion.';
+      else if (loss < JUNIOR) v = 'Junior absorbs all of it. Senior is untouched, with ' + money(j) + ' of cushion still beneath it.';
+      else if (loss === JUNIOR) v = 'Junior exhausted. Senior sits exactly at the subordination boundary.';
+      else v = 'Junior is gone and Senior begins to bleed: ' + money(SENIOR - sn) + ' lost, ' + pct((SENIOR - sn) / SENIOR * 100) + ' of its capital.';
+      $('#sim-verdict', sim).textContent = v;
+      $('#sim-after', sim).setAttribute('aria-label', 'After a ' + loss + '% loss: Senior ' + money(sn) + ', Junior ' + money(j) + ', ' + money(loss) + ' lost');
+      range.setAttribute('aria-valuetext', loss + '% loss');
+      presets.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-loss') === loss)); });
+    }
+    range.addEventListener('input', function () { render(+range.value); });
+    presets.forEach(function (b) {
+      b.addEventListener('click', function () { range.value = b.getAttribute('data-loss'); render(+range.value); });
+    });
+    render(+range.value);
+  }
+
+  /* ---- slide 04: pick a protocol. Wide screens highlight its column;
+          phones swap the eight-column table for one card built from the same cells ---- */
+  var table = $('table.matrix'), glance = $('.glance'), card = $('#matrix-card');
+  if (table && glance && card) {
+    var heads = $$('thead th', table), rows = $$('tbody tr', table);
+    var btns = $$('button', glance), current = -1;
+    function pick(col, scrollBtn) {
+      current = col;
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-col') === col)); });
+      $$('.col-on', table).forEach(function (c) { c.classList.remove('col-on'); });
+      heads[col].classList.add('col-on');
+      rows.forEach(function (r) { if (r.children[col]) r.children[col].classList.add('col-on'); });
+      card.textContent = '';
+      var h = d.createElement('h3');
+      $$('a', heads[col]).forEach(function (a) { h.appendChild(a.cloneNode(true)); });
+      if (!h.firstChild) h.textContent = heads[col].textContent;
+      card.appendChild(h);
+      var dl = d.createElement('dl');
+      rows.forEach(function (r) {
+        var dt = d.createElement('dt'), dd = d.createElement('dd');
+        [].forEach.call(r.children[0].childNodes, function (n) { dt.appendChild(n.cloneNode(true)); });
+        [].forEach.call(r.children[col].childNodes, function (n) { dd.appendChild(n.cloneNode(true)); });
+        dl.appendChild(dt); dl.appendChild(dd);
+      });
+      card.appendChild(dl);
+      if (scrollBtn) {
+        var b = btns.filter(function (x) { return +x.getAttribute('data-col') === col; })[0];
+        if (b && glance.scrollWidth > glance.clientWidth) glance.scrollTo({ left: b.offsetLeft - glance.offsetLeft - 20, behavior: 'smooth' });
+      }
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { pick(+b.getAttribute('data-col'), false); }); });
+    var nav = $('.matrix-nav');
+    if (nav) {
+      var n = heads.length - 1;
+      $('[data-step="-1"]', nav).addEventListener('click', function () { pick(current <= 1 ? n : current - 1, true); });
+      $('[data-step="1"]', nav).addEventListener('click', function () { pick(current >= n ? 1 : current + 1, true); });
+    }
+    pick(1, false);
+  }
+})();
+</script>
 
 </body>
 </html>
